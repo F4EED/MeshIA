@@ -1,7 +1,7 @@
 # Crise Europe
-Au 28 nov: Allemagne, exercice radio d'urgence MeshCore ce samedi 28 et dimanche 29 nov, 10h-11h, region Cologne-Bonn.
+Au 29 nov: Allemagne, exercice radio d'urgence MeshCore ce dimanche 29 nov, 10h-11h, region Cologne-Bonn.
 Canal emergency, scope rheinland, ouvert a tous.
-Grece: inondations au nord-ouest, en Thesprotie, routes coupees.
+Slovenie: alerte inondation de niveau vert (GDACS).
 Aucune activation nouvelle du Mecanisme europeen de protection civile.
-Budget UE: sommet les 17 et 18 dec, la protection civile en depend.
-actualite crise, alerte, catastrophe, urgence, europe, union europeenne, protection civile, mecanisme, budget, sommet, allemagne, cologne, bonn, exercice, radio, radioamateur, meshcore, mesh, grece, thesprotie, inondation.
+UE: reforme du mecanisme 2028-2034 en negociation.
+actualite crise, alerte, catastrophe, urgence, europe, union europeenne, protection civile, mecanisme, reforme, allemagne, cologne, bonn, exercice, radio, radioamateur, meshcore, mesh, slovenie, inondation, nimes, feux de foret.
