@@ -1,6 +1,6 @@
 # Vigilance meteo
-Au 30 nov: tout vert en France, aucune vigilance jaune, orange ou rouge.
-Fin de la vigilance jaune grand froid et neige-verglas du Nord-Est.
-Demain 1er dec: tout vert.
-Des gelees restent possibles dans le Nord-Est.
-vigilance, alerte, meteo, vert, grand froid, froid, gel, gelee, neige, verglas, vent, orage, pluie, avalanche, nord-est.
+Au 1er dec: tout vert en France, aucune vigilance jaune, orange ou rouge.
+Source: carte Meteo-France du 30 nov 16h, valable jusqu'a ce soir minuit.
+Aucune alerte en France sur Meteoalarm ce matin.
+Tendance du 2 dec: carte pas encore publiee a 6h.
+vigilance, alerte, meteo, vert, vent, orage, pluie, inondation, neige, verglas, froid, gel, canicule, avalanche, vagues, submersion.
