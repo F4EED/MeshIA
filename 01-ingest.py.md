@@ -13,7 +13,7 @@ Lit tous les fichiers `*.md` d'un dossier (par défaut `fiches/`) et construit u
 - Colonnes : `titre`, `contenu`, `mots`, `fichier` (non indexée). Le code de vérité est `ingest.py`.
 - Variable d'environnement : `MESHIA_DB` (chemin de la base, défaut `/opt/meshia/meshia.db`).
 - Le champ `fichier` est le chemin relatif (`fr-alert/alerte.md`), pas seulement le nom.
-- Sortie attendue : `N fiches indexées` (git : 91 ; ThinkCentre souvent 92+). Le portail relance `ingest.py` après Créer.
+- Sortie attendue : `N fiches indexées` (git : 102). Le portail relance `ingest.py` après Créer.
 
 ## Création du fichier
 
