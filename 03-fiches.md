@@ -1,6 +1,6 @@
 # 03 — Les fiches Markdown
 
-Corpus git : **102** fichiers. Le ThinkCentre a en plus des essais de portail non versionnés, et éventuellement `fiches/fr-alert/`. Radio : si plusieurs titres MATCH, MeshIA envoie la liste et attend le titre. Portail : affiche toutes les MATCH.
+Corpus git : **106** fichiers, les mêmes que sur le ThinkCentre. Des alertes peuvent s’ajouter dans `fiches/fr-alert/`. Radio : si plusieurs titres MATCH, MeshIA envoie la liste et attend le titre. Portail : affiche toutes les MATCH.
 
 ## Format
 
