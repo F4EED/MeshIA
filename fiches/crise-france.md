@@ -1,7 +1,7 @@
 # Crise France
-Au 30 nov: exercice tsunami a Nice et Cannes ce lundi 14h-16h. FR-Alert sur mobiles, 48 sirenes, radio DAB+.
-CHU de Bordeaux: vol de 30 Go de donnees, dont 2 Go du dossier patient.
-Vigilance grand froid levee. Bas-Rhin: plan ORSEC froid niveau 2.
-Exercices FR-Alert: Pierrelatte et Salagou mardi, Villefort jeudi.
-Pas-de-Calais CatNat: dommages a declarer avant le 28 dec.
-actualite crise, alerte, catastrophe, urgence, exercice, tsunami, nice, cannes, alpes-maritimes, fr-alert, sirene, dab, radio, cyberattaque, piratage, fuite de donnees, hopital, chu, bordeaux, grand froid, froid, orsec, bas-rhin, strasbourg, sans-abri, drome, pierrelatte, herault, salagou, lozere, villefort, barrage, pas-de-calais, inondation, catnat, assurance, pompiers, greve.
+Au 1er dec: exercices FR-Alert ce mardi a Pierrelatte (9h), Lespinasse pres Toulouse (9h45) et barrage du Salagou.
+Messages marques Exercice. Sirene a Lespinasse.
+Nice: 1er test d'alerte par radio DAB+ le 30 nov.
+CHU Bordeaux: risque d'hameconnage, mefiez-vous des mails et appels inhabituels.
+Pompiers: mobilisation le 4 dec, greve des le 5 dec.
+actualite crise, alerte, catastrophe, urgence, exercice, fr-alert, sirene, seveso, industriel, accident, drome, pierrelatte, haute-garonne, lespinasse, toulouse, depot petrolier, herault, salagou, agde, barrage, rupture, inondation, nice, tsunami, dab, radio, cyberattaque, piratage, hameconnage, phishing, fuite de donnees, hopital, chu, bordeaux, pompiers, greve, guyane, secheresse, orsec.
