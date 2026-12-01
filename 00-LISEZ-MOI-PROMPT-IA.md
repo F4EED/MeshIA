@@ -22,7 +22,7 @@ Ce dossier contient tout ce qu'il faut pour recréer le socle MeshIA (étapes 5 
 
 ## Contexte du projet
 
-- **Projet** : MeshIA, un service qui répond à des questions envoyées en message privé sur un réseau mesh **MeshCore**. Les réponses viennent de fiches Markdown indexées dans SQLite (FTS5). Un LLM local (Ollama `qwen2.5:0.5b`) reformule la fiche radio si `MESHIA_LLM=1`. Portail web LAN (Apache → Flask) : rôles, recherche multi-MATCH, import URL.
+- **Projet** : MeshIA, un service qui répond à des questions envoyées en message privé sur un réseau mesh **MeshCore**. Les réponses viennent de fiches Markdown indexées dans SQLite (FTS5). La radio sert la fiche brute (`MESHIA_LLM=0`). Ollama ne reformule que si `MESHIA_LLM=1`. Portail web LAN (Apache → Flask) : rôles, recherche multi-MATCH, import URL.
 - **Réseau** : mesh français, radio EU_868 (869.618 MHz, BW 62.5, SF8, CR8). Exercice terrain prévu plus tard avec le réseau Gaulix.
 - **Machine** : ThinkCentre (Celeron G1840T, 16 Go DDR3), Debian **13**, accès SSH. Portail web LAN Apache + Flask. Pas de secrets dans git.
 - **Utilisateur** : `meshia` (droits sudo, groupe `dialout`).
@@ -31,17 +31,17 @@ Ce dossier contient tout ce qu'il faut pour recréer le socle MeshIA (étapes 5 
   - `fiches/` : **65** `.md` en git, **66+** sur la machine.
   - `meshia.db` : base SQLite générée par `ingest.py`.
   - `web/` : portail Flask (`users.json` / `secret.key` hors git, chmod 600).
-- **Nœud radio** : Seeed Studio XIAO ESP32-S3 avec module Wio-SX1262, firmware **Companion Radio USB**, nom du nœud `FR42-Meshia`, port série `/dev/ttyACM0`.
+- **Nœud radio** : Seeed XIAO nRF52840, firmware **Companion Radio USB**, nom annoncé `FR-42-Meshia`, port série `/dev/ttyACM1` (unité `MESHIA_SERIAL`). `/dev/ttyACM0` est un autre adaptateur, pas le compagnon.
 
-## État d'avancement (1.18 — 8 nov. 2026)
+## État d'avancement (1.20 — 1 déc. 2026)
 
-- Étapes 1 à 8 faites. `meshia.service` + `meshia-web.service`. Ollama optionnel (`MESHIA_LLM=1`).
-- **65** fiches git, **66+** sur le ThinkCentre. Portail : rôles, recherche multi-MATCH, import URL, page admin **Nœuds**. Radio : nœud autorisé seulement (inconnu → inscription en attente). Adverts local 1 h / flood 2 h si `fr-42`. Série : pas de boucle DTR.
+- Étapes 1 à 8 faites. `meshia.service` + `meshia-web.service`. Ollama installé, radio en `MESHIA_LLM=0`.
+- **65** fiches git, chacune avec une ligne `Mots:`. **66+** sur le ThinkCentre. Portail : rôles, recherche multi-MATCH, import URL (CSRF, pas d’URL locale, texte de `<main>`, blancs compactés), page admin **Nœuds**. Radio : nœud autorisé seulement (inconnu → inscription en attente). Adverts local 1 h / flood 2 h si le flood scope contient `fr-42`. Série : pas de boucle DTR.
 - Code de vérité : `meshia.py`, `noeuds.py`, `ingest.py`, `web/` dans le dépôt — pas les listings historiques des specs 01–02.
 
 ## Pièges connus (à rappeler à l'IA)
 
-1. **Nœud qui ne répond plus après des ouvertures répétées du port série.** Les cartes ESP32-S3 à USB natif peuvent se bloquer quand on ouvre et ferme le port plusieurs fois de suite (les lignes DTR/RTS font redémarrer ou bloquent la carte). Symptôme : `MeshCore.create_serial(...)` renvoie `None` avec les logs « No response from meshcore node ». **Remède** : débrancher l'USB, attendre 5 secondes, rebrancher, attendre 5 secondes, puis lancer directement le script voulu. Avant chaque test, il faut aussi s'assurer qu'aucun autre script ne tient le port (`fuser -v /dev/ttyACM0`).
+1. **Nœud qui ne répond plus après des ouvertures répétées du port série.** Ouvrir et fermer le port plusieurs fois de suite peut bloquer la carte (lignes DTR/RTS). Symptôme : `MeshCore.create_serial(...)` renvoie `None` avec les logs « No response from meshcore node ». **Remède** : débrancher l'USB, attendre 5 secondes, rebrancher, attendre 5 secondes, puis lancer directement le script voulu. Avant chaque test, il faut aussi s'assurer qu'aucun autre script ne tient le port (`fuser -v /dev/ttyACM1`).
 2. **Heredoc et indentation** : une commande `cat > fichier << 'EOF'` collée avec de l'indentation ne se termine jamais (le prompt affiche `>`). Solution : Ctrl+C, puis utiliser `nano`.
 3. **Mauvais firmware** : seul **Companion Radio USB** fonctionne avec la librairie. Room Server, Repeater et Companion BLE ne répondent pas sur le port série.
 4. **`dmesg` demande `sudo`** sur Debian 13.

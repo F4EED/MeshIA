@@ -4,8 +4,9 @@
 {% block body %}
 <div class="card">
   <h2>Saisir une fiche</h2>
-  <p class="aide">Enregistre <code>fiches/&lt;titre-safe&gt;.md</code> puis relance <code>ingest.py</code> (toute la base FTS5 est reconstruite).</p>
+  <p class="aide">Enregistre <code>fiches/&lt;titre-safe&gt;.md</code> puis relance <code>ingest.py</code> (toute la base FTS5 est reconstruite). Une ligne <code>Mots: synonyme, autre mot</code> est indexée pour la recherche et n’est pas envoyée à la radio.</p>
   <form method="post">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
     <label for="titre">Titre</label>
     <input id="titre" name="titre" type="text" required maxlength="120" placeholder="Ex. Eau potable">
     <label for="texte">Texte</label>

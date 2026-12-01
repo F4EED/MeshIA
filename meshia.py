@@ -1,5 +1,4 @@
 import asyncio, json, logging, os, re, sqlite3, sys, unicodedata, urllib.error, urllib.request
-from meshcore import MeshCore, EventType
 from noeuds import decision_mp, marquer_refuse_notifie
 
 PORT = os.environ.get("MESHIA_SERIAL", "/dev/ttyACM0")
@@ -8,6 +7,9 @@ LLM = os.environ.get("MESHIA_LLM", "0") == "1"
 LLM_MODEL = os.environ.get("MESHIA_MODEL", "qwen2.5:0.5b")
 LLM_URL = os.environ.get("MESHIA_OLLAMA", "http://127.0.0.1:11434/api/generate")
 LLM_TIMEOUT = float(os.environ.get("MESHIA_LLM_TIMEOUT", "45"))
+LLM_PREDICT = max(1, int(os.environ.get("MESHIA_LLM_PREDICT", "48")))
+LLM_CTX = max(128, int(os.environ.get("MESHIA_LLM_CTX", "512")))
+LLM_THREADS = max(1, int(os.environ.get("MESHIA_LLM_THREADS", "2")))
 MAX_OCTETS = int(os.environ.get("MESHIA_MAXLEN", "130"))
 MAX_PARTS = int(os.environ.get("MESHIA_MAXPARTS", "3"))
 PAUSE = float(os.environ.get("MESHIA_PAUSE", "4"))
@@ -32,12 +34,91 @@ MOTS_VIDES = {
 }
 
 
-def _requete_fts(question):
-    mots = [m for m in re.findall(r"\w+", question.lower())
+def _mots_question(question):
+    return [m for m in re.findall(r"\w+", _norm(question))
             if len(m) >= 3 and m not in MOTS_VIDES]
-    if not mots:
+
+
+def _lev(a, b):
+    if a == b:
+        return 0
+    if abs(len(a) - len(b)) > 2:
+        return 3
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i]
+        for j, cb in enumerate(b, 1):
+            ins, sup, sub = cur[-1] + 1, prev[j] + 1, prev[j - 1] + (ca != cb)
+            cur.append(min(ins, sup, sub))
+        prev = cur
+    return prev[-1]
+
+
+def _seuil_faute(mot):
+    n = len(mot)
+    if n < 5:
+        return 0
+    if n < 8:
+        return 1
+    return 2
+
+
+def _vocabulaire(con):
+    mots = set()
+    try:
+        rows = con.execute("SELECT titre, mots FROM fiches")
+    except sqlite3.OperationalError:
+        rows = con.execute("SELECT titre, '' FROM fiches")
+    for titre, extra in rows:
+        for morceau in (titre or "", extra or ""):
+            for m in re.findall(r"\w+", _norm(morceau)):
+                if len(m) >= 4 and m not in MOTS_VIDES:
+                    mots.add(m)
+    return mots
+
+
+def _corriger(mots, vocab):
+    """Remplace un mot mal tapé par le mot connu le plus proche. None si rien à changer."""
+    if not vocab:
         return None
-    return " OR ".join(f'"{m}"*' for m in mots)
+    corriges = []
+    change = False
+    for mot in mots:
+        seuil = _seuil_faute(mot)
+        if seuil == 0 or mot in vocab:
+            corriges.append(mot)
+            continue
+        candidats = []
+        for connu in vocab:
+            if abs(len(connu) - len(mot)) > seuil:
+                continue
+            d = _lev(mot, connu)
+            if 0 < d <= seuil:
+                candidats.append((d, connu))
+        if not candidats:
+            corriges.append(mot)
+            continue
+        candidats.sort()
+        meilleur = candidats[0][0]
+        corriges.extend(c for d, c in candidats if d == meilleur)
+        change = True
+    if not change:
+        return None
+    return corriges[:12]
+
+
+def _fts(con, requete, limite, avec_mots):
+    if avec_mots:
+        sql = (
+            "SELECT titre, contenu FROM fiches WHERE fiches MATCH ? "
+            "ORDER BY bm25(fiches, 5.0, 1.0, 3.0) LIMIT ?"
+        )
+    else:
+        sql = (
+            "SELECT titre, contenu FROM fiches WHERE fiches MATCH ? "
+            "ORDER BY bm25(fiches, 5.0, 1.0) LIMIT ?"
+        )
+    return con.execute(sql, (requete, limite)).fetchall()
 
 
 def chercher(question):
@@ -45,18 +126,54 @@ def chercher(question):
     return lignes[0] if lignes else None
 
 
+def _preferer_titre(hits, mots):
+    """Un seul mot identique à un titre : cette fiche, pas celles qui la citent."""
+    if len(mots) != 1 or len(hits) < 2:
+        return hits
+    cible = mots[0]
+    strict = [h for h in hits if _norm(h[0]) == cible]
+    return strict or hits
+
+
+def _par_titre(con, mot):
+    try:
+        rows = con.execute("SELECT titre, contenu FROM fiches").fetchall()
+    except sqlite3.OperationalError:
+        return None
+    strict = [r for r in rows if _norm(r[0]) == mot]
+    return strict if len(strict) == 1 else None
+
+
 def chercher_tous(question, limite=20):
-    requete = _requete_fts(question)
-    if not requete:
+    mots = _mots_question(question)
+    if not mots:
         return []
+    requete = " OR ".join(f'"{m}"*' for m in mots)
     lim = max(1, int(limite))
     con = sqlite3.connect(DB)
     try:
-        return con.execute(
-            "SELECT titre, contenu FROM fiches WHERE fiches MATCH ? "
-            "ORDER BY bm25(fiches, 5.0, 1.0) LIMIT ?",
-            (requete, lim),
-        ).fetchall()
+        if len(mots) == 1:
+            une = _par_titre(con, mots[0])
+            if une:
+                return une
+        avec_mots = True
+        try:
+            hits = _fts(con, requete, lim, True)
+        except sqlite3.OperationalError:
+            avec_mots = False
+            hits = _fts(con, requete, lim, False)
+        if hits:
+            return _preferer_titre(hits, mots)
+        alt = _corriger(mots, _vocabulaire(con))
+        if not alt:
+            return []
+        alt = list(dict.fromkeys(alt))
+        if len(alt) == 1:
+            une = _par_titre(con, alt[0])
+            if une:
+                return une
+        requete = " OR ".join(f'"{m}"*' for m in alt)
+        return _preferer_titre(_fts(con, requete, lim, avec_mots), alt)
     finally:
         con.close()
 
@@ -88,15 +205,51 @@ def decouper(texte, limite, max_parts):
     return parts
 
 
+def _options_llm(num_predict):
+    return {
+        "temperature": 0.2,
+        "num_predict": num_predict,
+        "num_ctx": LLM_CTX,
+        "num_thread": LLM_THREADS,
+    }
+
+
+def chauffer_llm():
+    """Charge le modèle une fois et le garde en RAM (keep_alive -1)."""
+    if not LLM:
+        return
+    body = json.dumps(
+        {
+            "model": LLM_MODEL,
+            "prompt": "ok",
+            "stream": False,
+            "keep_alive": -1,
+            "options": _options_llm(1),
+        }
+    ).encode()
+    req = urllib.request.Request(
+        LLM_URL, data=body, headers={"Content-Type": "application/json"}
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=LLM_TIMEOUT) as resp:
+            resp.read()
+        log.info("Ollama chaud (%s, memoire gardee)", LLM_MODEL)
+    except Exception as e:
+        log.warning("Préchauffage Ollama : %s", e)
+
+
 def reformuler(question, titre, contenu):
     brut = f"{titre} : {contenu}"
     if not LLM:
         return brut
+    if len(brut.encode()) <= MAX_OCTETS:
+        log.info("Fiche dans un message (%d o), sans Ollama", len(brut.encode()))
+        return brut
     prompt = (
         "Reformule UNIQUEMENT la fiche pour repondre a la question. "
         "N'ajoute aucun fait absent de la fiche. "
-        "Francais, phrases courtes, sans liste ni emoji. "
-        "Maximum 350 caracteres.\n"
+        "Francais, une ou deux phrases courtes, sans liste ni emoji. "
+        "Maximum 120 caracteres.\n"
         f"Question: {question}\n"
         f"Fiche ({titre}): {contenu}\n"
         "Reponse:"
@@ -106,7 +259,8 @@ def reformuler(question, titre, contenu):
             "model": LLM_MODEL,
             "prompt": prompt,
             "stream": False,
-            "options": {"temperature": 0.2, "num_predict": 160},
+            "keep_alive": -1,
+            "options": _options_llm(LLM_PREDICT),
         }
     ).encode()
     req = urllib.request.Request(
@@ -148,6 +302,7 @@ def _tag_region_present(texte, tag):
 
 async def lire_region_noeud(mc):
     """Région du nœud, meshcore 2.3.17 : CLI region, sinon flood_scope Companion."""
+    from meshcore import EventType
     morceaux = []
     for cmd in ("region home", "region"):
         try:
@@ -228,6 +383,7 @@ def _prendre_verrou_serie():
 
 async def ouvrir_noeud():
     """create_serial au plus SERIAL_ESSAIS fois, pause longue entre, pas de boucle DTR."""
+    from meshcore import MeshCore
     dernier = None
     for i in range(SERIAL_ESSAIS):
         log.info("Ouverture %s essai %d/%d (un process, pas de boucle DTR)", PORT, i + 1, SERIAL_ESSAIS)
@@ -322,6 +478,8 @@ def construire_reponse(question):
 
 
 async def main():
+    from meshcore import MeshCore, EventType
+
     _prendre_verrou_serie()
     mc = await ouvrir_noeud()
 
@@ -369,7 +527,7 @@ async def main():
             log.warning("Contact introuvable (%s), pas de réponse", prefix)
             return
 
-        parts = parts_pour_question(question)
+        parts = await asyncio.to_thread(parts_pour_question, question)
         for i, part in enumerate(parts):
             async with radio:
                 await mc.commands.send_msg(contact, part)
@@ -416,6 +574,7 @@ async def main():
     await mc.start_auto_message_fetching()
 
     log.info("MeshIA prête sur %s (LLM=%s)", PORT, LLM)
+    t_chaud = asyncio.create_task(asyncio.to_thread(chauffer_llm))
     log.info(
         "Timers advert : local %.0fs, flood %.0fs si région %s (premier local %.0fs)",
         ADVERT_LOCAL_S,
@@ -432,6 +591,7 @@ async def main():
     await perdu.wait()
     t_local.cancel()
     t_flood.cancel()
+    t_chaud.cancel()
     log.error("Nœud déconnecté, arrêt (systemd relancera le service)")
 
 

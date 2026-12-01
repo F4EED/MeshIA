@@ -8,8 +8,9 @@ Lit tous les fichiers `*.md` d'un dossier (par défaut `fiches/`) et construit u
 
 - Le titre de la fiche est la première ligne si elle commence par `#`, sinon le nom du fichier sans extension.
 - Le contenu est le reste du fichier, sur une seule ligne (les retours à la ligne sont remplacés par des espaces).
+- Une ligne `Mots:` ou `Mots-clés:` va dans la colonne `mots`, pas dans `contenu`.
 - Tokenizer `unicode61 remove_diacritics 2` : « brulure » trouve « Brûlure ».
-- Colonnes : `titre`, `contenu`, `fichier` (non indexée).
+- Colonnes : `titre`, `contenu`, `mots`, `fichier` (non indexée). Le code de vérité est `ingest.py`.
 - Variable d'environnement : `MESHIA_DB` (chemin de la base, défaut `/opt/meshia/meshia.db`).
 - Sortie attendue : `N fiches indexées` (git : 65 ; ThinkCentre souvent 66+). Le portail relance `ingest.py` après Créer.
 
@@ -25,16 +26,17 @@ Coller le code ci-dessous, puis Ctrl+O, Entrée, Ctrl+X.
 ## Code
 
 ```python
-import os, pathlib, sqlite3, sys
+import os, pathlib, re, sqlite3, sys
 
 DB = os.environ.get("MESHIA_DB", "/opt/meshia/meshia.db")
 dossier = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "fiches")
+_LIGNE_MOTS = re.compile(r"(?i)^mots(?:\s*-?\s*cl[eé]s)?\s*:\s*(.*)$")
 
 con = sqlite3.connect(DB)
 con.execute("DROP TABLE IF EXISTS fiches")
 con.execute(
     "CREATE VIRTUAL TABLE fiches USING fts5("
-    "titre, contenu, fichier UNINDEXED, "
+    "titre, contenu, mots, fichier UNINDEXED, "
     "tokenize='unicode61 remove_diacritics 2')"
 )
 
@@ -45,10 +47,19 @@ for f in sorted(dossier.glob("*.md")):
     if lignes and lignes[0].startswith("#"):
         titre = lignes[0].lstrip("# ").strip()
         lignes = lignes[1:]
-    contenu = " ".join(l.strip() for l in lignes if l.strip())
+    corps, mots = [], []
+    for brut in lignes:
+        ligne = brut.strip()
+        if not ligne:
+            continue
+        m = _LIGNE_MOTS.match(ligne)
+        if m:
+            mots.append(m.group(1).strip())
+            continue
+        corps.append(ligne)
     con.execute(
-        "INSERT INTO fiches(titre, contenu, fichier) VALUES (?, ?, ?)",
-        (titre, contenu, f.name),
+        "INSERT INTO fiches(titre, contenu, mots, fichier) VALUES (?, ?, ?, ?)",
+        (titre, " ".join(corps), " ".join(mots), f.name),
     )
     n += 1
 

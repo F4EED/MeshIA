@@ -6,6 +6,7 @@ import json
 import logging
 import os
 import re
+import secrets
 import sqlite3
 import stat
 import subprocess
@@ -37,7 +38,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(WEB))
 
 from extract import ALLOWED_EXT, ExtractError, extraire_texte  # noqa: E402
-from fetch_url import FetchError, fetch_fiche  # noqa: E402
+from fetch_url import FetchError, fetch_fiche, normaliser_blancs  # noqa: E402
 from meshia import chercher_tous, lister_titres  # noqa: E402
 from noeuds import LABELS as NOEUD_LABELS  # noqa: E402
 from noeuds import par_statut, set_statut  # noqa: E402
@@ -73,12 +74,12 @@ log = logging.getLogger("meshia-web")
 def _lire_secret() -> str:
     if SECRET_FILE.is_file():
         cle = SECRET_FILE.read_text(encoding="utf-8").strip()
-        if cle:
+        if len(cle) >= 16 and cle != "meshia-dev-insecure":
             return cle
-    return "meshia-dev-insecure"
+    return ""
 
 
-app.secret_key = _lire_secret()
+app.secret_key = _lire_secret() or secrets.token_hex(32)
 
 
 def _role_valide(role: str, nom: str) -> str:
@@ -191,6 +192,27 @@ def _interdit(_e):
     return render_template("403.html", role=role_courant()), 403
 
 
+def _jeton_csrf() -> str:
+    tok = session.get("_csrf")
+    if not isinstance(tok, str) or len(tok) < 16:
+        tok = secrets.token_hex(32)
+        session["_csrf"] = tok
+    return tok
+
+
+@app.before_request
+def _verif_csrf():
+    if request.method != "POST":
+        return None
+    attendu = session.get("_csrf") or ""
+    recu = request.form.get("csrf") or ""
+    if not isinstance(attendu, str) or not attendu or not recu:
+        abort(400)
+    if not secrets.compare_digest(attendu, recu):
+        abort(400)
+    return None
+
+
 @app.context_processor
 def _nav():
     role = role_courant()
@@ -202,6 +224,7 @@ def _nav():
         "peut_admin": n >= NIVEAUX["administrateur"],
         "role_labels": ROLE_LABELS,
         "roles": ROLES,
+        "csrf": _jeton_csrf(),
     }
 
 
@@ -306,7 +329,7 @@ def login():
     return render_template("login.html", erreur=erreur, next=request.args.get("next") or "")
 
 
-@app.route("/meshia/logout", methods=["POST", "GET"])
+@app.route("/meshia/logout", methods=["POST"])
 def logout():
     session.clear()
     return redirect(url_for("login"))
@@ -390,7 +413,7 @@ def depuis_url():
                 flash("Aucun aperçu en cours. Récupérez d’abord l’URL.", "err")
                 return redirect(url_for("depuis_url"))
             titre = request.form.get("titre") or ""
-            texte = request.form.get("texte") or ""
+            texte = normaliser_blancs(request.form.get("texte") or "")
             try:
                 dest = ecrire_fiche(titre, texte)
                 msg = indexer()
@@ -410,12 +433,9 @@ def depuis_url():
         except FetchError as e:
             flash(str(e), "err")
             return render_template("url.html", brouillon=None, url=request.form.get("url") or "")
-        session["brouillon_url"] = {
-            "source": fiche["source"],
-            "titre": fiche["titre"],
-            "texte": fiche["texte"],
-            "tronque": fiche.get("tronque", False),
-        }
+        # Le texte reste dans le formulaire. Le cookie de session ne peut pas
+        # porter plusieurs Ko : le navigateur l'ignore et la création échoue.
+        session["brouillon_url"] = {"source": fiche["source"]}
         return render_template("url.html", brouillon=fiche)
     return render_template("url.html", brouillon=brouillon if brouillon and brouillon.get("titre") else None)
 
@@ -523,6 +543,12 @@ def noeuds():
 
 
 if __name__ == "__main__":
+    if not _lire_secret():
+        sys.stderr.write(
+            f"secret.key manquant ou invalide : {SECRET_FILE}\n"
+            "Créez-le avec python web/init_users.py (pas de clé par défaut).\n"
+        )
+        sys.exit(1)
     if not USERS_FILE.is_file():
         sys.stderr.write(f"Fichier utilisateurs manquant : {USERS_FILE}\n")
         sys.exit(1)

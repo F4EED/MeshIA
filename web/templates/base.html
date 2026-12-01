@@ -191,6 +191,7 @@
     {% endif %}
     <span class="spacer"></span>
     <form method="post" action="{{ url_for('logout') }}">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
       <button type="submit">Déconnexion ({{ session.user }}{% if role_label %} · {{ role_label }}{% endif %})</button>
     </form>
   </nav>

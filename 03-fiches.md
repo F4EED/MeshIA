@@ -10,6 +10,7 @@ Une fiche = un fichier `.md` dans `/opt/meshia/fiches/`, un seul sujet.
 # Titre court
 Phrase essentielle en tête (l'action la plus importante).
 Compléments, un par ligne.
+Mots: synonyme, autre formulation, faute courante
 ```
 
 Règles pour que ça marche bien sur un mesh :
@@ -17,7 +18,9 @@ Règles pour que ça marche bien sur un mesh :
 - **Le titre est un mot-clé que l'utilisateur taperait** (« Brûlure », « Eau », « Radio »). Il pèse 5 fois plus que le contenu dans la recherche.
 - **L'essentiel dans les ~120 premiers caractères.** La réponse est découpée en 3 messages de ~130 octets au plus, et le reste est coupé.
 - Phrases courtes, pas de tableaux, pas de liens, pas d'emojis.
-- Mettre dans le contenu les mots que les gens utiliseront aussi (synonymes, variantes) : la recherche est basée sur les mots présents dans la fiche.
+- Une ligne `Mots: saigne, sang, plaie` (ou `Mots-clés:`) est indexée dans la colonne FTS5 `mots`. Elle n’est pas renvoyée à la radio ni affichée comme texte de la fiche.
+- L’import URL compacte les espaces successifs et les lignes vides répétées avant d’écrire la fiche.
+- Une faute de frappe proche d’un titre ou d’un mot (`hemoragie`, `innondation`) retrouve la fiche.
 - Les accents sont ignorés à la recherche, inutile de s'en préoccuper.
 
 ## Création avec nano
@@ -61,8 +64,9 @@ Laisser refroidir à couvert. Stocker dans un récipient propre fermé.
 
 ```
 # Radio MeshCore
-Envoyer un message privé à FR42-Meshia. Taper aide pour voir les sujets.
+Envoyer un message privé à FR-42-Meshia. Taper aide pour voir les sujets.
 Une réponse arrive en 1 à 3 messages courts. Patienter quelques secondes entre chaque.
+Mots: meshia, message prive, fr42, fr-42, parler a la radio
 ```
 
 ### `fiches/urgence.md`

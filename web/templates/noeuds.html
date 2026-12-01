@@ -35,6 +35,7 @@
           <div class="actions">
             {% if n.statut != 'autorise' %}
             <form method="post">
+              <input type="hidden" name="csrf" value="{{ csrf }}">
               <input type="hidden" name="action" value="autoriser">
               <input type="hidden" name="pubkey" value="{{ n.pubkey }}">
               <button class="primaire" type="submit">Autoriser</button>
@@ -42,6 +43,7 @@
             {% endif %}
             {% if n.statut != 'refuse' %}
             <form method="post">
+              <input type="hidden" name="csrf" value="{{ csrf }}">
               <input type="hidden" name="action" value="refuser">
               <input type="hidden" name="pubkey" value="{{ n.pubkey }}">
               <button class="secondaire danger" type="submit">Refuser</button>

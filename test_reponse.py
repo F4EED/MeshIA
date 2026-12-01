@@ -52,6 +52,16 @@ t2 = " ".join(telecom)
 assert "télécom" in t2.lower() or "telecom" in t2.lower() or "mobile" in t2.lower(), telecom
 assert "Coupure générale" not in t2, telecom
 
+saigne = " ".join(parts_pour_question("je saigne beaucoup")).lower()
+assert "hemorragie" in saigne or "saignement" in saigne, saigne
+
+typo = " ".join(parts_pour_question("hemoragie")).lower()
+assert "garrot" in typo, typo
+assert "mots:" not in typo, typo
+
+crue = " ".join(parts_pour_question("innondation")).lower()
+assert "inondation" in crue or "crue" in crue or "etage" in crue or "étage" in crue, crue
+
 print("OK", len(aide), "aide,", len(zzzz), "zzzz,", len(blackout), "blackout,", len(telecom), "titre")
 print("blackout:", blackout)
 print("titre:", telecom[0][:80])

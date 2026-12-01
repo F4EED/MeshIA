@@ -1,10 +1,10 @@
 # MeshIA
 
-**Version du document :** 1.18 — 8 novembre 2026 (Europe/Paris)
+**Version du document :** 1.20 — 1 décembre 2026 (Europe/Paris)
 
 À chaque future mise à jour de ce README, incrémenter ce numéro.
 
-Service de réponses **privées MeshCore** : une question envoyée en message privé au nœud `FR42-Meshia` est rapprochée de fiches Markdown indexées dans **SQLite FTS5** (RAG lexical). Avec `MESHIA_LLM=1`, un LLM local **Ollama** (`qwen2.5:0.5b`) reformule la fiche trouvée ; si Ollama est down, la fiche brute est renvoyée. Un **portail web LAN** (Apache → Flask) permet de saisir/importer des fiches et de tester la même recherche, sans passer par la radio. Les embeddings viendront plus tard. Pas d’HTTPS ni d’ouverture Internet pour l’instant.
+Service de réponses **privées MeshCore** : une question envoyée en message privé au nœud `FR-42-Meshia` est rapprochée de fiches Markdown indexées dans **SQLite FTS5** (RAG lexical). La radio sert la fiche brute (`MESHIA_LLM=0` dans l’unité systemd). Ollama (`qwen2.5:0.5b`) ne reformule que si on repasse `MESHIA_LLM=1`. Un **portail web LAN** (Apache → Flask) permet de saisir/importer des fiches et de tester la même recherche, sans passer par la radio. Les embeddings viendront plus tard. Pas d’HTTPS ni d’ouverture Internet pour l’instant.
 
 Dépôt : [github.com/F4EED/MeshIA](https://github.com/F4EED/MeshIA) — **public**, licence [MIT](LICENSE). Racine locale : `C:\Apps\meshia`.
 
@@ -26,8 +26,8 @@ Copie de travail Windows : `C:\Apps\meshia`. Sur le ThinkCentre, le service tour
 [navigateur LAN]                  [téléphone / autre nœud]
         │                                  │  message privé MeshCore
         ▼                                  ▼
-[Apache :80 /meshia]              [nœud Companion USB  FR42-Meshia]
-        │ ProxyPass                        │  /dev/ttyACM0
+[Apache :80 /meshia]              [nœud Companion USB  FR-42-Meshia]
+        │ ProxyPass                        │  /dev/ttyACM1
         ▼                                  ▼
 [meshia-web 127.0.0.1:8765]       [meshia.py]
         │                                  │
@@ -39,9 +39,9 @@ Copie de travail Windows : `C:\Apps\meshia`. Sur le ThinkCentre, le service tour
                         └──  Ollama qwen2.5:0.5b  (radio seulement)
 ```
 
-- **Nœud** : Seeed XIAO ESP32-S3 + Wio-SX1262, firmware Companion Radio USB. Il transporte uniquement les messages privés.
-- **ThinkCentre** : `ingest.py` reconstruit FTS5 ; `meshia.py` (un seul `/dev/ttyACM0`) répond en MP, envoie les adverts, sans boucle DTR.
-- **Portail web** : Flask + Waitress `127.0.0.1:8765`, Apache `ProxyPass /meshia`. Rôles utilisateur / rédacteur / administrateur. Recherche : **toutes** les fiches MATCH. Import URL : aperçu puis Créer.
+- **Nœud** : Seeed XIAO nRF52840, firmware Companion Radio USB, nom annoncé `FR-42-Meshia`. Il transporte uniquement les messages privés.
+- **ThinkCentre** : `ingest.py` reconstruit FTS5 ; `meshia.py` (un seul `/dev/ttyACM1`) répond en MP, envoie les adverts, sans boucle DTR. `/dev/ttyACM0` est un autre adaptateur Espressif : l’unité l’autorise aussi, elle ne l’ouvre pas.
+- **Portail web** : Flask + Waitress `127.0.0.1:8765`, Apache `ProxyPass /meshia`. Rôles utilisateur / rédacteur / administrateur. Recherche : **toutes** les fiches MATCH. Import URL : aperçu puis Créer. Jeton CSRF sur les POST. Le brouillon d’URL n’est pas mis dans le cookie de session.
 - **Radio** : nœud **autorisé** seulement. Un MATCH → la fiche (130 o). Plusieurs → liste de titres puis 2e MP = le titre. `aide` / `zzzz` inchangés. Inconnu → « Inscription en attente. ». Refusé → « Accès refusé. » une fois, puis silence.
 - **Fiches** : **65** dans git ; **66+** sur le ThinkCentre (tests portail, etc.). Titre = mot-clé ; l’essentiel dans ~120 caractères.
 
@@ -53,7 +53,7 @@ Copie de travail Windows : `C:\Apps\meshia`. Sur le ThinkCentre, le service tour
 | OS | **Debian 13** (bannière OpenSSH 10.0p2 Debian-7+deb13u4). Les specs initiales parlaient de Debian 12. |
 | Accès | `meshia@192.168.1.57` (utilisateur `meshia`, sudo, groupe `dialout`) |
 | Dossier | `/opt/meshia` |
-| Nœud | `FR42-Meshia` sur `/dev/ttyACM0` |
+| Nœud | `FR-42-Meshia` (XIAO nRF52840, Companion USB) sur `/dev/ttyACM1` |
 | Radio | EU_868 (869.618 MHz, BW 62.5, SF8, CR8) ; exercice terrain Gaulix plus tard |
 
 Ce cloud n’atteint pas le LAN : le relais passe par la machine GMC-Poste-maitre.
@@ -63,8 +63,8 @@ Ce cloud n’atteint pas le LAN : le relais passe par la machine GMC-Poste-maitr
 - **Étapes 1 à 5** : faites (Debian 13, sudo, nœud MeshCore, venv, paquet `meshcore`).
 - **Étape 6** : faite. `ingest.py`, `meshia.py`, **65** fiches git / **66+** sur la machine.
 - **Étape 8** : faite. Unité systemd `meshia.service` **enabled** + **active**.
-- **Étape 7** : faite. Ollama local `qwen2.5:0.5b`, `MESHIA_LLM=1` (défini dans l’unité systemd) reformule la fiche FTS5, avec fallback texte brut si Ollama est down. RAG = FTS5 ; embeddings plus tard.
-- **Portail web** : fait. `http://192.168.1.57/meshia` (LAN, login/mot de passe). Unité `meshia-web.service` distincte : ne touche ni `meshia.service`, ni `/dev/ttyACM0`, ni Ollama.
+- **Étape 7** : faite, puis coupée sur la radio. Ollama reste installé ; l’unité force `MESHIA_LLM=0` pour renvoyer la fiche SQLite tout de suite. RAG = FTS5 (synonymes `Mots:` + faute de frappe) ; embeddings plus tard.
+- **Portail web** : fait. `http://192.168.1.57/meshia` (LAN, login/mot de passe). Unité `meshia-web.service` distincte : ne touche ni `meshia.service`, ni le port série, ni Ollama. `secret.key` d’au moins 16 caractères, jamais la valeur de développement. CSRF sur les POST. Import URL : pas d’adresse locale, privée ou `file://` ; le texte vient de `<main>` s’il existe ; espaces et lignes vides compactés ; 40 000 caractères max. Le cookie de session ne garde que l’URL source.
 - **Adverts** : faits. Local 1 h, flood 2 h si région `fr-42` (`get_default_flood_scope`), même process série.
 - **Rôles portail** : utilisateur / rédacteur / administrateur (`users.json` hors git).
 - **Recherche web** : toutes les fiches MATCH (pas LIMIT 1).
@@ -76,8 +76,8 @@ Ce cloud n’atteint pas le LAN : le relais passe par la machine GMC-Poste-maitr
 
 - Python 3 du système Debian, `sqlite3` CLI (`sudo apt install sqlite3` si absent), FTS5 (inclus dans le SQLite de Debian).
 - Environnement virtuel `/opt/meshia/.venv` avec `meshcore` et `pyserial`.
-- Ollama (systemd `ollama.service`) et modèle `qwen2.5:0.5b` pour `MESHIA_LLM=1`.
-- Compte `meshia` dans le groupe `dialout`, nœud Companion USB branché sur `/dev/ttyACM0`.
+- Ollama (systemd `ollama.service`) et modèle `qwen2.5:0.5b` seulement si `MESHIA_LLM=1`. L’unité radio laisse `0`.
+- Compte `meshia` dans le groupe `dialout`, compagnon USB `FR-42-Meshia` sur `/dev/ttyACM1` (`MESHIA_SERIAL` dans l’unité).
 - Un **autre** nœud (téléphone / appli companion) pour poser les questions en privé.
 - Portail web : `flask`, `waitress`, `python-docx` dans le venv ; paquets Debian `poppler-utils` et `catdoc` (PDF / .doc) ; Apache `proxy` + `proxy_http`.
 
@@ -119,9 +119,9 @@ Saisie portail : `Blackout énergie`, `Blackout télécom`. Un mot-clé commun (
 
 | Variable | Défaut | Rôle |
 |---|---|---|
-| `MESHIA_SERIAL` | `/dev/ttyACM0` | port série du nœud |
+| `MESHIA_SERIAL` | `/dev/ttyACM0` | port série du nœud (l’unité systemd force `/dev/ttyACM1`) |
 | `MESHIA_DB` | `/opt/meshia/meshia.db` | base SQLite FTS5 |
-| `MESHIA_LLM` | `0` | `1` pour reformuler la fiche via Ollama (l’unité systemd force `1`) |
+| `MESHIA_LLM` | `0` | `1` pour reformuler la fiche via Ollama (l’unité systemd force `0`) |
 | `MESHIA_MODEL` | `qwen2.5:0.5b` | modèle Ollama |
 | `MESHIA_OLLAMA` | `http://127.0.0.1:11434/api/generate` | API generate |
 | `MESHIA_LLM_TIMEOUT` | `45` | secondes avant fallback fiche brute |
@@ -154,29 +154,29 @@ sqlite3 meshia.db "SELECT titre FROM fiches"
 
 Sortie attendue (clone git) : `65 fiches indexées` ; sur le ThinkCentre souvent **66+**. Vérifier FTS5 : `MATCH 'brulure*'` ou `MATCH 'blackout*'`.
 
-Le service 24/7 est **systemd**. Un seul process sur `/dev/ttyACM0` : ne pas lancer `python meshia.py` à la main tant que l’unité tourne.
+Le service 24/7 est **systemd**. Un seul process sur le port de `MESHIA_SERIAL` (`/dev/ttyACM1` dans l’unité) : ne pas lancer `python meshia.py` à la main tant que l’unité tourne.
 
 ```bash
 sudo systemctl status meshia
 sudo journalctl -u meshia -n 50 --no-pager
 ```
 
-Log attendu : `MeshIA prête sur /dev/ttyACM0 (LLM=True)` (unité systemd avec `MESHIA_LLM=1`). La recherche reste du FTS5 ; le LLM ne reformule que la fiche trouvée.
+Log attendu : `MeshIA prête sur /dev/ttyACM1 (LLM=False)` (unité systemd avec `MESHIA_LLM=0` et `MESHIA_SERIAL=/dev/ttyACM1`). La recherche est du FTS5, synonymes compris ; le LLM ne reformule que si on le rallume.
 
 ```bash
 sudo systemctl stop meshia     # libère le port
 sudo systemctl start meshia    # une seule ouverture
 ```
 
-L’unité a `Restart=on-failure`, `RestartSec=30` et `StartLimitBurst=3` / 10 min. `meshia.py` n’ouvre ACM0 qu’une fois par essai (verrou `serial.lock`) : si `create_serial` est None, pause 20 s, **un** retry, puis arrêt propre (pas de boucle DTR toutes les 10 s). systemd peut relancer après 30 s. **Dernier recours** (manuel, pas d’auto-unplug) : `systemctl stop meshia`, débrancher l’USB 5 s, rebrancher 5 s, `start` **une** fois. Ne pas lancer `python meshia.py` tant que l’unité tourne.
+L’unité a `Restart=on-failure`, `RestartSec=30` et `StartLimitBurst=3` / 10 min, et `DeviceAllow` pour `/dev/ttyACM0` et `/dev/ttyACM1`. `meshia.py` n’ouvre le port qu’une fois par essai (verrou `serial.lock`) : si `create_serial` est None, pause 20 s, **un** retry, puis arrêt propre (pas de boucle DTR toutes les 10 s). systemd peut relancer après 30 s. **Dernier recours** (manuel, pas d’auto-unplug) : `systemctl stop meshia`, débrancher l’USB 5 s, rebrancher 5 s, `start` **une** fois. Ne pas lancer `python meshia.py` tant que l’unité tourne.
 
 ### Tests radio
 
-Depuis un **autre** nœud, message privé à `FR42-Meshia` :
+Depuis un **autre** nœud, message privé à `FR-42-Meshia` :
 
 0. Nœud **inconnu** — MeshIA n’exécute pas la question ; MP « Inscription en attente. » ; le nœud apparaît sur [Nœuds](http://192.168.1.57/meshia/noeuds) (admin). Autoriser, puis renvoyer la question.
 1. Nœud **autorisé** : `aide` — liste des sujets.
-2. Une question libre — **un** MATCH : la fiche (130 octets, éventuellement reformulée). **Plusieurs** (ex. `blackout`) : un MP court « Plusieurs : Blackout énergie, Blackout télécom. Lequel transférer ? » ; le 2e MP = ce titre → une fiche.
+2. Une question libre — **un** MATCH : la fiche brute (130 octets). **Plusieurs** (ex. `blackout`) : un MP court « Plusieurs : Blackout énergie, Blackout télécom. Lequel transférer ? » ; le 2e MP = ce titre → une fiche. Une faute proche (`hemoragie`, `innondation`) retrouve la fiche.
 3. `zzzz` — « Rien trouvé. Sujets : … ».
 4. Nœud **refusé** — un MP « Accès refusé. » une fois, puis silence.
 
@@ -184,7 +184,7 @@ Depuis un **autre** nœud, message privé à `FR42-Meshia` :
 
 Après `MeshIA prête`, le **même** process `meshia.py` envoie un advert **local** (`send_advert()`, meshcore 2.3.17) toutes les **1 h**, et un advert **flood** (`send_advert(flood=True)`) toutes les **2 h** seulement si `get_default_flood_scope()` (`scope_name`) contient **fr-42**. Premier envoi ~15 s après le démarrage, puis les intervalles. CLI `region` non supporté sur le Companion (`ERR_CODE_UNSUPPORTED_CMD`) : on utilise le flood_scope. Sinon : skip + log. Pas de second process série.
 
-Logs constatés sur FR42-Meshia : `Advert local (command_ok)` ; `Région (flood_scope) : fr-42` ; `Advert flood (command_ok)`.
+Logs constatés : `Advert local (command_ok)` ; `Région (flood_scope) : #fr-42` ; `Advert flood (command_ok)`. `command_ok` veut dire que le firmware a accepté l’ordre, pas qu’un autre nœud l’a entendu. Le nom annoncé est `FR-42-Meshia`.
 
 ## Portail web (LAN)
 
@@ -201,7 +201,7 @@ python web/init_users.py meshia    # mot de passe sur stdin, une ligne
 
 **Importer** un fichier `txt`, `md`, `pdf`, `doc` ou `docx` : extraction du texte, même pipeline. Les `.doc` anciens sont en best-effort.
 
-**URL** : [http://192.168.1.57/meshia/url](http://192.168.1.57/meshia/url) — coller une adresse http(s) (pas de `file://`). MeshIA affiche d’abord la **fiche proposée** (titre + texte). Rien n’est écrit tant qu’on n’a pas cliqué sur **Créer** (`fiches/*.md` + `ingest.py`). Timeout 15 s, max 1 Mo.
+**URL** : [http://192.168.1.57/meshia/url](http://192.168.1.57/meshia/url) — coller une adresse http(s). Refus : `file://`, `localhost`, `.local`, et toute IP locale, privée, loopback ou lien-local, y compris après redirection (5 au plus). S’il y a un `<main>`, seul ce bloc est gardé. Les espaces successifs deviennent une espace, les lignes vides répétées une seule ligne vide. MeshIA affiche d’abord la **fiche proposée** (titre + texte, 40 000 caractères max). Rien n’est écrit tant qu’on n’a pas cliqué sur **Créer** (`fiches/*.md` + `ingest.py`). Le cookie ne stocke que l’URL : le texte reste dans le formulaire. Timeout 15 s, page max 1 Mo.
 
 **Rôles** (hashes + rôle dans `web/users.json`, chmod 600, hors git) :
 
@@ -230,7 +230,7 @@ Apache : copier `web/apache-meshia.conf` vers `/etc/apache2/conf-available/meshi
 
 ## Pièges connus
 
-1. **Port série ESP32-S3** : ouvertures répétées → nœud muet, `create_serial` renvoie `None` (« No response from meshcore node »). Remède : débrancher 5 s, rebrancher 5 s, un seul script, `fuser -v /dev/ttyACM0` avant.
+1. **Port série** : ouvertures répétées → nœud muet, `create_serial` renvoie `None` (« No response from meshcore node »). Le compagnon en service est sur `/dev/ttyACM1`. Remède : débrancher 5 s, rebrancher 5 s, un seul script, `fuser -v /dev/ttyACM1` avant.
 2. **Heredoc indenté** : `cat > fichier << 'EOF'` collé avec de l’indentation ne se termine jamais (prompt `>`). Ctrl+C, puis `nano`.
 3. **Firmware** : seul **Companion Radio USB** parle sur le série. Room Server, Repeater et Companion BLE ne répondent pas.
 4. **`dmesg`** exige `sudo` sur Debian.

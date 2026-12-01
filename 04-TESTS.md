@@ -34,7 +34,7 @@ sqlite3 meshia.db "SELECT titre, substr(contenu,1,60) FROM fiches WHERE fiches M
 
 Avant de lancer le service, **remettre le nœud dans un état propre** (voir la section « pièges » du fichier 00) :
 
-1. S'assurer qu'aucun script ne tient le port : `fuser -v /dev/ttyACM0` ne doit rien afficher.
+1. S'assurer qu'aucun script ne tient le port du compagnon : `fuser -v /dev/ttyACM1` ne doit rien afficher.
 2. Débrancher l'USB du nœud, attendre 5 secondes, rebrancher, attendre 5 secondes.
 3. Vérifier que le port est revenu : `ls /dev/ttyACM*`.
 
@@ -42,7 +42,7 @@ Ne pas lancer de script de test intermédiaire : lancer directement `meshia.py` 
 
 ## Test 4 — Service lancé
 
-Si `meshia.service` tourne déjà : **ne pas** lancer `python meshia.py` (un seul ACM0). Utiliser `sudo systemctl status meshia` / `journalctl -u meshia -n 30`.
+Si `meshia.service` tourne déjà : **ne pas** lancer `python meshia.py` (un seul port, `/dev/ttyACM1` dans l’unité). Utiliser `sudo systemctl status meshia` / `journalctl -u meshia -n 30`.
 
 Sinon, port libre, **un** lancement :
 
@@ -50,14 +50,14 @@ Sinon, port libre, **un** lancement :
 MESHIA_LLM=0 python meshia.py
 ```
 
-**Validé si** : `MeshIA prête sur /dev/ttyACM0` et pas de boucle « invert dtr » toutes les 10 s.
+**Validé si** : `MeshIA prête sur /dev/ttyACM1 (LLM=False)` et pas de boucle « invert dtr » toutes les 10 s.
 **Sinon** :
 - `create_serial` None après 2 essais : stop, USB 5 s, `start` **une** fois.
 - `AttributeError` ou `TypeError` sur une méthode `mc.` : demander à l'IA de vérifier la version de `meshcore` (`pip show meshcore`) et d'adapter l'appel.
 
 ## Test 5 — Question depuis un autre nœud
 
-Depuis le téléphone (appli companion reliée à **un autre nœud** que celui du ThinkCentre), envoyer un message **privé** à `FR42-Meshia` :
+Depuis le téléphone (appli companion reliée à **un autre nœud** que celui du ThinkCentre), envoyer un message **privé** à `FR-42-Meshia` :
 
 1. `aide` → réponse « Sujets : … » avec la liste des fiches.
 2. `brûlure` → réponse commençant par « Brûlure : Refroidir… ».
@@ -68,7 +68,7 @@ Depuis le téléphone (appli companion reliée à **un autre nœud** que celui d
 **Validé si** : les réponses arrivent, et le journal affiche `Question de … :` et `Envoyé (1/N) :`.
 
 **Sinon** :
-- Le téléphone ne voit pas `FR42-Meshia` : envoyer un « advert » depuis chaque côté pour que les nœuds se découvrent, puis réessayer.
+- Le téléphone ne voit pas `FR-42-Meshia` : envoyer un « advert » depuis chaque côté pour que les nœuds se découvrent, puis réessayer. Le nom porte les tirets.
 - Rien dans le terminal : le message n'arrive pas. Vérifier que c'est bien un message **privé** (pas sur un canal public), et la portée radio.
 - « Contact inconnu » dans le terminal : le téléphone n'est pas dans la liste de contacts du nœud. Faire un advert depuis le téléphone, puis réessayer.
 

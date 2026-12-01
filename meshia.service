@@ -12,8 +12,12 @@ Group=dialout
 SupplementaryGroups=dialout
 WorkingDirectory=/opt/meshia
 ExecStart=/opt/meshia/.venv/bin/python /opt/meshia/meshia.py
-Environment=MESHIA_LLM=1
+Environment=MESHIA_SERIAL=/dev/ttyACM1
+Environment=MESHIA_LLM=0
 Environment=MESHIA_MODEL=qwen2.5:0.5b
+Environment=MESHIA_LLM_PREDICT=48
+Environment=MESHIA_LLM_CTX=512
+Environment=MESHIA_LLM_THREADS=2
 Environment=MESHIA_ADVERT_LOCAL=3600
 Environment=MESHIA_ADVERT_FLOOD=7200
 Environment=MESHIA_FLOOD_REGION=fr-42
@@ -25,6 +29,7 @@ RestartSec=30
 StandardOutput=journal
 StandardError=journal
 DeviceAllow=/dev/ttyACM0 rw
+DeviceAllow=/dev/ttyACM1 rw
 
 [Install]
 WantedBy=multi-user.target

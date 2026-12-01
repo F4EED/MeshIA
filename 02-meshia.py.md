@@ -4,13 +4,13 @@ Le fichier **vivant** est `meshia.py` à la racine du dépôt. Le listing plus b
 
 ## Rôle
 
-Un seul process sur `/dev/ttyACM0` (`meshia.service`). MP MeshCore, FTS5, adverts, pas de second script série.
+Un seul process sur le port de `MESHIA_SERIAL` (`/dev/ttyACM1` dans `meshia.service`). MP MeshCore, FTS5, adverts, pas de second script série.
 
-## Comportement (1.18)
+## Comportement (1.20)
 
 - ACL nœuds (`noeuds.db`, chmod 600, hors git) **avant** toute question : inconnu → MP « Inscription en attente. » ; autorisé → flux ci-dessous ; refusé → « Accès refusé. » une fois, puis silence. Admin : `/meshia/noeuds`.
 - `aide` / `?` / `help` / `liste` : liste des sujets. `zzzz` : « Rien trouvé. Sujets : … ».
-- Un MATCH : la fiche (Ollama si `MESHIA_LLM=1`, sinon brut), découpée 130 o / 3 parts / pause 4 s.
+- Un MATCH : la fiche brute (`MESHIA_LLM=0`), découpée 130 o / 3 parts / pause 4 s. La ligne `Mots:` est indexée, elle n’est pas envoyée. Une faute proche d’un titre ou d’un synonyme retrouve la fiche. Ollama seulement si `MESHIA_LLM=1`.
 - Plusieurs MATCH : un MP « Plusieurs : Titre A, Titre B. Lequel transférer ? » ; le 2e MP = le titre exact → cette fiche.
 - Adverts (même process) : local `send_advert()` 1 h ; flood `send_advert(flood=True)` 2 h si `get_default_flood_scope()` contient `fr-42`.
 - Série : verrou `serial.lock` ; `create_serial` None → pause 20 s, **un** retry, puis exit (pas de boucle DTR 10 s). systemd `RestartSec=30`, `StartLimitBurst=3`. USB 5 s = dernier recours.
@@ -19,9 +19,9 @@ Un seul process sur `/dev/ttyACM0` (`meshia.service`). MP MeshCore, FTS5, advert
 
 | Variable | Défaut | Rôle |
 |---|---|---|
-| `MESHIA_SERIAL` | `/dev/ttyACM0` | port série du nœud |
+| `MESHIA_SERIAL` | `/dev/ttyACM0` | port série (l’unité force `/dev/ttyACM1`) |
 | `MESHIA_DB` | `/opt/meshia/meshia.db` | base SQLite |
-| `MESHIA_LLM` | `0` | `1` reformule la fiche (unité systemd force `1`) |
+| `MESHIA_LLM` | `0` | `1` reformule la fiche (unité systemd force `0`) |
 | `MESHIA_MAXLEN` | `130` | taille max d'un message, en octets |
 | `MESHIA_MAXPARTS` | `3` | nombre max de messages par réponse |
 | `MESHIA_MATCH_MAX` | `3` | titres listés si plusieurs MATCH |

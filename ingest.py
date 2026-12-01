@@ -1,13 +1,14 @@
-import os, pathlib, sqlite3, sys
+import os, pathlib, re, sqlite3, sys
 
 DB = os.environ.get("MESHIA_DB", "/opt/meshia/meshia.db")
 dossier = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "fiches")
+_LIGNE_MOTS = re.compile(r"(?i)^mots(?:\s*-?\s*cl[eé]s)?\s*:\s*(.*)$")
 
 con = sqlite3.connect(DB)
 con.execute("DROP TABLE IF EXISTS fiches")
 con.execute(
     "CREATE VIRTUAL TABLE fiches USING fts5("
-    "titre, contenu, fichier UNINDEXED, "
+    "titre, contenu, mots, fichier UNINDEXED, "
     "tokenize='unicode61 remove_diacritics 2')"
 )
 
@@ -18,10 +19,21 @@ for f in sorted(dossier.glob("*.md")):
     if lignes and lignes[0].startswith("#"):
         titre = lignes[0].lstrip("# ").strip()
         lignes = lignes[1:]
-    contenu = " ".join(l.strip() for l in lignes if l.strip())
+    corps = []
+    mots = []
+    for brut in lignes:
+        ligne = brut.strip()
+        if not ligne:
+            continue
+        m = _LIGNE_MOTS.match(ligne)
+        if m:
+            mots.append(m.group(1).strip())
+            continue
+        corps.append(ligne)
+    contenu = " ".join(corps)
     con.execute(
-        "INSERT INTO fiches(titre, contenu, fichier) VALUES (?, ?, ?)",
-        (titre, contenu, f.name),
+        "INSERT INTO fiches(titre, contenu, mots, fichier) VALUES (?, ?, ?, ?)",
+        (titre, contenu, " ".join(mots), f.name),
     )
     n += 1
 
