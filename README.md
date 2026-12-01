@@ -1,6 +1,6 @@
 # MeshIA
 
-**Version du document :** 1.22 — 1 décembre 2026 (Europe/Paris)
+**Version du document :** 1.23 — 1 décembre 2026 (Europe/Paris)
 
 À chaque future mise à jour de ce README, incrémenter ce numéro.
 
@@ -25,6 +25,8 @@ git clone https://github.com/F4EED/MeshIA.git
 Copie de travail Windows : `C:\Apps\meshia`. Sur le ThinkCentre, le service tourne dans `/opt/meshia` (on y déploie `ingest.py`, `meshia.py`, `fiches/` et `meshia.service` ; ne pas versionner `.venv`, `meshia.db` ni de secrets).
 
 ## Architecture
+
+![Architecture du système MeshIA](docs/Architecture_du_système_MeshIA.png)
 
 ```
 [navigateur LAN]                  [téléphone / autre nœud]
