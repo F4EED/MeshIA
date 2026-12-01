@@ -12,7 +12,8 @@ Lit tous les fichiers `*.md` d'un dossier (par défaut `fiches/`) et construit u
 - Tokenizer `unicode61 remove_diacritics 2` : « brulure » trouve « Brûlure ».
 - Colonnes : `titre`, `contenu`, `mots`, `fichier` (non indexée). Le code de vérité est `ingest.py`.
 - Variable d'environnement : `MESHIA_DB` (chemin de la base, défaut `/opt/meshia/meshia.db`).
-- Sortie attendue : `N fiches indexées` (git : 65 ; ThinkCentre souvent 66+). Le portail relance `ingest.py` après Créer.
+- Le champ `fichier` est le chemin relatif (`fr-alert/alerte.md`), pas seulement le nom.
+- Sortie attendue : `N fiches indexées` (git : 91 ; ThinkCentre souvent 92+). Le portail relance `ingest.py` après Créer.
 
 ## Création du fichier
 
@@ -41,7 +42,9 @@ con.execute(
 )
 
 n = 0
-for f in sorted(dossier.glob("*.md")):
+fichiers = list(dossier.glob("*.md"))
+fichiers += list((dossier / "fr-alert").glob("*.md")) if (dossier / "fr-alert").is_dir() else []
+for f in sorted(set(fichiers), key=lambda x: x.as_posix()):
     lignes = f.read_text(encoding="utf-8").strip().splitlines()
     titre = f.stem
     if lignes and lignes[0].startswith("#"):
@@ -59,7 +62,7 @@ for f in sorted(dossier.glob("*.md")):
         corps.append(ligne)
     con.execute(
         "INSERT INTO fiches(titre, contenu, mots, fichier) VALUES (?, ?, ?, ?)",
-        (titre, " ".join(corps), " ".join(mots), f.name),
+        (titre, " ".join(corps), " ".join(mots), f.relative_to(dossier).as_posix()),
     )
     n += 1
 

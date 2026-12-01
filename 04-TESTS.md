@@ -16,7 +16,7 @@ ls fiches               # au moins 3 fichiers .md
 python ingest.py fiches
 ```
 
-**Validé si** : la sortie est `N fiches indexées` avec N égal au nombre de `.md` dans `fiches/` (git : 65 ; ThinkCentre souvent 66+).
+**Validé si** : la sortie est `N fiches indexées` avec N égal au nombre de `.md` dans `fiches/` (git : 91 ; ThinkCentre souvent 92+).
 **Sinon** : vérifier que les fiches sont en UTF-8 et que le dossier est bien `fiches/`.
 
 ## Test 2 — Recherche directe dans SQLite (sans le mesh)
@@ -96,7 +96,7 @@ Si les parties arrivent dans le désordre ou sont perdues, augmenter `MESHIA_PAU
 
 Cocher dans le TODO :
 
-- [x] `python ingest.py fiches` → « N fiches indexées » (git 65 ; ThinkCentre 66+)
+- [x] `python ingest.py fiches` → « N fiches indexées » (git 91 ; ThinkCentre 92+)
 - [x] recherche SQLite directe OK
 - [x] `meshia.service` répond depuis un autre nœud (ne pas lancer `python meshia.py` si l’unité tourne)
 - [x] troncature : `MESHIA_MAXLEN=130` / `MESHIA_MAXPARTS=3` / `MESHIA_PAUSE=4`
