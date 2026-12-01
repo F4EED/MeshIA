@@ -1,6 +1,6 @@
 # MeshIA
 
-**Version du document :** 1.32 — 1 décembre 2026 (Europe/Paris)
+**Version du document :** 1.33 — 1 décembre 2026 (Europe/Paris)
 
 À chaque future mise à jour de ce README, incrémenter ce numéro.
 
@@ -196,6 +196,16 @@ Depuis un **autre** nœud, message privé à `FR-42-Meshia` :
 2. Une question libre — d’abord les limites, puis **un** MATCH : la fiche brute (130 octets). **Plusieurs** (ex. `blackout`) : un MP court « Plusieurs : Blackout énergie, Blackout télécom. Lequel transférer ? » ; le MP suivant = ce titre → limites, puis une fiche. Une faute proche (`hemoragie`, `innondation`) retrouve la fiche.
 3. `zzzz` — limites, puis « Rien trouvé. Sujets : … ».
 4. Nœud **refusé** — un MP « Accès refusé. » une fois, puis silence.
+
+### Question loin du nœud (répéteurs)
+
+À portée du ThinkCentre, le compagnon peut mémoriser un chemin **direct** (0 saut) vers `FR-42-Meshia`. Au bureau, ce chemin ne passe par aucun répéteur : l’émission est entendue alentour, les répéteurs ne la relaient pas, et Meshia ne répond pas. L’appli affiche alors « entendu par N répéteurs ». L’accusé qui compte est celui du contact `FR-42-Meshia`.
+
+Avant la question : conversation **privée** de ce contact, menu **Chemin**, **Flood (reset)**. L’en-tête passe à `[?]`. On peut aussi laisser le doigt sur **Envoyer** et choisir **flood** pour ce seul message. Écrire la question (`pmr`, `aide`, …) dans cette conversation. Un message de salon est répété de la même façon, et Meshia ne le lit pas.
+
+À l’accusé de `FR-42-Meshia`, le compagnon garde la route des répéteurs. Les questions suivantes depuis le même endroit l’empruntent. De retour à portée directe, un advert peut réenregistrer le chemin 0 saut. Le jour suivant, hors de portée, refaire **Flood (reset)** si l’en-tête n’affiche plus `[?]`.
+
+L’advert **local** (toutes les 1 h) ne sort pas du voisinage du nœud. Seul l’advert **flood** (toutes les 2 h, région `fr-42`) peut être entendu via les répéteurs.
 
 ### Advert (même process série)
 
