@@ -1,6 +1,6 @@
 # MeshIA
 
-**Version du document :** 1.33 — 1 décembre 2026 (Europe/Paris)
+**Version du document :** 1.34 — 1 décembre 2026 (Europe/Paris)
 
 À chaque future mise à jour de ce README, incrémenter ce numéro.
 
@@ -199,7 +199,7 @@ Depuis un **autre** nœud, message privé à `FR-42-Meshia` :
 
 ### Question loin du nœud (répéteurs)
 
-À portée du ThinkCentre, le compagnon peut mémoriser un chemin **direct** (0 saut) vers `FR-42-Meshia`. Au bureau, ce chemin ne passe par aucun répéteur : l’émission est entendue alentour, les répéteurs ne la relaient pas, et Meshia ne répond pas. L’appli affiche alors « entendu par N répéteurs ». L’accusé qui compte est celui du contact `FR-42-Meshia`.
+À portée du ThinkCentre, le compagnon peut mémoriser un chemin **direct** (0 saut) vers `FR-42-Meshia`. Sur le terrain, éloigné du nœud Meshia, ce chemin ne passe par aucun répéteur : l’émission est entendue alentour, les répéteurs ne la relaient pas, et Meshia ne répond pas. L’appli affiche alors « entendu par N répéteurs ». L’accusé qui compte est celui du contact `FR-42-Meshia`.
 
 Avant la question : conversation **privée** de ce contact, menu **Chemin**, **Flood (reset)**. L’en-tête passe à `[?]`. On peut aussi laisser le doigt sur **Envoyer** et choisir **flood** pour ce seul message. Écrire la question (`pmr`, `aide`, …) dans cette conversation. Un message de salon est répété de la même façon, et Meshia ne le lit pas.
 
