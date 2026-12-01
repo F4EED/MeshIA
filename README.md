@@ -1,12 +1,16 @@
 # MeshIA
 
-**Version du document :** 1.23 — 1 décembre 2026 (Europe/Paris)
+**Version du document :** 1.32 — 1 décembre 2026 (Europe/Paris)
 
 À chaque future mise à jour de ce README, incrémenter ce numéro.
 
 Service de réponses **privées MeshCore** : une question envoyée en message privé au nœud `FR-42-Meshia` est rapprochée de fiches Markdown indexées dans **SQLite FTS5** (RAG lexical). La radio sert la fiche brute (`MESHIA_LLM=0` dans l’unité systemd). Ollama (`qwen2.5:0.5b`) ne reformule que si on repasse `MESHIA_LLM=1`. Un **portail web LAN** (Apache → Flask) permet de saisir/importer des fiches et de tester la même recherche, sans passer par la radio. Les embeddings viendront plus tard. Pas d’HTTPS ni d’ouverture Internet pour l’instant.
 
 Dépôt : [github.com/F4EED/MeshIA](https://github.com/F4EED/MeshIA) — **public**, licence [MIT](LICENSE). Racine locale : `C:\Apps\meshia`.
+
+## Avertissement — gestes de secours
+
+Les fiches livrées d’origine (secourisme, préparation, radio, etc.) sont là pour **donner des exemples** de contenu et de format : elles ne sont pas à prendre au pied de la lettre. Celles qui décrivent des gestes (réanimation, hémorragie, plaie, brûlure, étouffement, position latérale de sécurité, fracture, etc.) restent de simples rappels indicatifs, souvent raccourcis pour tenir dans un message radio d’environ 130 octets. Elles ne constituent ni un avis médical, ni un protocole de soins, ni une formation : elles ne remplacent pas le PSC1, les gestes qui sauvent, l’enseignement d’un organisme agréé, ni l’intervention d’un professionnel de santé. Il est préférable de s’y préparer à l’avance et de se former au secourisme auprès d’une association agréée pour cela. Avant chaque réponse envoyée en radio, un message court rappelle ces limites. En situation réelle, alerter les secours — **15** (SAMU), **18** (pompiers), **112** ou **114** (SMS) — avant toute autre action. L’autrice, les contributeurs et toute personne qui exploite MeshIA ne peuvent être tenus responsables d’un geste effectué, omis, retardé ou mal compris à partir de ces textes, ni d’un dommage corporel, matériel ou moral lié à une information incomplète, erronée, périmée, mal indexée ou tronquée par la radio. Chacun lit et applique ces indications à ses propres risques. Ce paragraphe avertit les lecteurs du dépôt. Il ne vaut pas, à lui seul, une exonération de responsabilité en droit français : il ne concerne que les personnes qui en ont pris connaissance, et il laisse entière une faute qui causerait un dommage.
 
 ## FR-Alert (mise a jour automatique)
 
@@ -48,7 +52,7 @@ Copie de travail Windows : `C:\Apps\meshia`. Sur le ThinkCentre, le service tour
 - **Nœud** : Seeed XIAO nRF52840, firmware Companion Radio USB, nom annoncé `FR-42-Meshia`. Il transporte uniquement les messages privés.
 - **ThinkCentre** : `ingest.py` reconstruit FTS5 ; `meshia.py` (un seul `/dev/ttyACM1`) répond en MP, envoie les adverts, sans boucle DTR. `/dev/ttyACM0` est un autre adaptateur Espressif : l’unité l’autorise aussi, elle ne l’ouvre pas.
 - **Portail web** : Flask + Waitress `127.0.0.1:8765`, Apache `ProxyPass /meshia`. Rôles utilisateur / rédacteur / administrateur. Recherche : **toutes** les fiches MATCH. Import URL : aperçu puis Créer. Jeton CSRF sur les POST. Le brouillon d’URL n’est pas mis dans le cookie de session.
-- **Radio** : nœud **autorisé** seulement. Un MATCH → la fiche (130 o). Plusieurs → liste de titres puis 2e MP = le titre. `aide` / `zzzz` inchangés. Inconnu → « Inscription en attente. ». Refusé → « Accès refusé. » une fois, puis silence.
+- **Radio** : nœud **autorisé** seulement. Avant la réponse, un MP de limites (`MESHIA_AVIS`) : « Limites : fiches d'exemple, Meshia ne peut pas être tenue responsable. -> Urgence : 15/18/112. Se former (association agréée). » La fiche part dès l’ACK de ce MP, ou au plus tard après `MESHIA_PAUSE` (4 s) si l’ACK tarde. Le journal dit `MP en cours` puis `ACK` ou `Suite sans ACK`. Un refus du compagnon est réessayé. Il ne compte pas dans `MESHIA_MAXPARTS`. Un MATCH → la fiche (130 o). Plusieurs → liste de titres puis 2e MP = le titre. `aide` / `zzzz` inchangés, toujours précédés de ce MP. Inconnu → « Inscription en attente. ». Refusé → « Accès refusé. » une fois, puis silence. Ces deux messages d’accès, et les adverts, ne portent pas l’avis.
 - **Fiches** : **106** dans git ; **106** sur le ThinkCentre (tests portail, etc.). Titre = mot-clé ; l’essentiel dans ~120 caractères.
 
 ## Matériel et machine
@@ -77,6 +81,7 @@ Ce cloud n’atteint pas le LAN : le relais passe par la machine GMC-Poste-maitr
 - **Radio** : si plusieurs MATCH, liste de titres puis 2e MP = le titre.
 - **Série** : verrou `serial.lock`, 2 essais, pause 20 s, pas de boucle DTR ; USB 5 s = dernier recours.
 - **Nœuds** : liste d’attente admin. Inconnu enregistré dans `noeuds.db` (hors git, chmod 600). Page [Nœuds](http://192.168.1.57/meshia/noeuds) : Autoriser / Refuser. Pas visible rédacteur/utilisateur. Adverts inchangés.
+- **Statistiques** : page admin seulement. Chaque recherche du portail et chaque message privé radio est une ligne de `demandes.db` (chmod 600, hors git) : qui a demandé, demandes les plus utilisées, fiches renvoyées, 30 dernières. Périodes 7, 30, 90 jours ou tout. [Statistiques](http://192.168.1.57/meshia/statistiques).
 
 ## Prérequis
 
@@ -104,6 +109,8 @@ Sur le ThinkCentre, sous `/opt/meshia` :
   meshia.db       # généré par ingest.py (non versionné)
   noeuds.db       # liste d’attente MeshCore (chmod 600, hors git)
   noeuds.py
+  demandes.py     # journal des demandes (portail et radio)
+  demandes.db     # sqlite du journal (chmod 600, hors git)
   web/            # portail Flask, conf Apache, unité meshia-web
     users.json    # hashes de mots de passe, chmod 600, hors git
     secret.key    # secret de session, chmod 600, hors git
@@ -136,7 +143,8 @@ Saisie portail : `Blackout énergie`, `Blackout télécom`. Un mot-clé commun (
 | `MESHIA_MAXLEN` | `130` | taille max d’un message, en octets UTF-8 |
 | `MESHIA_MAXPARTS` | `3` | nombre max de messages par réponse |
 | `MESHIA_MATCH_MAX` | `3` | titres proposés si plusieurs fiches MATCH |
-| `MESHIA_PAUSE` | `4` | secondes entre deux parties |
+| `MESHIA_PAUSE` | `4` | délai max entre l’avis et la fiche, et entre les parties. Moins si l’ACK arrive avant |
+| `MESHIA_AVIS` | texte des limites | MP envoyé avant chaque réponse autorisée. Chaîne vide = aucun avis |
 | `MESHIA_ADVERT_LOCAL` | `3600` | intervalle (s) d’un advert local (`send_advert`, sans flood) |
 | `MESHIA_ADVERT_FLOOD` | `7200` | intervalle (s) d’un advert flood, seulement si région `fr-42` |
 | `MESHIA_FLOOD_REGION` | `fr-42` | tag de région exigé pour le flood |
@@ -147,6 +155,7 @@ Saisie portail : `Blackout énergie`, `Blackout télécom`. Un mot-clé commun (
 | `MESHIA_WEB_USERS` | `/opt/meshia/web/users.json` | identifiants hashés (chmod 600, hors git) |
 | `MESHIA_WEB_SECRET` | `/opt/meshia/web/secret.key` | secret de session Flask (chmod 600, hors git) |
 | `MESHIA_NOEUDS` | `/opt/meshia/noeuds.db` | nœuds attente / autorisés / refusés (chmod 600, hors git) |
+| `MESHIA_DEMANDES` | `/opt/meshia/demandes.db` | journal des demandes portail et radio (chmod 600, hors git) |
 
 ## Indexer et lancer
 
@@ -183,9 +192,9 @@ L’unité a `Restart=on-failure`, `RestartSec=30` et `StartLimitBurst=3` / 10 m
 Depuis un **autre** nœud, message privé à `FR-42-Meshia` :
 
 0. Nœud **inconnu** — MeshIA n’exécute pas la question ; MP « Inscription en attente. » ; le nœud apparaît sur [Nœuds](http://192.168.1.57/meshia/noeuds) (admin). Autoriser, puis renvoyer la question.
-1. Nœud **autorisé** : `aide` — liste des sujets.
-2. Une question libre — **un** MATCH : la fiche brute (130 octets). **Plusieurs** (ex. `blackout`) : un MP court « Plusieurs : Blackout énergie, Blackout télécom. Lequel transférer ? » ; le 2e MP = ce titre → une fiche. Une faute proche (`hemoragie`, `innondation`) retrouve la fiche.
-3. `zzzz` — « Rien trouvé. Sujets : … ».
+1. Nœud **autorisé** : `aide` — d’abord le MP des limites, puis la liste des sujets.
+2. Une question libre — d’abord les limites, puis **un** MATCH : la fiche brute (130 octets). **Plusieurs** (ex. `blackout`) : un MP court « Plusieurs : Blackout énergie, Blackout télécom. Lequel transférer ? » ; le MP suivant = ce titre → limites, puis une fiche. Une faute proche (`hemoragie`, `innondation`) retrouve la fiche.
+3. `zzzz` — limites, puis « Rien trouvé. Sujets : … ».
 4. Nœud **refusé** — un MP « Accès refusé. » une fois, puis silence.
 
 ### Advert (même process série)
@@ -213,17 +222,19 @@ python web/init_users.py meshia    # mot de passe sur stdin, une ligne
 
 **Rôles** (hashes + rôle dans `web/users.json`, chmod 600, hors git) :
 
-| Profil | Recherche | Saisir / importer / URL | Nœuds | Comptes |
-|---|---|---|---|---|
-| **utilisateur** | oui | non (403) | non (403) | non (403) |
-| **rédacteur** | oui | oui | non (403) | non (403) |
-| **administrateur** | oui | oui | oui | oui |
+| Profil | Recherche | Saisir / importer / URL | Nœuds | Statistiques | Comptes |
+|---|---|---|---|---|---|
+| **utilisateur** | oui | non (403) | non (403) | non (403) | non (403) |
+| **rédacteur** | oui | oui | non (403) | non (403) | non (403) |
+| **administrateur** | oui | oui | oui | oui | oui |
 
 Le compte `meshia` reste **administrateur** (rôle non rétrogradable, compte non supprimable). Les menus ne montrent que les pages autorisées ; une URL directe hors rôle renvoie **403**.
 
 **Nœuds** (administrateurs) : [http://192.168.1.57/meshia/noeuds](http://192.168.1.57/meshia/noeuds) — attente / autorisés / refusés, boutons Autoriser et Refuser.
 
 **Utilisateurs** (administrateurs) : [http://192.168.1.57/meshia/utilisateurs](http://192.168.1.57/meshia/utilisateurs) — lister, créer (avec profil), changer mot de passe, changer le profil, supprimer. Jamais les mots de passe en clair.
+
+**Statistiques** (administrateurs) : [http://192.168.1.57/meshia/statistiques](http://192.168.1.57/meshia/statistiques) — lien dans la barre, à côté de Nœuds. Qui a fait des demandes (compte du portail ou nom du nœud radio), demandes les plus utilisées (majuscules, accents et espaces regroupés), fiches les plus renvoyées, 30 dernières. Filtres 7 jours, 30 jours (défaut), 90 jours, tout. L’historique commence au déploiement : les recherches d’avant ne sont pas reconstituées. Un autre profil ne voit pas le lien ; l’URL directe renvoie 403.
 
 **Recherche** : [http://192.168.1.57/meshia/recherche](http://192.168.1.57/meshia/recherche) — GET `?q=…`. Toutes les fiches FTS5 MATCH s’affichent (ex. `blackout` → Blackout énergie **et** Blackout télécom), sans Ollama. Login conserve `?q=` après connexion. Rien trouvé : « Rien trouvé. Sujets : … ». Ctrl+F5 si cache.
 
@@ -243,7 +254,7 @@ Apache : copier `web/apache-meshia.conf` vers `/etc/apache2/conf-available/meshi
 3. **Firmware** : seul **Companion Radio USB** parle sur le série. Room Server, Repeater et Companion BLE ne répondent pas.
 4. **`dmesg`** exige `sudo` sur Debian.
 5. **Payload MeshCore** ~130–150 octets : réponses découpées (`MESHIA_MAXLEN` / `MESHIA_MAXPARTS` / `MESHIA_PAUSE`). Si un message est refusé, baisser `MESHIA_MAXLEN` (ex. 110) ; si les parties se perdent, augmenter `MESHIA_PAUSE` (ex. 6).
-6. **Secrets du portail** : `web/users.json`, `web/secret.key` et `noeuds.db` hors git, `chmod 600`. Ne pas les coller dans le README.
+6. **Secrets et journaux locaux** : `web/users.json`, `web/secret.key`, `noeuds.db` et `demandes.db` hors git, `chmod 600`. Ne pas les coller dans le README.
 
 ## Documentation
 

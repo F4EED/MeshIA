@@ -37,6 +37,7 @@ for _p in (str(WEB), str(ROOT)):
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(WEB))
 
+from demandes import CANAUX, ISSUES, PERIODES, enregistrer, resume  # noqa: E402
 from extract import ALLOWED_EXT, ExtractError, extraire_texte  # noqa: E402
 from fetch_url import FetchError, fetch_fiche, normaliser_blancs  # noqa: E402
 from meshia import chercher_tous, lister_titres  # noqa: E402
@@ -457,12 +458,62 @@ def recherche():
             bool(resultat.get("vide")),
             resultat.get("titre"),
         )
+        if resultat.get("aide"):
+            issue, titre = "aide", ""
+        elif resultat.get("vide"):
+            contenu = resultat.get("contenu") or ""
+            issue, titre = ("erreur", "") if contenu.startswith("Erreur") else ("vide", "")
+        else:
+            issue, titre = "trouve", resultat.get("titre") or ""
+        try:
+            enregistrer("web", session.get("user") or "?", question, issue, titre=titre)
+        except (OSError, sqlite3.Error) as e:
+            log.warning("Journal demandes : %s", e)
     elif request.method == "POST":
         flash("Saisissez une question ou un mot-clé.", "err")
     resp = app.make_response(render_template("recherche.html", question=question, resultat=resultat))
     resp.headers["Cache-Control"] = "no-store, no-cache, must-revalidate"
     resp.headers["Pragma"] = "no-cache"
     return resp
+
+
+@app.route("/meshia/statistiques")
+@role_min("administrateur")
+def statistiques():
+    brut = (request.args.get("jours") or "30").strip()
+    if brut == "tout":
+        jours = None
+    else:
+        try:
+            jours = int(brut)
+        except ValueError:
+            jours = 30
+        if jours not in (7, 30, 90):
+            jours = 30
+            brut = "30"
+    try:
+        data = resume(jours)
+    except (OSError, sqlite3.Error) as e:
+        flash(f"Journal des demandes illisible : {e}", "err")
+        data = {
+            "total": 0,
+            "personnes": 0,
+            "distinctes": 0,
+            "par_canal": {"web": 0, "radio": 0},
+            "par_issue": {},
+            "auteurs": [],
+            "questions": [],
+            "fiches": [],
+            "recentes": [],
+        }
+    return render_template(
+        "statistiques.html",
+        data=data,
+        jours=brut if brut in ("7", "30", "90", "tout") else "30",
+        periodes=PERIODES,
+        canaux=CANAUX,
+        issues=ISSUES,
+    )
 
 
 @app.route("/meshia/utilisateurs", methods=["GET", "POST"])

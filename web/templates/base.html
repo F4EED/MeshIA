@@ -170,7 +170,9 @@
     .actions { display: flex; flex-wrap: wrap; gap: 0.4rem; }
     .actions button { margin-top: 0; width: auto; padding: 0.4rem 0.7rem; }
     footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 1.2rem; }
+    main.large { max-width: 56rem; }
   </style>
+  {% block head %}{% endblock %}
 </head>
 <body>
   <header>
@@ -187,6 +189,7 @@
     {% endif %}
     {% if peut_admin %}
     <a href="{{ url_for('noeuds') }}" class="{{ 'actif' if actif == 'noeuds' else '' }}">Nœuds</a>
+    <a href="{{ url_for('statistiques') }}" class="{{ 'actif' if actif == 'statistiques' else '' }}">Statistiques</a>
     <a href="{{ url_for('utilisateurs') }}" class="{{ 'actif' if actif == 'utilisateurs' else '' }}">Utilisateurs</a>
     {% endif %}
     <span class="spacer"></span>
@@ -196,7 +199,7 @@
     </form>
   </nav>
   {% endif %}
-  <main>
+  <main class="{% block main_class %}{% endblock %}">
     {% with messages = get_flashed_messages(with_categories=true) %}
       {% if messages %}
         <ul class="flash">

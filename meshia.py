@@ -1,4 +1,5 @@
-import asyncio, json, logging, os, re, sqlite3, sys, unicodedata, urllib.error, urllib.request
+import asyncio, json, logging, os, re, sqlite3, sys, time, unicodedata, urllib.error, urllib.request
+from demandes import enregistrer
 from noeuds import decision_mp, marquer_refuse_notifie
 
 PORT = os.environ.get("MESHIA_SERIAL", "/dev/ttyACM0")
@@ -12,6 +13,11 @@ LLM_CTX = max(128, int(os.environ.get("MESHIA_LLM_CTX", "512")))
 LLM_THREADS = max(1, int(os.environ.get("MESHIA_LLM_THREADS", "2")))
 MAX_OCTETS = int(os.environ.get("MESHIA_MAXLEN", "130"))
 MAX_PARTS = int(os.environ.get("MESHIA_MAXPARTS", "3"))
+AVIS_DEFAUT = (
+    "Limites : fiches d'exemple, Meshia ne peut pas être tenue responsable. "
+    "-> Urgence : 15/18/112. Se former (association agréée)."
+)
+AVIS_RADIO = os.environ.get("MESHIA_AVIS", AVIS_DEFAUT).strip()
 PAUSE = float(os.environ.get("MESHIA_PAUSE", "4"))
 MATCH_RADIO_MAX = max(1, int(os.environ.get("MESHIA_MATCH_MAX", "3")))
 ADVERT_LOCAL_S = float(os.environ.get("MESHIA_ADVERT_LOCAL", "3600"))
@@ -284,6 +290,33 @@ def _type_ev(ev):
     return getattr(t, "value", t)
 
 
+_DERNIER_TS = 0
+
+
+def ts_suivant(maintenant=None):
+    """Deux MP du même expéditeur avec la même seconde n'en font qu'un sur le récepteur."""
+    global _DERNIER_TS
+    if maintenant is None:
+        maintenant = time.time()
+    ts = int(maintenant)
+    if ts <= _DERNIER_TS:
+        ts = _DERNIER_TS + 1
+    _DERNIER_TS = ts
+    return ts
+
+
+def code_erreur(ev):
+    """None si le compagnon a accepté le MP. Sinon le code firmware (3 = file pleine)."""
+    if ev is None:
+        return None
+    if _type_ev(ev) not in ("command_error", "error"):
+        return None
+    payload = getattr(ev, "payload", None)
+    if isinstance(payload, dict) and payload.get("error_code") is not None:
+        return int(payload["error_code"])
+    return -1
+
+
 def _texte_ev(ev):
     p = getattr(ev, "payload", None)
     if isinstance(p, dict):
@@ -447,34 +480,159 @@ def liste_choix_titres(titres):
     return prefix + ", ".join(choisis) + suffix
 
 
-def parts_pour_question(question):
-    """Radio : 1 MATCH → fiche ; plusieurs → liste de titres ; 2e MP = le titre."""
+def _reponse_radio(question):
+    """Parts radio, issue (journal) et titre de fiche s'il y en a une seule."""
     q = question.strip()
     if q.lower() in ("aide", "?", "help", "liste"):
         titres = lister_titres()
         texte = "Sujets : " + ", ".join(titres) if titres else "Aucune fiche."
-        return decouper(texte, MAX_OCTETS, MAX_PARTS)
+        return decouper(texte, MAX_OCTETS, MAX_PARTS), "aide", ""
     exact = fiche_par_titre_exact(q)
     if exact:
         titre, contenu = exact
-        return decouper(reformuler(q, titre, contenu), MAX_OCTETS, MAX_PARTS)
+        return decouper(reformuler(q, titre, contenu), MAX_OCTETS, MAX_PARTS), "trouve", titre
     trouves = chercher_tous(q, limite=MATCH_RADIO_MAX)
     if not trouves:
         titres = lister_titres()
-        return decouper(
-            "Rien trouvé. Sujets : " + ", ".join(titres[:15]),
-            MAX_OCTETS,
-            MAX_PARTS,
+        return (
+            decouper(
+                "Rien trouvé. Sujets : " + ", ".join(titres[:15]),
+                MAX_OCTETS,
+                MAX_PARTS,
+            ),
+            "vide",
+            "",
         )
     if len(trouves) == 1:
         titre, contenu = trouves[0]
-        return decouper(reformuler(q, titre, contenu), MAX_OCTETS, MAX_PARTS)
+        return decouper(reformuler(q, titre, contenu), MAX_OCTETS, MAX_PARTS), "trouve", titre
     choix = liste_choix_titres([t for t, _ in trouves])
-    return decouper(choix, MAX_OCTETS, 1)
+    return decouper(choix, MAX_OCTETS, 1), "choix", ""
+
+
+def parts_pour_question(question):
+    """Radio : 1 MATCH → fiche ; plusieurs → liste de titres ; 2e MP = le titre."""
+    parts, _issue, _titre = _reponse_radio(question)
+    return parts
+
+
+def preparer_radio(question):
+    """Envois (avis compris) et bilan pour le journal des demandes."""
+    parts, issue, titre = _reponse_radio(question)
+    avis = message_avis()
+    envois = [avis, *parts] if avis else list(parts)
+    return envois, issue, titre
+
+
+def message_avis():
+    """Un MP court avant la réponse. Chaîne vide : aucun envoi."""
+    texte = AVIS_RADIO
+    if not texte:
+        return ""
+    brut = texte.encode("utf-8")
+    if len(brut) <= MAX_OCTETS:
+        return texte
+    return brut[:MAX_OCTETS].decode("utf-8", "ignore").rstrip()
+
+
+def envois_radio(question):
+    """Limites, puis les parties de la réponse. L'avis ne compte pas dans MAX_PARTS."""
+    envois, _issue, _titre = preparer_radio(question)
+    return envois
 
 
 def construire_reponse(question):
     return " ".join(parts_pour_question(question))
+
+
+def _ack_code(payload):
+    if not isinstance(payload, dict):
+        return ""
+    raw = payload.get("expected_ack")
+    if isinstance(raw, (bytes, bytearray)):
+        return raw.hex()
+    if raw:
+        return str(raw)
+    return ""
+
+
+async def envoyer_texte(mc, contact, texte):
+    """Un MP, puis la suite au plus tard après PAUSE secondes.
+
+    L'ACK du M9 peut mettre longtemps à revenir. On ne l'attend pas au-delà
+    de PAUSE : s'il arrive plus tôt, la suite part tout de suite. Un refus
+    du compagnon (file pleine) est réessayé.
+    """
+    from meshcore import EventType
+
+    for essai in range(1, 4):
+        ts = ts_suivant()
+        recus = set()
+        voulu = {}
+
+        def on_ack(event, _recus=recus, _voulu=voulu):
+            attrs = getattr(event, "attributes", None) or {}
+            code = str(attrs.get("code") or "")
+            _recus.add(code)
+            fut = _voulu.get("fut")
+            attendu = _voulu.get("code") or ""
+            if fut is not None and not fut.done() and (not attendu or code == attendu):
+                fut.set_result(code)
+
+        sub = None
+        try:
+            try:
+                sub = mc.dispatcher.subscribe(EventType.ACK, on_ack)
+            except Exception as e:
+                log.warning("Abonnement ACK impossible : %s", e)
+            try:
+                try:
+                    ev = await mc.commands.send_msg(contact, texte, timestamp=ts)
+                except TypeError:
+                    ev = await mc.commands.send_msg(contact, texte)
+            except Exception as e:
+                log.warning("Envoi impossible (essai %d/3) : %s — %s", essai, e, texte)
+                await asyncio.sleep(PAUSE)
+                continue
+
+            err = code_erreur(ev)
+            if err is not None:
+                payload = getattr(ev, "payload", None)
+                nom = payload.get("code_string", "") if isinstance(payload, dict) else ""
+                log.warning("Envoi refusé %s (essai %d/3) : %s", nom or err, essai, texte)
+                if err == 6:
+                    return False
+                await asyncio.sleep(PAUSE)
+                continue
+
+            payload = getattr(ev, "payload", None) or {}
+            ack_code = _ack_code(payload)
+            timeout = PAUSE
+            log.info("MP en cours (suite dans %.0f s max) : %s", timeout, texte)
+            if ack_code and ack_code in recus:
+                log.info("ACK %s", ack_code)
+                return True
+            if sub is None:
+                await asyncio.sleep(timeout)
+                log.warning("Pas d'attente ACK, pause %.0f s : %s", timeout, texte)
+                return True
+
+            fut = asyncio.get_running_loop().create_future()
+            voulu["fut"] = fut
+            voulu["code"] = ack_code
+            if ack_code and ack_code in recus and not fut.done():
+                fut.set_result(ack_code)
+            try:
+                await asyncio.wait_for(fut, timeout)
+            except asyncio.TimeoutError:
+                log.info("Suite sans ACK après %.0f s : %s", timeout, texte)
+                return True
+            log.info("ACK %s", ack_code or "reçu")
+            return True
+        finally:
+            if sub is not None:
+                sub.unsubscribe()
+    return False
 
 
 async def main():
@@ -510,6 +668,19 @@ async def main():
             action, texte_acl, ident, nom, pref = "attente", "Inscription en attente.", prefix, prefix, prefix
         log.info("Question de %s (%s) : %s [%s]", nom, (ident or prefix or "")[:16], question, action)
 
+        issue = action if action in ("attente", "refus", "silence") else "autre"
+        titre_fiche = ""
+        parts = []
+        if action == "ok":
+            if contact is None:
+                issue = "erreur"
+            else:
+                parts, issue, titre_fiche = await asyncio.to_thread(preparer_radio, question)
+        try:
+            enregistrer("radio", nom or "?", question, issue, titre=titre_fiche, ident=ident or "")
+        except Exception as e:
+            log.warning("Journal demandes : %s", e)
+
         if action != "ok":
             if action == "silence":
                 return
@@ -517,8 +688,8 @@ async def main():
                 log.warning("ACL %s sans contact, pas de MP (%s)", action, ident)
                 return
             async with radio:
-                await mc.commands.send_msg(contact, texte_acl)
-            log.info("ACL %s envoyé à %s : %s", action, nom, texte_acl)
+                ok = await envoyer_texte(mc, contact, texte_acl)
+            log.info("ACL %s %s à %s : %s", action, "ok" if ok else "échec", nom, texte_acl)
             if action == "refus":
                 marquer_refuse_notifie(ident, pref)
             return
@@ -526,14 +697,10 @@ async def main():
         if contact is None:
             log.warning("Contact introuvable (%s), pas de réponse", prefix)
             return
-
-        parts = await asyncio.to_thread(parts_pour_question, question)
         for i, part in enumerate(parts):
             async with radio:
-                await mc.commands.send_msg(contact, part)
-            log.info("Envoyé (%d/%d) : %s", i + 1, len(parts), part)
-            if i < len(parts) - 1:
-                await asyncio.sleep(PAUSE)
+                ok = await envoyer_texte(mc, contact, part)
+            log.info("Partie %d/%d %s : %s", i + 1, len(parts), "ok" if ok else "échec", part)
 
     async def advert_local():
         async with radio:

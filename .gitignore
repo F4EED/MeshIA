@@ -6,6 +6,9 @@ meshia.db
 noeuds.db
 noeuds.db-wal
 noeuds.db-shm
+demandes.db
+demandes.db-wal
+demandes.db-shm
 web/users.json
 web/secret.key
 web/uploads/

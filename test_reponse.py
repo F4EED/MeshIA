@@ -19,7 +19,15 @@ subprocess.check_call(
 )
 
 sys.path.insert(0, str(ROOT))
-from meshia import MAX_OCTETS, MAX_PARTS, parts_pour_question  # noqa: E402
+from meshia import (  # noqa: E402
+    MAX_OCTETS,
+    MAX_PARTS,
+    code_erreur,
+    envois_radio,
+    message_avis,
+    parts_pour_question,
+    ts_suivant,
+)
 
 
 def _ok_parts(parts, nmax=None):
@@ -45,6 +53,28 @@ assert "énergie" in texte.lower() or "energie" in texte.lower(), blackout
 assert "télécom" in texte.lower() or "telecom" in texte.lower(), blackout
 assert "Coupure générale" not in texte, blackout
 assert len(blackout[0].encode("utf-8")) <= MAX_OCTETS, blackout[0]
+
+avis = message_avis()
+assert avis, "avis radio vide"
+assert len(avis.encode("utf-8")) <= MAX_OCTETS, avis
+assert "exemple" in avis.lower() and "responsable" in avis and "112" in avis and "agréée" in avis
+bo = envois_radio("blackout")
+assert bo[0] == avis and bo[1:] == blackout, bo
+
+a = ts_suivant(1000)
+b = ts_suivant(1000)
+assert b == a + 1, (a, b)
+assert ts_suivant(b + 5) == b + 5
+
+
+class _Ev:
+    def __init__(self, kind, payload):
+        self.type = kind
+        self.payload = payload
+
+
+assert code_erreur(_Ev("message_sent", {"expected_ack": b"abcd"})) is None
+assert code_erreur(_Ev("command_error", {"error_code": 3, "code_string": "ERR_CODE_TABLE_FULL"})) == 3
 
 telecom = parts_pour_question("Blackout télécom")
 _ok_parts(telecom)

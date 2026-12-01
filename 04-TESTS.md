@@ -59,13 +59,13 @@ MESHIA_LLM=0 python meshia.py
 
 Depuis le téléphone (appli companion reliée à **un autre nœud** que celui du ThinkCentre), envoyer un message **privé** à `FR-42-Meshia` :
 
-1. `aide` → réponse « Sujets : … » avec la liste des fiches.
-2. `brûlure` → réponse commençant par « Brûlure : Refroidir… ».
-3. `comment potabiliser l'eau` → réponse de la fiche « Eau potable ».
-4. `zzzz` → réponse « Rien trouvé. Sujets : … ».
-5. `blackout` → « Plusieurs : Blackout énergie, Blackout télécom. Lequel transférer ? » puis un 2e MP `Blackout télécom` → cette fiche.
+1. `aide` → d’abord le MP des limites, puis « Sujets : … » avec la liste des fiches.
+2. `brûlure` → limites, puis une réponse commençant par « Brûlure : Refroidir… ».
+3. `comment potabiliser l'eau` → limites, puis la fiche « Eau potable ».
+4. `zzzz` → limites, puis « Rien trouvé. Sujets : … ».
+5. `blackout` → limites, puis « Plusieurs : Blackout énergie, Blackout télécom. Lequel transférer ? » ; le MP suivant `Blackout télécom` → limites, puis cette fiche.
 
-**Validé si** : les réponses arrivent, et le journal affiche `Question de … :` et `Envoyé (1/N) :`.
+**Validé si** : les réponses arrivent, et le journal affiche `Question de … :`, `MP en cours` puis `ACK` ou `Suite sans ACK`, et `Partie 1/N ok`. Un compte administrateur voit ensuite la demande sur `/meshia/statistiques`.
 
 **Sinon** :
 - Le téléphone ne voit pas `FR-42-Meshia` : envoyer un « advert » depuis chaque côté pour que les nœuds se découvrent, puis réessayer. Le nom porte les tirets.

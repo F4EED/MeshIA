@@ -30,13 +30,15 @@ Ce dossier contient tout ce qu'il faut pour recréer le socle MeshIA (étapes 5 
   - `.venv/` : environnement virtuel Python (`meshcore`, `pyserial`, `flask`, `waitress`).
   - `fiches/` : **106** `.md`, les mêmes que sur le ThinkCentre.
   - `meshia.db` : base SQLite générée par `ingest.py`.
+  - `noeuds.db` : liste d’attente des nœuds (chmod 600, hors git).
+  - `demandes.db` : journal des demandes portail et radio (chmod 600, hors git).
   - `web/` : portail Flask (`users.json` / `secret.key` hors git, chmod 600).
 - **Nœud radio** : Seeed XIAO nRF52840, firmware **Companion Radio USB**, nom annoncé `FR-42-Meshia`, port série `/dev/ttyACM1` (unité `MESHIA_SERIAL`). `/dev/ttyACM0` est un autre adaptateur, pas le compagnon.
 
-## État d'avancement (1.20 — 1 déc. 2026)
+## État d'avancement (1.32 — 1 déc. 2026)
 
 - Étapes 1 à 8 faites. `meshia.service` + `meshia-web.service`. Ollama installé, radio en `MESHIA_LLM=0`.
-- **106** fiches git, y compris les essais du portail et `meshtastic.md`. Les fiches de base ont une ligne `Mots:`. Portail : rôles, recherche multi-MATCH, import URL (CSRF, pas d’URL locale, texte de `<main>`, blancs compactés), page admin **Nœuds**. Radio : nœud autorisé seulement (inconnu → inscription en attente). Adverts local 1 h / flood 2 h si le flood scope contient `fr-42`. Série : pas de boucle DTR.
+- **106** fiches git, y compris les essais du portail et `meshtastic.md`. Les fiches de base ont une ligne `Mots:`. Portail : rôles, recherche multi-MATCH, import URL (CSRF, pas d’URL locale, texte de `<main>`, blancs compactés), pages admin **Nœuds** et **Statistiques**. Radio : nœud autorisé seulement (inconnu → inscription en attente) ; un MP de limites précède chaque réponse, puis la fiche dès l’ACK (ou après `MESHIA_PAUSE`). Chaque demande est journalisée dans `demandes.db`. Adverts local 1 h / flood 2 h si le flood scope contient `fr-42`. Série : pas de boucle DTR.
 - Code de vérité : `meshia.py`, `noeuds.py`, `ingest.py`, `web/` dans le dépôt — pas les listings historiques des specs 01–02.
 
 ## Pièges connus (à rappeler à l'IA)

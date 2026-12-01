@@ -6,12 +6,14 @@ Le fichier **vivant** est `meshia.py` à la racine du dépôt. Le listing plus b
 
 Un seul process sur le port de `MESHIA_SERIAL` (`/dev/ttyACM1` dans `meshia.service`). MP MeshCore, FTS5, adverts, pas de second script série.
 
-## Comportement (1.20)
+## Comportement (1.32)
 
 - ACL nœuds (`noeuds.db`, chmod 600, hors git) **avant** toute question : inconnu → MP « Inscription en attente. » ; autorisé → flux ci-dessous ; refusé → « Accès refusé. » une fois, puis silence. Admin : `/meshia/noeuds`.
+- Chaque question (y compris attente, refus, silence) est une ligne de `demandes.db`. Le portail écrit la sienne à chaque recherche. Page admin : `/meshia/statistiques`.
+- Réponse autorisée : d’abord le MP de limites (`MESHIA_AVIS`), qui ne compte pas dans `MESHIA_MAXPARTS`. La suite part dès l’ACK, ou au plus tard après `MESHIA_PAUSE`. Journal : `MP en cours`, puis `ACK` ou `Suite sans ACK`, puis `Partie n/N ok`.
 - `aide` / `?` / `help` / `liste` : liste des sujets. `zzzz` : « Rien trouvé. Sujets : … ».
-- Un MATCH : la fiche brute (`MESHIA_LLM=0`), découpée 130 o / 3 parts / pause 4 s. La ligne `Mots:` est indexée, elle n’est pas envoyée. Une faute proche d’un titre ou d’un synonyme retrouve la fiche. Ollama seulement si `MESHIA_LLM=1`.
-- Plusieurs MATCH : un MP « Plusieurs : Titre A, Titre B. Lequel transférer ? » ; le 2e MP = le titre exact → cette fiche.
+- Un MATCH : la fiche brute (`MESHIA_LLM=0`), découpée 130 o / 3 parts. La ligne `Mots:` est indexée, elle n’est pas envoyée. Une faute proche d’un titre ou d’un synonyme retrouve la fiche. Ollama seulement si `MESHIA_LLM=1`.
+- Plusieurs MATCH : un MP « Plusieurs : Titre A, Titre B. Lequel transférer ? » ; le MP suivant = le titre exact → cette fiche.
 - Adverts (même process) : local `send_advert()` 1 h ; flood `send_advert(flood=True)` 2 h si `get_default_flood_scope()` contient `fr-42`.
 - Série : verrou `serial.lock` ; `create_serial` None → pause 20 s, **un** retry, puis exit (pas de boucle DTR 10 s). systemd `RestartSec=30`, `StartLimitBurst=3`. USB 5 s = dernier recours.
 
@@ -25,7 +27,9 @@ Un seul process sur le port de `MESHIA_SERIAL` (`/dev/ttyACM1` dans `meshia.serv
 | `MESHIA_MAXLEN` | `130` | taille max d'un message, en octets |
 | `MESHIA_MAXPARTS` | `3` | nombre max de messages par réponse |
 | `MESHIA_MATCH_MAX` | `3` | titres listés si plusieurs MATCH |
-| `MESHIA_PAUSE` | `4` | secondes entre deux parties |
+| `MESHIA_PAUSE` | `4` | délai max avant la suite si l’ACK tarde, et entre les parties |
+| `MESHIA_AVIS` | texte des limites | MP avant chaque réponse autorisée. Vide = aucun avis |
+| `MESHIA_DEMANDES` | `/opt/meshia/demandes.db` | journal des demandes (chmod 600, hors git) |
 | `MESHIA_ADVERT_LOCAL` | `3600` | advert local, secondes |
 | `MESHIA_ADVERT_FLOOD` | `7200` | advert flood, secondes |
 | `MESHIA_FLOOD_REGION` | `fr-42` | tag requis pour le flood |

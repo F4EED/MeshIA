@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+{% set actif = "statistiques" %}
+{% block main_class %}large{% endblock %}
+{% block title %}Statistiques — MeshIA{% endblock %}
+{% block head %}
+<style>
+  .filtres { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.8rem 0 0; }
+  .filtres a {
+    display: inline-block;
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .filtres a.actif { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .chiffres {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+    gap: 0.6rem;
+    margin-top: 0.9rem;
+  }
+  .chiffre {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 0.7rem 0.8rem;
+  }
+  .chiffre strong { display: block; font-size: 1.45rem; line-height: 1.2; }
+  .chiffre span { color: var(--muted); font-size: 0.82rem; }
+  .barre {
+    height: 0.4rem;
+    margin-top: 0.3rem;
+    background: #e7e5e4;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .barre span { display: block; height: 100%; background: var(--accent); }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  td.qui { font-weight: 650; }
+</style>
+{% endblock %}
+{% block body %}
+<div class="card">
+  <h2>Statistiques</h2>
+  <p class="aide">Qui interroge MeshIA, et quelles demandes reviennent le plus. Le portail et les messages privés radio sont comptés ensemble, à partir de maintenant. Fichier <code>demandes.db</code> hors git. Page administrateur seulement.</p>
+  <div class="filtres" role="navigation" aria-label="Période">
+    {% for cle, lib in periodes %}
+    <a href="{{ url_for('statistiques', jours=cle) }}" class="{{ 'actif' if jours == cle else '' }}">{{ lib }}</a>
+    {% endfor %}
+  </div>
+  <div class="chiffres">
+    <div class="chiffre"><strong>{{ data.total }}</strong><span>Demandes</span></div>
+    <div class="chiffre"><strong>{{ data.par_canal.web }}</strong><span>Portail</span></div>
+    <div class="chiffre"><strong>{{ data.par_canal.radio }}</strong><span>Radio</span></div>
+    <div class="chiffre"><strong>{{ data.personnes }}</strong><span>Personnes</span></div>
+    <div class="chiffre"><strong>{{ data.distinctes }}</strong><span>Questions distinctes</span></div>
+    <div class="chiffre"><strong>{{ data.par_issue.trouve or 0 }}</strong><span>Fiches trouvées</span></div>
+    <div class="chiffre"><strong>{{ data.par_issue.vide or 0 }}</strong><span>Sans résultat</span></div>
+  </div>
+</div>
+
+<div class="card" style="margin-top:1rem">
+  <h2>Qui a fait des demandes</h2>
+  {% if not data.auteurs %}
+  <p class="aide">Aucune demande sur cette période. Une recherche du portail ou un message privé radio apparaîtra ici.</p>
+  {% else %}
+  {% set plafond = data.auteurs[0].n %}
+  <table>
+    <thead>
+      <tr><th>Qui</th><th>Canal</th><th class="num">Demandes</th><th>Dernière</th></tr>
+    </thead>
+    <tbody>
+      {% for a in data.auteurs %}
+      <tr>
+        <td class="qui">{{ a.auteur }}
+          <div class="barre" aria-hidden="true"><span style="width: {{ (100 * a.n / plafond)|round(0, 'floor')|int }}%"></span></div>
+        </td>
+        <td>{{ canaux.get(a.canal, a.canal) }}</td>
+        <td class="num">{{ a.n }}{% if data.total %} <span class="aide">({{ (100 * a.n / data.total)|round|int }}&nbsp;%)</span>{% endif %}</td>
+        <td>{{ a.dernier }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+</div>
+
+<div class="card" style="margin-top:1rem">
+  <h2>Demandes les plus utilisées</h2>
+  {% if not data.questions %}
+  <p class="aide">Aucune demande sur cette période.</p>
+  {% else %}
+  {% set plafond = data.questions[0].n %}
+  <table>
+    <thead>
+      <tr><th>Demande</th><th class="num">Fois</th><th>Dernière</th></tr>
+    </thead>
+    <tbody>
+      {% for q in data.questions %}
+      <tr>
+        <td>{{ q.question }}
+          <div class="barre" aria-hidden="true"><span style="width: {{ (100 * q.n / plafond)|round(0, 'floor')|int }}%"></span></div>
+        </td>
+        <td class="num">{{ q.n }}{% if data.total %} <span class="aide">({{ (100 * q.n / data.total)|round|int }}&nbsp;%)</span>{% endif %}</td>
+        <td>{{ q.dernier }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="aide">Les variantes (majuscules, accents, espaces) d’une même demande sont regroupées.</p>
+  {% endif %}
+</div>
+
+<div class="card" style="margin-top:1rem">
+  <h2>Fiches les plus renvoyées</h2>
+  {% if not data.fiches %}
+  <p class="aide">Aucune fiche unique renvoyée sur cette période. Une demande qui ouvre plusieurs titres n’est pas comptée ici.</p>
+  {% else %}
+  {% set plafond = data.fiches[0].n %}
+  <table>
+    <thead>
+      <tr><th>Fiche</th><th class="num">Fois</th></tr>
+    </thead>
+    <tbody>
+      {% for f in data.fiches %}
+      <tr>
+        <td>{{ f.titre }}
+          <div class="barre" aria-hidden="true"><span style="width: {{ (100 * f.n / plafond)|round(0, 'floor')|int }}%"></span></div>
+        </td>
+        <td class="num">{{ f.n }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+</div>
+
+<div class="card" style="margin-top:1rem">
+  <h2>Dernières demandes</h2>
+  {% if not data.recentes %}
+  <p class="aide">Rien à afficher.</p>
+  {% else %}
+  <table>
+    <thead>
+      <tr><th>Quand</th><th>Canal</th><th>Qui</th><th>Demande</th><th>Résultat</th></tr>
+    </thead>
+    <tbody>
+      {% for d in data.recentes %}
+      <tr>
+        <td>{{ d.quand }}</td>
+        <td>{{ canaux.get(d.canal, d.canal) }}</td>
+        <td>{{ d.auteur }}</td>
+        <td>{{ d.question }}</td>
+        <td>{{ issues.get(d.issue, d.issue) }}{% if d.titre %}<br><span class="aide">{{ d.titre }}</span>{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+</div>
+{% endblock %}
