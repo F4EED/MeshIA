@@ -1,5 +1,6 @@
 # Crise Europe
-Au 1er dec: Belgique, l'incendie de l'hotel de ville de Namur est maitrise apres 30 heures.
-Six pompiers surveillent encore le site. Perimetre de securite assoupli.
-UE: fin de l'exercice de crise EU Integrated Resolve 2026 (menaces hybrides, crise consulaire, avec l'OTAN).
-Mots: actualite crise, alerte, catastrophe, urgence, europe, belgique, namur, incendie, feu, hotel de ville, mairie, pompiers, perimetre, union europeenne, exercice, hybride, otan, consulaire
+Au 2 dec: Ukraine, frappe russe massive sur Kiev le 1er dec, au moins 5 morts et 54 blesses.
+Une quarantaine de missiles. Immeubles, ponts et transports touches.
+Belgique: incendie de l'hotel de ville de Namur maitrise.
+Suisse: premieres cyberattaques menees par des agents IA contre des infrastructures critiques.
+actualite crise, alerte, catastrophe, urgence, europe, ukraine, kiev, guerre, frappe, missile, bombardement, russie, belgique, namur, incendie, suisse, cyberattaque, piratage, intelligence artificielle, infrastructure critique.
