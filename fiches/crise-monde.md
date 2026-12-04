@@ -1,7 +1,7 @@
 # Crise Monde
-Au 3 dec: Californie du Sud, inondations historiques, 250 mm de pluie pres de Lake Sherwood (Ventura).
-Sauvetages et evacuations. Un disparu apres une coulee de boue.
-Risque de crues eclair qui se deplace vers le sud-ouest des Etats-Unis.
-Indonesie: crues a Kapuas (Kalimantan), 10 736 sinistres.
-Soudan: crise humanitaire au Nil Bleu.
-actualite crise, alerte, catastrophe, urgence, tempete, pluie, crue, inondation, crue eclair, coulee de boue, evacuation, californie, los angeles, ventura, etats-unis, indonesie, kalimantan, kapuas, soudan, nil bleu, humanitaire, international.
+Au 4 dec: tempete en Californie du Sud et a Tijuana, au moins 3 morts, 2 disparus, plus de 250 evacues.
+Nouvelle pluie plus faible attendue, prudence pres des zones inondables.
+Nepal: 3 915 disparus de la crue d'aout declares morts, plus de 5 300 morts.
+Turquie: seisme 5,5 a Iskilip (Corum), sans victime.
+Mauritanie: naufrage d'une pirogue, plus de 100 morts.
+actualite crise, alerte, catastrophe, urgence, tempete, pluie, crue, inondation, coulee de boue, evacuation, californie, los angeles, ventura, long beach, tijuana, mexique, etats-unis, nepal, crue glaciaire, disparus, turquie, seisme, tremblement de terre, corum, mauritanie, nouadhibou, senegal, naufrage, migrants, pirogue, international.
