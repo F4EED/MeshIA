@@ -1,7 +1,7 @@
 # Crise France
-Au 3 dec: exercices FR-Alert ce jour au barrage de Villefort (Lozere, Ardeche) des 8h30 et a Bon-Encontre (47).
-Messages marques Exercice, pas de panique. Evacuation de volontaires a Villefort.
-CHU Guadeloupe: chimio de nouveau suspendue apres la cyberattaque.
-CHU Bordeaux: fuite de donnees, mefiez-vous des mails suspects.
-Pompiers: mobilisation le 4 dec.
-actualite crise, alerte, catastrophe, urgence, exercice, fr-alert, sirene, barrage, rupture, inondation, evacuation, villefort, lozere, ardeche, prevencheres, pied-de-borne, bon-encontre, agen, lot-et-garonne, ppi, usine, industriel, cyberattaque, piratage, hameconnage, phishing, fuite de donnees, hopital, chu, guadeloupe, bordeaux, chimiotherapie, pompiers, greve, mobilisation, securite civile.
+Au 4 dec: pompiers mobilises, casques deposes devant les prefectures, preavis de greve des le 5 dec.
+Grippe: Ile-de-France en epidemie, masque obligatoire dans les hopitaux AP-HP.
+CHU Guadeloupe: chimio reprise, radiotherapie suspendue, plan blanc.
+CHU Bordeaux: fichiers voles mis en ligne, mefiez-vous des mails suspects.
+Exercice FR-Alert le 11 dec a Saint-Cheron (91).
+actualite crise, alerte, catastrophe, urgence, pompiers, sapeurs-pompiers, sainte-barbe, greve, mobilisation, prefecture, securite civile, grippe, epidemie, bronchiolite, masque, hopital, ap-hp, ile-de-france, paris, chu, guadeloupe, bordeaux, chimiotherapie, radiotherapie, plan blanc, cyberattaque, piratage, fuite de donnees, hameconnage, phishing, exercice, fr-alert, sirene, essonne, saint-cheron, sermaise, doubs, besancon.
