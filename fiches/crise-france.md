@@ -1,7 +1,7 @@
 # Crise France
-Au 4 dec: pompiers mobilises, casques deposes devant les prefectures, preavis de greve des le 5 dec.
-Grippe: Ile-de-France en epidemie, masque obligatoire dans les hopitaux AP-HP.
-CHU Guadeloupe: chimio reprise, radiotherapie suspendue, plan blanc.
-CHU Bordeaux: fichiers voles mis en ligne, mefiez-vous des mails suspects.
-Exercice FR-Alert le 11 dec a Saint-Cheron (91).
-actualite crise, alerte, catastrophe, urgence, pompiers, sapeurs-pompiers, sainte-barbe, greve, mobilisation, prefecture, securite civile, grippe, epidemie, bronchiolite, masque, hopital, ap-hp, ile-de-france, paris, chu, guadeloupe, bordeaux, chimiotherapie, radiotherapie, plan blanc, cyberattaque, piratage, fuite de donnees, hameconnage, phishing, exercice, fr-alert, sirene, essonne, saint-cheron, sermaise, doubs, besancon.
+Au 5 dec: Rhone en alerte orange pollution PM10, circulation differenciee a Lyon, 70 km/h, chauffage bois interdit.
+Pompiers en greve jusqu'a mi-fevrier.
+CHU Bordeaux: donnees de pres de 4 millions de personnes publiees, mefiez-vous des mails suspects.
+Gironde Numerique piratee, fuite non confirmee.
+Tests FR-Alert: GrandAngouleme 7-13 dec, Saint-Cheron 11 dec.
+actualite crise, alerte, catastrophe, urgence, pollution, particules, pm10, pic de pollution, lyon, rhone, zfe, crit'air, circulation differenciee, vitesse, chauffage au bois, pompiers, sapeurs-pompiers, sainte-barbe, greve, sdis, cyberattaque, piratage, fuite de donnees, hameconnage, phishing, chu, bordeaux, gironde, gironde numerique, fr-alert, exercice, test, sirene, angouleme, charente, essonne, saint-cheron, sermaise, vannes, morbihan.
