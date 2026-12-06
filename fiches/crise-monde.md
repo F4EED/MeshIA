@@ -1,7 +1,7 @@
 # Crise Monde
-Au 5 dec: Ventura (Californie), apres les crues record, au moins 1 mort et 1 disparu, routes emportees.
-Nouveau-Mexique: la FEMA refuse l'aide catastrophe pour les crues d'octobre.
-Equateur: pluies, 1 343 personnes touchees dans 13 provinces, El Nino.
-Indonesie: crues et glissements a Aceh.
-GDACS: alertes vertes seulement.
-actualite crise, alerte, catastrophe, urgence, tempete, pluie, crue, inondation, glissement de terrain, coulee de boue, californie, ventura, etats-unis, nouveau-mexique, fema, equateur, perou, bolivie, el nino, indonesie, aceh, fidji, seisme, tremblement de terre, gdacs, international.
+Au 6 dec: Chine (Fujian), incendie de camion dans un tunnel autoroutier, 26 morts pieges par la fumee.
+Equateur (Esmeraldas): rivieres en crue, familles evacuees.
+Malaisie: 522 sinistres en centres d'accueil.
+Californie: bilan des crues de Ventura, alerte El Nino.
+GDACS: alertes vertes, seisme 6,1 en mer sans population exposee.
+actualite crise, alerte, catastrophe, urgence, incendie, tunnel, fumee, accident, chine, fujian, crue, inondation, pluie, equateur, esmeraldas, malaisie, californie, ventura, coulee de boue, el nino, seisme, tremblement de terre, tempete tropicale, gdacs, international.
