@@ -1,7 +1,7 @@
 # Crise Monde
-Au 6 dec: Chine (Fujian), incendie de camion dans un tunnel autoroutier, 26 morts pieges par la fumee.
-Equateur (Esmeraldas): rivieres en crue, familles evacuees.
-Malaisie: 522 sinistres en centres d'accueil.
-Californie: bilan des crues de Ventura, alerte El Nino.
-GDACS: alertes vertes, seisme 6,1 en mer sans population exposee.
-actualite crise, alerte, catastrophe, urgence, incendie, tunnel, fumee, accident, chine, fujian, crue, inondation, pluie, equateur, esmeraldas, malaisie, californie, ventura, coulee de boue, el nino, seisme, tremblement de terre, tempete tropicale, gdacs, international.
+Au 7 dec: Etats-Unis, tornade EF3 a Siloam Springs (Arkansas), dizaines de blesses, etat d'urgence.
+Crues eclair en Alabama, Tennessee et Caroline du Nord.
+Equateur: glissement de terrain, 5 enfants morts; 200 evacues en bateau a Tosagua.
+Indonesie: inondations a Bengkulu et Riau. Argentine: evacuations a Clorinda.
+GDACS: alertes vertes seulement.
+actualite crise, alerte, catastrophe, urgence, tornade, tempete, orage, crue, inondation, glissement de terrain, coulee de boue, etats-unis, arkansas, caroline du nord, equateur, el nino, indonesie, argentine, paraguay, seisme, gdacs, international.
