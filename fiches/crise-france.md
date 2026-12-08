@@ -1,7 +1,7 @@
 # Crise France
-Au 7 dec: Paris 7e/15e, rupture de canalisation pres du Champ-de-Mars, jusqu'a 80 cm d'eau, RER C perturbe, milliers sans eau.
-Lyon: pollution aux particules persiste, suivre les mesures Atmo et Metropole.
-Incendies d'habitation: 1 morte en Seine-et-Marne, 7 blesses a Montpellier.
-Test FR-Alert GrandAngouleme 7-13 dec. Exercice FR-Alert Mende 9 dec 18h.
-Pompiers en greve jusqu'au 18 fev.
-actualite crise, alerte, catastrophe, urgence, paris, champ-de-mars, tour eiffel, canalisation, fuite d'eau, inondation, coupure d'eau, rer c, pollution, particules, lyon, incendie, feu, immeuble, montpellier, toulouse, seine-et-marne, fr-alert, exercice, test, angouleme, mende, pompiers, greve, cyberattaque, avatacar, fuite de donnees.
+Au 8 dec: clinique Bizet (Paris 16e) sous rancongiciel, 150 operations annulees, urgences transferees.
+Savoie: plan ORSEC SATER apres crash d'helicoptere a Montricher-Albanne, 2 blesses.
+Oise: pompier volontaire de 16 ans tue sur la route.
+Fuites de donnees: Megalis Bretagne, SOS Oxygene.
+Exercices FR-Alert: Villette-de-Vienne et Mende 9 dec, Gard 11 dec.
+actualite crise, alerte, catastrophe, urgence, cyberattaque, rancongiciel, piratage, fuite de donnees, clinique, hopital, paris, megalis, bretagne, sos oxygene, exchange, cert-fr, helicoptere, crash, accident, savoie, orsec, sater, pompier, oise, incendie, creche, barr, chimique, alfortville, fr-alert, exercice, tsunami, gard, grau-du-roi, seveso, isere, mende, angouleme, essonne, grand froid.
