@@ -1,7 +1,7 @@
 # Crise France
-Au 8 dec: clinique Bizet (Paris 16e) sous rancongiciel, 150 operations annulees, urgences transferees.
-Savoie: plan ORSEC SATER apres crash d'helicoptere a Montricher-Albanne, 2 blesses.
-Oise: pompier volontaire de 16 ans tue sur la route.
-Fuites de donnees: Megalis Bretagne, SOS Oxygene.
-Exercices FR-Alert: Villette-de-Vienne et Mende 9 dec, Gard 11 dec.
-actualite crise, alerte, catastrophe, urgence, cyberattaque, rancongiciel, piratage, fuite de donnees, clinique, hopital, paris, megalis, bretagne, sos oxygene, exchange, cert-fr, helicoptere, crash, accident, savoie, orsec, sater, pompier, oise, incendie, creche, barr, chimique, alfortville, fr-alert, exercice, tsunami, gard, grau-du-roi, seveso, isere, mende, angouleme, essonne, grand froid.
+Au 9 dec: Perpignan, incendie d'une residence seniors Domitys, 1 mort, 85 evacues, 12 intoxiques.
+Orange neige-verglas ce matin: Haute-Marne, Meurthe-et-Moselle, Vosges, Haute-Saone.
+Toulon: fuite de gaz pres du stade Mayol, evacuations.
+Gironde: cyberattaque contre Gironde Numerique, mairie du Barp touchee.
+Exercices aujourd'hui: Villette-de-Vienne (FR-Alert) et Mende.
+actualite crise, alerte, catastrophe, urgence, incendie, feu, residence seniors, ehpad, domitys, perpignan, pyrenees-orientales, fuite de gaz, gaz, evacuation, toulon, var, neige, verglas, vigilance orange, haute-marne, meurthe-et-moselle, vosges, haute-saone, cyberattaque, piratage, rancongiciel, gironde, le barp, clinique bizet, paris, fr-alert, exercice, seveso, isere, villette-de-vienne, mende, lozere, cathedrale.
