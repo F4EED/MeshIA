@@ -1,7 +1,7 @@
 # Crise France
-Au 9 dec: Perpignan, incendie d'une residence seniors Domitys, 1 mort, 85 evacues, 12 intoxiques.
-Orange neige-verglas ce matin: Haute-Marne, Meurthe-et-Moselle, Vosges, Haute-Saone.
-Toulon: fuite de gaz pres du stade Mayol, evacuations.
-Gironde: cyberattaque contre Gironde Numerique, mairie du Barp touchee.
-Exercices aujourd'hui: Villette-de-Vienne (FR-Alert) et Mende.
-actualite crise, alerte, catastrophe, urgence, incendie, feu, residence seniors, ehpad, domitys, perpignan, pyrenees-orientales, fuite de gaz, gaz, evacuation, toulon, var, neige, verglas, vigilance orange, haute-marne, meurthe-et-moselle, vosges, haute-saone, cyberattaque, piratage, rancongiciel, gironde, le barp, clinique bizet, paris, fr-alert, exercice, seveso, isere, villette-de-vienne, mende, lozere, cathedrale.
+Au 10 dec: Rosny-sous-Bois (93), incendie de la toiture du centre aquatique Camille-Muffat, aucune victime.
+Aucune vigilance meteo orange aujourd'hui.
+Gironde Numerique: services encore coupes apres la cyberattaque, gare a l'hameconnage.
+CERT-FR: faille .NET NemesIIS, appliquez les correctifs.
+Exercices aujourd'hui: Haute-Vienne (pollution des eaux), aeroport de Biarritz.
+actualite crise, alerte, catastrophe, urgence, incendie, feu, piscine, centre aquatique, rosny-sous-bois, seine-saint-denis, evacuation, cyberattaque, piratage, hameconnage, phishing, gironde, gironde numerique, cert-fr, faille, nemesiis, dotnet, microsoft, exercice, orsec, pollution, eau, haute-vienne, biarritz, aeroport, pyrenees-atlantiques, pics, tarn-et-garonne.
