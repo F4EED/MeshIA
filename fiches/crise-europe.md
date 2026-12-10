@@ -1,5 +1,5 @@
 # Crise Europe
-Au 9 dec: Grece, cyberattaques contre des systemes de l'Etat, la Commission europeenne propose son aide.
-Rotterdam: 2e incident hydrogene en 48 h au port, fuite a la raffinerie Esso, 1 blesse.
+Au 10 dec: Allemagne, deflagration et incendie au parc chimique de Bitterfeld-Wolfen, 4 salaries blesses, certains tres grievement.
 Aucune nouvelle activation du mecanisme europeen de protection civile.
-actualite crise, alerte, catastrophe, urgence, europe, union europeenne, protection civile, mecanisme europeen, grece, cyberattaque, piratage, cyber, pays-bas, rotterdam, port, hydrogene, fuite, explosion, raffinerie, esso, industriel.
+Grece: suite des cyberattaques contre des systemes de l'Etat, aide proposee par la Commission europeenne (9 dec).
+actualite crise, alerte, catastrophe, urgence, europe, union europeenne, protection civile, mecanisme europeen, allemagne, bitterfeld, chimie, usine, explosion, deflagration, incendie, industriel, blesses, grece, cyberattaque, piratage, cyber.
