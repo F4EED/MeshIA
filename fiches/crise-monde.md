@@ -1,5 +1,5 @@
 # Crise Monde
-Au 10 dec: Equateur, pluies El Nino, 55 morts depuis fin aout et plus de 88 000 sinistres.
-Seismes: aucun de magnitude 6 ou plus, le plus fort M5.9 sur la dorsale indo-antarctique.
-Indonesie: seisme M5.3 profond, sans risque de tsunami.
-actualite crise, alerte, catastrophe, urgence, crue, inondation, pluie, intemperies, equateur, el nino, seisme, tremblement de terre, tsunami, indonesie, international.
+Au 11 dec: Equateur, pluies El Nino, 56 morts depuis le 29 aout et 199 077 personnes touchees.
+Argentine: crues liees a El Nino, au moins 3 morts en 48 h, environ 4 000 evacues dans cinq provinces.
+El Nino record attendu au moins jusqu'en mars 2027.
+actualite crise, alerte, catastrophe, urgence, crue, inondation, pluie, intemperies, equateur, el nino, argentine, cordoba, evacues, seisme, tremblement de terre, international.
