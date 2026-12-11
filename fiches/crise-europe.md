@@ -1,5 +1,5 @@
 # Crise Europe
-Au 10 dec: Allemagne, deflagration et incendie au parc chimique de Bitterfeld-Wolfen, 4 salaries blesses, certains tres grievement.
+Au 11 dec: Grece, explosion dans une usine de remplissage de bouteilles de GPL a Schimatari, pres d'Athenes, 4 blesses.
 Aucune nouvelle activation du mecanisme europeen de protection civile.
-Grece: suite des cyberattaques contre des systemes de l'Etat, aide proposee par la Commission europeenne (9 dec).
-actualite crise, alerte, catastrophe, urgence, europe, union europeenne, protection civile, mecanisme europeen, allemagne, bitterfeld, chimie, usine, explosion, deflagration, incendie, industriel, blesses, grece, cyberattaque, piratage, cyber.
+GDACS: evenements recents tous en vert.
+actualite crise, alerte, catastrophe, urgence, europe, union europeenne, protection civile, mecanisme europeen, grece, schimatari, athenes, gpl, gaz, usine, explosion, industriel, blesses, allemagne, bitterfeld, incendie.
