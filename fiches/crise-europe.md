@@ -1,5 +1,5 @@
 # Crise Europe
-Au 11 dec: Grece, explosion dans une usine de remplissage de bouteilles de GPL a Schimatari, pres d'Athenes, 4 blesses.
-Aucune nouvelle activation du mecanisme europeen de protection civile.
-GDACS: evenements recents tous en vert.
-actualite crise, alerte, catastrophe, urgence, europe, union europeenne, protection civile, mecanisme europeen, grece, schimatari, athenes, gpl, gaz, usine, explosion, industriel, blesses, allemagne, bitterfeld, incendie.
+Au 12 dec: aucune catastrophe majeure signalee en Europe, aucune nouvelle activation du mecanisme europeen de protection civile.
+Grece: l'explosion du 10 dec dans une usine de GPL a Schimatari, pres d'Athenes, a fait 4 blesses.
+Espagne: essais prevus a Huelva de Predifire, capteurs dans les arbres et drones contre les feux de foret.
+actualite crise, alerte, catastrophe, urgence, europe, union europeenne, protection civile, mecanisme europeen, grece, schimatari, gpl, gaz, explosion, espagne, huelva, feu de foret, incendie, capteurs, drones.
