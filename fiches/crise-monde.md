@@ -1,5 +1,5 @@
 # Crise Monde
-Au 11 dec: Equateur, pluies El Nino, 56 morts depuis le 29 aout et 199 077 personnes touchees.
-Argentine: crues liees a El Nino, au moins 3 morts en 48 h, environ 4 000 evacues dans cinq provinces.
-El Nino record attendu au moins jusqu'en mars 2027.
-actualite crise, alerte, catastrophe, urgence, crue, inondation, pluie, intemperies, equateur, el nino, argentine, cordoba, evacues, seisme, tremblement de terre, international.
+Au 12 dec: Maldives, le cyclone Kaani a touche terre au sud, etat de catastrophe nationale, evacuations, pas de victime signalee.
+Paraguay: intemperies, 13 morts, plus de 4 000 familles evacuees, urgence nationale etendue.
+Cyclone intense Bertrand: aucune influence attendue sur La Reunion et Mayotte, mer dangereuse a Rodrigues de dimanche a mardi.
+actualite crise, alerte, catastrophe, urgence, cyclone, ouragan, tempete, maldives, kaani, sri lanka, inondation, pluie, intemperies, paraguay, asuncion, bertrand, reunion, mayotte, rodrigues, el nino, international.
