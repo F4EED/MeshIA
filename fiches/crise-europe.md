@@ -1,5 +1,6 @@
 # Crise Europe
-Au 12 dec: aucune catastrophe majeure signalee en Europe, aucune nouvelle activation du mecanisme europeen de protection civile.
-Grece: l'explosion du 10 dec dans une usine de GPL a Schimatari, pres d'Athenes, a fait 4 blesses.
-Espagne: essais prevus a Huelva de Predifire, capteurs dans les arbres et drones contre les feux de foret.
-actualite crise, alerte, catastrophe, urgence, europe, union europeenne, protection civile, mecanisme europeen, grece, schimatari, gpl, gaz, explosion, espagne, huelva, feu de foret, incendie, capteurs, drones.
+Au 13 dec: Serbie, explosions a l'usine d'explosifs Prva Iskra de Baric, 11 morts et plus de 1 770 blesses ou pris en charge.
+Etat d'urgence, evacuations et enquete ouverte.
+L'UE est prete a activer le mecanisme europeen de protection civile des que Belgrade le demandera.
+Aucune activation formelle trouvee a ce stade.
+actualite crise, alerte, catastrophe, urgence, europe, union europeenne, protection civile, mecanisme europeen, serbie, baric, belgrade, prva iskra, usine, explosifs, explosion, munitions, morts, blesses, etat d'urgence.
