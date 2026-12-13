@@ -1,7 +1,7 @@
 # Crise France
-Au 12 dec: Saint-Chamond (Loire), incendie d'appartement, un homme de 71 ans mort, equipe USAR engagee, immeuble fragilise.
-Pas de vigilance orange. Jaune crues Doubs et Jura.
-Home Assistant: installez vite le correctif 2026.12.2.
-Gironde Numerique: services remis en ligne des le 14 dec.
-Exercices avec sirenes ou FR-Alert: Saint-Medard-en-Jalles 15 dec, Gers 16 dec.
-actualite crise, alerte, catastrophe, urgence, incendie, feu, appartement, mort, saint-chamond, loire, usar, effondrement, crue, doubs, jura, cyberattaque, piratage, faille, home assistant, domotique, gironde numerique, fuite de donnees, exercice, sirene, fr-alert, gironde, gers.
+Au 13 dec: incendies avec evacuations a Macon (22), Colomiers (20) et au parc Fabrikus World a Vias (200, sans blesse).
+Saint-Chamond (Loire): enquete ouverte apres l'incendie mortel du 11 dec.
+Pas de vigilance orange. Jaune neige ou avalanches Alpes et Ain.
+Tours: service PMR Fil Blanc arrete, cyberattaque.
+Exercices sirenes/FR-Alert: Gironde 15, Gers 16, Savoie 17 dec.
+actualite crise, alerte, catastrophe, urgence, incendie, feu, evacuation, macon, colomiers, toulouse, vias, herault, fabrikus, saint-chamond, loire, enquete, neige, avalanche, cyberattaque, piratage, tours, pmr, fil blanc, exercice, sirene, fr-alert, gironde, gers, savoie, arkema, seveso.
