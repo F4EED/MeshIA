@@ -1,5 +1,6 @@
 # Crise Monde
-Au 12 dec: Maldives, le cyclone Kaani a touche terre au sud, etat de catastrophe nationale, evacuations, pas de victime signalee.
-Paraguay: intemperies, 13 morts, plus de 4 000 familles evacuees, urgence nationale etendue.
-Cyclone intense Bertrand: aucune influence attendue sur La Reunion et Mayotte, mer dangereuse a Rodrigues de dimanche a mardi.
-actualite crise, alerte, catastrophe, urgence, cyclone, ouragan, tempete, maldives, kaani, sri lanka, inondation, pluie, intemperies, paraguay, asuncion, bertrand, reunion, mayotte, rodrigues, el nino, international.
+Au 13 dec: cyclone Bertrand au plus pres de Rodrigues lundi 14, a 400-500 km, houle 3 m, rafales 70 km/h.
+Pas de menace directe pour Maurice ni La Reunion.
+Maldives: Kaani affaibli, alertes levees, degats sur Thaa et Laamu, aucun mort.
+Serbie: explosions dans une usine a Baric, 11 morts.
+actualite crise, alerte, catastrophe, urgence, cyclone, ouragan, tempete, bertrand, rodrigues, maurice, reunion, ocean indien, houle, kaani, maldives, sri lanka, serbie, explosion, international.
