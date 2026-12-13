@@ -1,7 +1,6 @@
 # Vigilance meteo
-Au 12 dec: ni orange ni rouge, niveau max jaune, 9 departements.
-Jaune avalanches: Alpes-de-Hte-Provence, Hautes-Alpes, Alpes-Maritimes, Isere, Savoie, Haute-Savoie.
-Jaune crues: Doubs, Jura.
-Jaune vent: Bouches-du-Rhone.
-Demain 13 dec: jaune avalanches dans ces 6 dep. et crues Doubs, Jura.
-vigilance, alerte, meteo, jaune, vent, tempete, rafales, avalanche, neige, montagne, ski, crue, inondation, riviere, alpes, doubs, jura, bouches-du-rhone, marseille, alpes-de-haute-provence, hautes-alpes, alpes-maritimes, isere, savoie, haute-savoie.
+Au 13 dec: ni orange ni rouge, niveau max jaune, 6 departements.
+Jaune avalanches: Hautes-Alpes, Isere, Savoie, Haute-Savoie.
+Jaune neige-verglas: Ain, Isere.
+Demain 14 dec: jaune avalanches Alpes-de-Hte-Provence, Hautes-Alpes, Alpes-Maritimes, Isere, Savoie, Haute-Savoie.
+vigilance, alerte, meteo, jaune, neige, verglas, avalanche, montagne, ski, froid, alpes, ain, isere, savoie, haute-savoie, hautes-alpes, alpes-de-haute-provence, alpes-maritimes.
