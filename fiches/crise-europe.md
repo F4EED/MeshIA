@@ -1,6 +1,5 @@
 # Crise Europe
-Au 13 dec: Serbie, explosions a l'usine d'explosifs Prva Iskra de Baric, 11 morts et plus de 1 770 blesses ou pris en charge.
-Etat d'urgence, evacuations et enquete ouverte.
-L'UE est prete a activer le mecanisme europeen de protection civile des que Belgrade le demandera.
-Aucune activation formelle trouvee a ce stade.
-actualite crise, alerte, catastrophe, urgence, europe, union europeenne, protection civile, mecanisme europeen, serbie, baric, belgrade, prva iskra, usine, explosifs, explosion, munitions, morts, blesses, etat d'urgence.
+Au 14 dec: Serbie, explosion de l'usine Prva Iskra a Baric: 14 morts dont un pompier, pres de 1 800 blesses ou examines.
+Deuil national du 13 au 15 dec. Incendie encore en extinction, retour des habitants interdit.
+Mecanisme europeen de protection civile pas active: l'UE attend une demande de Belgrade.
+actualite crise, alerte, catastrophe, urgence, europe, union europeenne, protection civile, mecanisme europeen, serbie, baric, belgrade, prva iskra, usine, explosifs, explosion, morts, blesses, deuil national.
