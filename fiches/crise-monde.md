@@ -1,6 +1,6 @@
 # Crise Monde
-Au 13 dec: cyclone Bertrand au plus pres de Rodrigues lundi 14, a 400-500 km, houle 3 m, rafales 70 km/h.
-Pas de menace directe pour Maurice ni La Reunion.
-Maldives: Kaani affaibli, alertes levees, degats sur Thaa et Laamu, aucun mort.
-Serbie: explosions dans une usine a Baric, 11 morts.
-actualite crise, alerte, catastrophe, urgence, cyclone, ouragan, tempete, bertrand, rodrigues, maurice, reunion, ocean indien, houle, kaani, maldives, sri lanka, serbie, explosion, international.
+Au 14 dec: cyclone Bertrand faiblit, passage a 400 km a l'est de Rodrigues mardi 15 matin, avis de fortes houles pres de 4 m.
+Equateur: El Nino, 63 morts et pres de 60 000 sinistres (Guayas).
+Serbie: explosion d'usine a Baric, 14 morts.
+Aucun seisme de magnitude 6 ou plus.
+actualite crise, alerte, catastrophe, urgence, cyclone, tempete, bertrand, rodrigues, maurice, ocean indien, houle, el nino, equateur, inondation, pluie, serbie, explosion, seisme, international.
