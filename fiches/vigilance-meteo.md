@@ -1,6 +1,6 @@
 # Vigilance meteo
-Au 13 dec: ni orange ni rouge, niveau max jaune, 6 departements.
-Jaune avalanches: Hautes-Alpes, Isere, Savoie, Haute-Savoie.
-Jaune neige-verglas: Ain, Isere.
-Demain 14 dec: jaune avalanches Alpes-de-Hte-Provence, Hautes-Alpes, Alpes-Maritimes, Isere, Savoie, Haute-Savoie.
-vigilance, alerte, meteo, jaune, neige, verglas, avalanche, montagne, ski, froid, alpes, ain, isere, savoie, haute-savoie, hautes-alpes, alpes-de-haute-provence, alpes-maritimes.
+Au 14 dec: ni orange ni rouge, niveau max jaune avalanches dans 4 departements.
+Concernes: Hautes-Alpes, Isere, Savoie, Haute-Savoie.
+Fin du jaune neige-verglas dans l'Ain et l'Isere.
+Demain 15 dec: jaune avalanches Isere, Savoie, Haute-Savoie.
+vigilance, alerte, meteo, jaune, avalanche, neige, montagne, ski, hors-piste, alpes, isere, savoie, haute-savoie, hautes-alpes.
