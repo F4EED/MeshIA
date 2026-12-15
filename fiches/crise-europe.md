@@ -1,5 +1,6 @@
 # Crise Europe
-Au 14 dec: Serbie, explosion de l'usine Prva Iskra a Baric: 14 morts dont un pompier, pres de 1 800 blesses ou examines.
-Deuil national du 13 au 15 dec. Incendie encore en extinction, retour des habitants interdit.
-Mecanisme europeen de protection civile pas active: l'UE attend une demande de Belgrade.
-actualite crise, alerte, catastrophe, urgence, europe, union europeenne, protection civile, mecanisme europeen, serbie, baric, belgrade, prva iskra, usine, explosifs, explosion, morts, blesses, deuil national.
+Au 15 dec: la Serbie demande l'activation du mecanisme europeen de protection civile apres l'explosion de Baric (14 morts).
+L'UE a recu la demande: laboratoires mobiles, analyses de l'air, de l'eau et des sols.
+Dernier jour de deuil national en Serbie.
+Suede: cyberattaque chez Atlas Copco, applis internet coupees.
+actualite crise, alerte, catastrophe, urgence, europe, union europeenne, protection civile, mecanisme europeen, serbie, baric, belgrade, prva iskra, usine, explosion, pollution, laboratoire, suede, atlas copco, cyberattaque, piratage.
