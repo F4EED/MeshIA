@@ -1,6 +1,6 @@
 # Crise Europe
-Au 15 dec: la Serbie demande l'activation du mecanisme europeen de protection civile apres l'explosion de Baric (14 morts).
-L'UE a recu la demande: laboratoires mobiles, analyses de l'air, de l'eau et des sols.
-Dernier jour de deuil national en Serbie.
-Suede: cyberattaque chez Atlas Copco, applis internet coupees.
-actualite crise, alerte, catastrophe, urgence, europe, union europeenne, protection civile, mecanisme europeen, serbie, baric, belgrade, prva iskra, usine, explosion, pollution, laboratoire, suede, atlas copco, cyberattaque, piratage.
+Au 16 dec: Serbie (Baric), etat de catastrophe proclame apres l'explosion d'usine: 14 morts, 1727 blesses.
+Feu eteint au bloc B, couve encore au bloc A. Pas de pollution relevee a ce stade.
+L'UE envoie des laboratoires mobiles (air, eau, sols) via le mecanisme europeen de protection civile.
+Trois ressortissants indonesiens toujours recherches.
+actualite crise, alerte, catastrophe, urgence, europe, union europeenne, protection civile, mecanisme europeen, serbie, baric, belgrade, usine, explosion, incendie, pollution, laboratoire, disparus.
