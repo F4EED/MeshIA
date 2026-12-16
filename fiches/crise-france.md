@@ -1,6 +1,7 @@
 # Crise France
-Au 15 dec: nuit calme, pas de vigilance orange. Grigny (Essonne): feu de tour, 8 blesses dont 3 graves, 136 evacues.
-Evreux (Eure): intoxication au monoxyde de carbone, 44 personnes prises en charge, 9 hospitalisees.
-Exercices FR-Alert 16 dec: Gers, Dieuze, Volx. Savoie (Arkema) 17 dec.
-Pompiers en greve, mobilisation nationale le 17 dec.
-actualite crise, alerte, catastrophe, urgence, incendie, feu, immeuble, tour, evacuation, grigny, essonne, monoxyde de carbone, co, intoxication, chaudiere, evreux, eure, exercice, sirene, fr-alert, gers, dieuze, volx, savoie, arkema, seveso, pompiers, greve, mosc.
+Au 16 dec: loi cybersecurite (NIS 2) adoptee definitivement par le Parlement le 15 dec.
+Exercices FR-Alert ce 16 dec: Gers et Dieuze (Moselle), aucune action attendue.
+17 dec: greve et mobilisation des pompiers. Exercice sirenes Arkema La Chambre (Savoie) 13h45-16h.
+Hyeres (Var): bateaux en feu au port Saint-Pierre le 15 dec.
+Perturbations des le 16 dec, rafales jusqu'a 100 km/h.
+actualite crise, alerte, catastrophe, urgence, cyber, cyberattaque, nis 2, loi, exercice, sirene, fr-alert, gers, terega, dieuze, moselle, savoie, arkema, la chambre, seveso, pompiers, greve, hyeres, var, port, bateau, incendie, feu, vent, tempete, resilience, reserve communale.
