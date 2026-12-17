@@ -1,6 +1,6 @@
 # Crise Monde
-Au 16 dec: Chine, seisme du Gansu (Huining): 7525 sinistres reloges dans 22 sites, neige et froid.
-Nouvelle vague de froid au Gansu du 17 au 19 dec, jusqu'a -17 C.
-Argentine (Corrientes, Misiones, Formosa): orages et inondations, 2 morts, centaines d'evacues.
-Etats-Unis: cyberattaque via faille Microsoft, plus de 80 serveurs publics compromis.
-actualite crise, alerte, catastrophe, urgence, seisme, tremblement de terre, chine, gansu, huining, froid, neige, argentine, corrientes, misiones, formosa, orage, inondation, crue, etats-unis, cyberattaque, microsoft, international.
+Au 17 dec: Inde, mine de charbon Chinakuri (Bengale-Occidental): 18 morts, environ 40 mineurs disparus.
+Secours freines par gaz toxiques et chaleur, armee engagee.
+Equateur: Guayaquil et cote inondees, 13 rivieres en crue, alerte jusqu'a samedi.
+Argentine: crue du Parana. Chine, Gansu: froid jusqu'a -17 C pour les sinistres du seisme, 17 au 19 dec.
+actualite crise, alerte, catastrophe, urgence, mine, explosion, inde, chinakuri, bengale, mineurs, disparus, equateur, guayaquil, inondation, crue, argentine, parana, chine, gansu, seisme, froid, international.
