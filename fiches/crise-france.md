@@ -1,7 +1,7 @@
 # Crise France
-Au 16 dec: loi cybersecurite (NIS 2) adoptee definitivement par le Parlement le 15 dec.
-Exercices FR-Alert ce 16 dec: Gers et Dieuze (Moselle), aucune action attendue.
-17 dec: greve et mobilisation des pompiers. Exercice sirenes Arkema La Chambre (Savoie) 13h45-16h.
-Hyeres (Var): bateaux en feu au port Saint-Pierre le 15 dec.
-Perturbations des le 16 dec, rafales jusqu'a 100 km/h.
-actualite crise, alerte, catastrophe, urgence, cyber, cyberattaque, nis 2, loi, exercice, sirene, fr-alert, gers, terega, dieuze, moselle, savoie, arkema, la chambre, seveso, pompiers, greve, hyeres, var, port, bateau, incendie, feu, vent, tempete, resilience, reserve communale.
+Au 17 dec: vigilance jaune pluie-inondation et orages dans le Sud-Est (Gard, Herault, Var, Aude, Ardeche, Lozere).
+Exercices (aucune action): Rockwool Saint-Eloy-les-Mines (63) avec FR-Alert, Arkema La Chambre (73) 13h45-16h.
+Pompiers mobilises ce 17 dec.
+Fuite Cerballiance: donnees patients Ile-de-France, dont numeros de Secu.
+Samedi 19 dec: mobilisation a haut risque, meteo agitee.
+actualite crise, alerte, catastrophe, urgence, vigilance, pluie, inondation, orage, exercice, sirene, fr-alert, rockwool, puy-de-dome, arkema, savoie, seveso, pompiers, greve, manifestation, cyber, fuite de donnees, cerballiance, laboratoire, securite sociale, incendie, vacances.
