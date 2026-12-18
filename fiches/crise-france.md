@@ -1,7 +1,6 @@
 # Crise France
-Au 17 dec: vigilance jaune pluie-inondation et orages dans le Sud-Est (Gard, Herault, Var, Aude, Ardeche, Lozere).
-Exercices (aucune action): Rockwool Saint-Eloy-les-Mines (63) avec FR-Alert, Arkema La Chambre (73) 13h45-16h.
-Pompiers mobilises ce 17 dec.
-Fuite Cerballiance: donnees patients Ile-de-France, dont numeros de Secu.
-Samedi 19 dec: mobilisation a haut risque, meteo agitee.
-actualite crise, alerte, catastrophe, urgence, vigilance, pluie, inondation, orage, exercice, sirene, fr-alert, rockwool, puy-de-dome, arkema, savoie, seveso, pompiers, greve, manifestation, cyber, fuite de donnees, cerballiance, laboratoire, securite sociale, incendie, vacances.
+Au 18 dec: 16 departements en vigilance jaune (pluie-inondation Sud-Est et Corse, crues Ardeche, Gard, Var).
+Temps agite des demain 19 dec (59 departements en jaune, surtout vent et orages).
+Outre-mer: demande de plan ORSEC Eau potable a Saint-Joseph (Reunion); ORSEC Secheresse maintenu en Guyane.
+Cyber: alerte critique CERT-FR sur Cisco ASA/FTD, correctif urgent.
+actualite crise, alerte, catastrophe, urgence, vigilance, meteo, pluie, inondation, crue, orage, vent, neige, avalanche, cevenol, orsec, secheresse, eau potable, reunion, guyane, cyber, cert-fr, cisco, pare-feu, faille, france.
