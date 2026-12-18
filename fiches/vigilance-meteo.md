@@ -1,5 +1,5 @@
 # Vigilance meteo
-Au 17 dec: ni orange ni rouge, max jaune: pluie-inondation et orages Gard, Herault, Var, Aude; vent Finistere.
-Jaune aussi: pluie-inondation Ardeche, Lozere; orages Bouches-du-Rhone, Pyrenees-Orientales; avalanches Haute-Savoie.
-Demain 18 dec: jaune neige Alpes-Maritimes, Alpes-de-Haute-Provence, Hautes-Alpes; pluie Var, Corse-du-Sud; vent Bretagne.
-vigilance, alerte, meteo, jaune, vent, rafales, tempete, pluie, inondation, orage, avalanche, neige, gard, herault, var, aude, ardeche, lozere, bouches-du-rhone, pyrenees-orientales, haute-savoie, finistere, alpes-maritimes, hautes-alpes, isere, corse, morbihan, cotes-d'armor, bretagne.
+Au 18 dec: ni orange ni rouge, max jaune (16 depts): pluie-inondation 06, 07, 2A, 2B, 83; crues 07, 30, 83.
+Jaune aussi: orages 06, 17, 2A, 2B, 33, 40; vent 22, 29, 50; neige-verglas 04, 06; avalanches 04, 05, 06, 66, 74.
+Demain 19 dec: 59 depts en jaune (vent 47 depts Ouest/Nord/Centre/IDF, orages 12, pluie 6, crues 07/30/83, avalanches 7, vagues 13/83).
+vigilance, alerte, meteo, jaune, pluie, inondation, crue, orage, vent, rafales, neige, verglas, avalanche, vagues, submersion, alpes-maritimes, ardeche, gard, var, corse, finistere, cotes-d'armor, manche, gironde, landes, charente-maritime, haute-savoie, pyrenees-orientales.
