@@ -1,6 +1,6 @@
 # Crise Monde
-Au 17 dec: Inde, mine de charbon Chinakuri (Bengale-Occidental): 18 morts, environ 40 mineurs disparus.
-Secours freines par gaz toxiques et chaleur, armee engagee.
-Equateur: Guayaquil et cote inondees, 13 rivieres en crue, alerte jusqu'a samedi.
-Argentine: crue du Parana. Chine, Gansu: froid jusqu'a -17 C pour les sinistres du seisme, 17 au 19 dec.
-actualite crise, alerte, catastrophe, urgence, mine, explosion, inde, chinakuri, bengale, mineurs, disparus, equateur, guayaquil, inondation, crue, argentine, parana, chine, gansu, seisme, froid, international.
+Au 18 dec: Perou (Huancavelica), glissement de terrain: au moins 19 morts, 12 blesses, 23 maisons detruites.
+Inde, mine Chinakuri: bilan monte a 36 morts, 21 disparus, secours actifs sous terre.
+Equateur: Guayaquil inondee, 13 rivieres en crue (alerte jusqu'au 19 dec).
+Chine, Gansu: froid jusqu'a -17 C pour les sinistres du seisme.
+actualite crise, alerte, catastrophe, urgence, international, perou, andes, huancavelica, glissement de terrain, boue, pluie, inde, chinakuri, mine, explosion, mineurs, disparus, equateur, guayaquil, inondation, crue, chine, gansu, seisme, froid.
