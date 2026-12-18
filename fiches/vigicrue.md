@@ -1,5 +1,6 @@
 # Vigicrue
-Au 17 dec: aucune vigilance crue, les 348 troncons suivis sont en vert.
-Pas de troncon en jaune, orange ou rouge.
-Vigilance meteo jaune pluie-inondation le 17 dec dans le Sud-Est: surveiller l'evolution.
-vigilance, alerte, crue, inondation, riviere, debordement, vigicrues, vert.
+Au 18 dec: niveau max jaune, 5 troncons en vigilance jaune dans le Sud-Est (ni orange ni rouge).
+Troncons jaune: Ardeche amont, Ardeche aval, Baume-Chassezac (07/30), Nartuby et Gapeau (83).
+Debordements localises possibles ce matin; eviter routes immergees et activites nautiques.
+Source: bulletin national Vigicrues (site en maintenance, maj 10h).
+vigilance, alerte, crue, inondation, riviere, debordement, vigicrues, jaune, ardeche, chassezac, baume, gard, nartuby, gapeau, var, cevenol.
