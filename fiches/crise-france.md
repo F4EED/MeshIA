@@ -1,6 +1,6 @@
 # Crise France
-Au 18 dec: 16 departements en vigilance jaune (pluie-inondation Sud-Est et Corse, crues Ardeche, Gard, Var).
-Temps agite des demain 19 dec (59 departements en jaune, surtout vent et orages).
-Outre-mer: demande de plan ORSEC Eau potable a Saint-Joseph (Reunion); ORSEC Secheresse maintenu en Guyane.
-Cyber: alerte critique CERT-FR sur Cisco ASA/FTD, correctif urgent.
-actualite crise, alerte, catastrophe, urgence, vigilance, meteo, pluie, inondation, crue, orage, vent, neige, avalanche, cevenol, orsec, secheresse, eau potable, reunion, guyane, cyber, cert-fr, cisco, pare-feu, faille, france.
+Au 19 dec: tempete Diane, 65 depts en vigilance jaune (vent, orages, pluie, vagues), orange possible ce week-end.
+Rafales 100 km/h facade ouest ce soir, 80-120 mm Corse ouest, vagues 8-10 m dimanche.
+Conseil de defense avant les mobilisations du 19 dec; mesures locales (Colmar).
+Cyber: alerte critique CERT-FR sur SonicWall SMA 1000 (faille exploitee).
+actualite crise, alerte, catastrophe, urgence, tempete, diane, vigilance, meteo, vent, orage, pluie, inondation, vagues, submersion, corse, atlantique, manifestation, mobilisation, ordre public, conseil de defense, cyber, cert-fr, sonicwall, faille, orsec, reunion, france.
