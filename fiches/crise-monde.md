@@ -1,6 +1,6 @@
 # Crise Monde
-Au 18 dec: Perou (Huancavelica), glissement de terrain: au moins 19 morts, 12 blesses, 23 maisons detruites.
-Inde, mine Chinakuri: bilan monte a 36 morts, 21 disparus, secours actifs sous terre.
-Equateur: Guayaquil inondee, 13 rivieres en crue (alerte jusqu'au 19 dec).
-Chine, Gansu: froid jusqu'a -17 C pour les sinistres du seisme.
-actualite crise, alerte, catastrophe, urgence, international, perou, andes, huancavelica, glissement de terrain, boue, pluie, inde, chinakuri, mine, explosion, mineurs, disparus, equateur, guayaquil, inondation, crue, chine, gansu, seisme, froid.
+Au 19 dec: Japon/Russie (Hokkaido-Kouriles), seisme M 7,1-7,2 sans tsunami; vigilance seisme majeur active au Japon.
+Perou (Huancavelica): glissement de terrain, bilan monte a 21 morts, 11 disparus, 40 maisons detruites.
+Iles Cook: cyclone Yani, degats habitations et eau potable a Pukapuka.
+Mozambique (Nord): dizaines de milliers de deplaces par les violences.
+actualite crise, alerte, catastrophe, urgence, international, japon, hokkaido, sanriku, russie, kouriles, seisme, tremblement de terre, tsunami, perou, huancavelica, glissement de terrain, iles cook, pacifique, cyclone, yani, mozambique, deplaces, rdc, ebola.
