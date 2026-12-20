@@ -1,6 +1,6 @@
 # Crise France
-Au 19 dec: tempete Diane, 65 depts en vigilance jaune (vent, orages, pluie, vagues), orange possible ce week-end.
-Rafales 100 km/h facade ouest ce soir, 80-120 mm Corse ouest, vagues 8-10 m dimanche.
-Conseil de defense avant les mobilisations du 19 dec; mesures locales (Colmar).
-Cyber: alerte critique CERT-FR sur SonicWall SMA 1000 (faille exploitee).
-actualite crise, alerte, catastrophe, urgence, tempete, diane, vigilance, meteo, vent, orage, pluie, inondation, vagues, submersion, corse, atlantique, manifestation, mobilisation, ordre public, conseil de defense, cyber, cert-fr, sonicwall, faille, orsec, reunion, france.
+Au 20 dec: tempete Diane, pic nocturne passe sur l'Atlantique; 25 depts en jaune (vagues, avalanches, orages, vent, neige).
+Crues jaune en Haute-Corse (2B) et Deux-Sevres (79); aucun orange ni rouge.
+Mobilisation 19 dec: 73 000 manifestants, 662 interpellations, pas d'incident majeur.
+Cyber: aucune alerte CERT-FR depuis SonicWall SMA 1000.
+actualite crise, alerte, catastrophe, urgence, tempete, diane, vigilance, meteo, vent, orage, pluie, neige, verglas, vagues, crue, manifestation, mobilisation, ordre public, cyber, cert-fr, sonicwall, france.
