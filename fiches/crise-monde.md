@@ -1,6 +1,6 @@
 # Crise Monde
-Au 20 dec: Turquie (Van), seisme M 5,7-5,8 cette nuit (orange GDACS): 5 blesses, 39 repliques, secours sur place.
-Inde (mine Chinakuri): montee des eaux freinant les secours, 42 morts, espoirs minimes.
-Japon (Hokkaido-Sanriku): seisme revise M 7,4; vigilance seisme majeur jusqu'au 25 dec.
-RDC (Ituri): riposte Ebola ajustee. Cyber: 2 failles Acronis (CISA).
-actualite crise, alerte, catastrophe, urgence, international, turquie, van, seisme, tremblement de terre, gdacs, inde, mine, chinakuri, explosion, inondation, japon, hokkaido, sanriku, tsunami, rdc, ebola, cyber, cisa, acronis.
+Au 21 dec: Equateur (San Vicente), 19 morts pluies El Nino (urgence); RDC Ebola cas doubles, appel OMS.
+Inde (Chinakuri): 36e corps remonte, pompage; Turquie (Van): 74 repliques seisme M 5,7 (5 blesses).
+Soudan (Nyala): frappes drones sur camp deplaces; inondations Indonesie et Malaisie.
+Japon (Hokkaido): vigilance seisme jusqu'au 25 dec; CISA 8 failles Mitel.
+actualite crise, alerte, catastrophe, urgence, international, equateur, el nino, inondation, rdc, ebola, oms, inde, mine, chinakuri, turquie, van, seisme, soudan, nyala, drones, indonesie, malaisie, japon, hokkaido, cyber, cisa, mitel.
