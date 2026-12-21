@@ -1,6 +1,6 @@
 # Vigilance meteo
-Au 20 dec: ni orange ni rouge, max jaune (25 depts): vagues 11, avalanches 11, orages 10, vent 9.
-Vent: 22, 29, 31, 32, 33, 35, 40, 64, 65; pluie: 2A, 2B, 40, 64, 65; neige: 05, 09, 31, 64, 65.
-Crues: 2B, 79; vagues: Atlantique, 06, 2A, 83; avalanches: Alpes, Pyrenees, Corse.
-Demain 21 dec: 16 depts jaune (avalanches 13, neige 4, vagues 3, crues 2B/79, pluie 64).
-vigilance, alerte, meteo, jaune, tempete, diane, vent, orage, pluie, inondation, vagues, submersion, neige, verglas, avalanche, crue, canicule, atlantique, corse, alpes, pyrenees, bretagne.
+Au 21 dec: ni orange ni rouge, max jaune (17 depts): avalanches 13, neige 5, orages 3, pluie 2, vent 2.
+Neige-verglas: 05, 09, 31, 64, 65; pluie: 40, 64; orages: 33, 40, 64; vent: 22, 29.
+Avalanches: Alpes, Pyrenees, Corse (04, 05, 06, 09, 2A, 2B, 31, 38, 64, 65, 66, 73, 74).
+Demain 22 dec: 16 depts jaune (avalanches 13, neige 8 dont 04/11/66, orages 3, pluie 40/64).
+vigilance, alerte, meteo, jaune, vent, orage, pluie, inondation, neige, verglas, avalanche, crue, canicule, pyrenees, alpes, corse, bretagne, aquitaine.
