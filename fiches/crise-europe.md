@@ -1,6 +1,6 @@
 # Crise Europe
-Au 20 dec: Pologne, procedures de crise activees apres cyberattaques contre Orlen et Tauron (energie).
+Au 21 dec: Diane vers mer du Nord; Pologne en gestion de crise apres cyberattaques Orlen et Tauron.
 Perturbations gaz et paiements Orlen (Pologne, Tchequie, Lituanie, Slovaquie).
-Serbie (Baric): explosion Prva Iskra (16 morts), aide internationale demandee (piste sabotage).
-Portugal: alerte rouge houle (18 m, Diane). ECHO: abris hivernaux en Ukraine.
-actualite crise, alerte, catastrophe, urgence, europe, union europeenne, pologne, cyberattaque, energie, orlen, tauron, serbie, baric, usine, explosion, sabotage, portugal, houle, tempete, diane, echo, ukraine, protection civile.
+Serbie (Baric): enquete internationale apres explosion Prva Iskra (16 morts, piste sabotage).
+Mesh Europe: MeshCore-Czech v1.19.0.04 lance mises a jour radio resilientes.
+actualite crise, alerte, catastrophe, urgence, europe, union europeenne, tempete, diane, mer du nord, pologne, cyberattaque, energie, orlen, tauron, serbie, baric, usine, explosion, sabotage, mesh, meshcore, tchequie, protection civile.
