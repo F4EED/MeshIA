@@ -1,6 +1,6 @@
 # Crise France
-Au 21 dec: 17 depts jaune apres Diane (avalanches, neige Pyrenees, orages, pluie, vent); crues tout vert.
-RER B coupe Bourg-la-Reine/Orsay-Ville (11 gares) apres incendie pres des voies a Massy-Palaiseau.
-Toulouse (SDIS 31): 3 immeubles en peril et 1 maison evacues (11 logements interdits).
-Cyber: pas d'alerte CERT-FR; echeance CISA KEV Mitel ce 21 dec.
-actualite crise, alerte, catastrophe, urgence, tempete, diane, vigilance, meteo, neige, verglas, avalanche, pluie, orage, vent, crue, rer b, ratp, incendie, transport, toulouse, immeuble, peril, evacuation, cyber, cert-fr, mitel, france.
+Au 22 dec: Polynesie en ORSEC cyclone (04F, 9 atolls Tuamotu pre-alerte, rafales 150 km/h, kit 2-3j).
+Metropole: 21 depts jaune (avalanches 13, neige-verglas 12, vent 5, crues 4 Sud-Ouest, pluie 2).
+RER B coupe Antony/Orsay-Ville (incendie Massy-Palaiseau) + greve SNCF (RER A, ligne L).
+Cyber: rapport CERT-FR/C4 sur agents IA offensifs; correctif critique Keycloak 26.8.3.
+actualite crise, alerte, catastrophe, urgence, france, outre-mer, polynesie, tuamotu, orsec, cyclone, 04f, meteo, vigilance, neige, verglas, avalanche, crue, rer b, ratp, sncf, greve, incendie, transport, cyber, cert-fr, ia, keycloak.
