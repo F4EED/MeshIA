@@ -1,6 +1,6 @@
 # Crise Europe
-Au 21 dec: Diane vers mer du Nord; Pologne en gestion de crise apres cyberattaques Orlen et Tauron.
-Perturbations gaz et paiements Orlen (Pologne, Tchequie, Lituanie, Slovaquie).
-Serbie (Baric): enquete internationale apres explosion Prva Iskra (16 morts, piste sabotage).
-Mesh Europe: MeshCore-Czech v1.19.0.04 lance mises a jour radio resilientes.
-actualite crise, alerte, catastrophe, urgence, europe, union europeenne, tempete, diane, mer du nord, pologne, cyberattaque, energie, orlen, tauron, serbie, baric, usine, explosion, sabotage, mesh, meshcore, tchequie, protection civile.
+Au 22 dec: Ukraine, frappes sur Zaporijjia (>10 morts, >70 blesses), 7 regions sans courant (OCHA).
+Belgique: vague de cyberattaques (Carrefour, bpost, Argenta, SPF Finances), fuites de donnees.
+Cyber Europe: faille critique Keycloak 26.8.3; exploits VMware vCenter et GeoServer.
+Mesh Europe (RIPE 93): test 5 jours d'une passerelle Meshtastic/MeshCore sur Raspberry Pi.
+actualite crise, alerte, catastrophe, urgence, europe, union europeenne, ukraine, zaporijjia, energie, coupure electricite, humanitaire, belgique, cyberattaque, fuite donnees, carrefour, bpost, keycloak, vmware, mesh, meshtastic, meshcore, ripe.
