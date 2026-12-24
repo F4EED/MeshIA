@@ -1,6 +1,6 @@
 # Vigilance meteo
-Au 23 dec: ni orange ni rouge, max jaune (11 depts): avalanches 11, neige-verglas 4.
-Avalanches: Alpes (05, 38, 73, 74), Pyrenees (09, 31, 64, 65, 66), Corse (2A, 2B).
-Neige-verglas: 09, 31, 64, 65. Fin des vigilances crues, vent et pluie.
-Demain 24 dec: 11 depts jaune (avalanches 9 Alpes/Pyrenees; vagues-submersion 29, 40, 64).
-vigilance, alerte, meteo, jaune, vent, orage, pluie, inondation, neige, verglas, avalanche, vagues, submersion, crue, canicule, pyrenees, alpes, corse, atlantique.
+Au 24 dec: ni orange ni rouge, max jaune (17 depts): avalanches 11, vagues-submersion 6, crues 1.
+Avalanches: Alpes (04, 05, 06, 38, 73, 74) et Pyrenees (09, 31, 64, 65, 66).
+Vagues-submersion: 22, 29, 35, 40, 62, 64. Crues: Gironde (33).
+Demain 25 dec: 10 depts jaune (avalanches 9 Alpes/Pyrenees; crues 33).
+vigilance, alerte, meteo, jaune, vent, orage, pluie, inondation, neige, verglas, avalanche, vagues, submersion, crue, canicule, pyrenees, alpes, atlantique, gironde.
