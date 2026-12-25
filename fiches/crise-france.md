@@ -1,6 +1,6 @@
 # Crise France
-Au 24 dec: Polynesie (Zita) NO Tuamotu en rouge (rafales 150 km/h, >200 evacues, mer interdite iles du Vent).
-Nouvelle-Caledonie: feu La Coulee maitrise (ORSEC 2, 60 ha), 2 departs nuit (St-Louis, St-Michel).
-RER B sud coupe Antony/Orsay (incendie Massy): pas de retour avant fin semaine/2027.
-Cyber: Cegid (22 000 clients Qonto, tests comptes pro); alerte IA DGSE/DGSI/C4.
-actualite crise, alerte, catastrophe, urgence, france, outre-mer, polynesie, tuamotu, zita, cyclone, rouge, nouvelle-caledonie, orsec, incendie, feu foret, rer b, transport, cyber, cegid, qonto, cert-fr, dgse, dgsi, ia.
+Au 25 dec: Polynesie (Zita) iles du Vent en orange fortes pluies (Tahiti/Moorea); alerte cyclone levee aux Tuamotu.
+Nouvelle-Caledonie (Mont-Dore): feu La Coulee fixe, foyer Vallon-Dore (10 ha, 2 maisons evacuees).
+Cyber: messagerie Interieur attaquee, suspicion Antai; CNRS coupe 20 applis; alerte CERT-FR PaperCut.
+RER B sud coupe Antony/Orsay. Chartres: feu tour, 70 evacues.
+actualite crise, alerte, catastrophe, urgence, france, outre-mer, polynesie, tahiti, tuamotu, zita, pluie, orange, nouvelle-caledonie, feu foret, incendie, cyber, interieur, antai, cnrs, anssi, cert-fr, papercut, rer b, chartres.
