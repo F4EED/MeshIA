@@ -1,6 +1,6 @@
 # Crise Monde
-Au 24 dec: Perou (Puno), glissement de terrain porte a 34 morts (pluies El Nino, crues en Amerique du Sud).
-Indonesie (Riau, Sumatra-Ouest): inondations et glissements (>=8 morts, milliers de maisons submergees).
-Gaza/Cisjordanie: appel humanitaire ONU 2027 estime a 4,6 Md USD.
-Soudan: 380 000 deplaces (ONU); RCA: alerte OCHA financement. GDACS: ni orange ni rouge.
-actualite crise, alerte, catastrophe, urgence, international, perou, puno, glissement terrain, el nino, indonesie, inondation, gaza, cisjordanie, onu, soudan, rca, ocha, humanitaire, gdacs.
+Au 25 dec: RD Congo (Kinshasa), graves inondations, au moins 115 morts cette semaine et 12 disparus.
+Perou (Puno, San Gaban): glissement de terrain (El Nino) porte a >=61 morts, etat d'urgence decrete.
+Nepal: bilan des inondations d'aout porte a 4568 morts (541 disparus declares decedes).
+OMS: 3 cas de MERS a Urumqi (Chine); Ebola sans cas >42 j dans 4 provinces de RDC.
+actualite crise, alerte, catastrophe, urgence, international, rdc, congo, kinshasa, inondation, perou, puno, glissement terrain, el nino, nepal, oms, mers, chine, ebola, humanitaire.
