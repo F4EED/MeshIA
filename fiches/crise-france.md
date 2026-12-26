@@ -1,6 +1,6 @@
 # Crise France
-Au 25 dec: Polynesie (Zita) iles du Vent en orange fortes pluies (Tahiti/Moorea); alerte cyclone levee aux Tuamotu.
-Nouvelle-Caledonie (Mont-Dore): feu La Coulee fixe, foyer Vallon-Dore (10 ha, 2 maisons evacuees).
-Cyber: messagerie Interieur attaquee, suspicion Antai; CNRS coupe 20 applis; alerte CERT-FR PaperCut.
-RER B sud coupe Antony/Orsay. Chartres: feu tour, 70 evacues.
-actualite crise, alerte, catastrophe, urgence, france, outre-mer, polynesie, tahiti, tuamotu, zita, pluie, orange, nouvelle-caledonie, feu foret, incendie, cyber, interieur, antai, cnrs, anssi, cert-fr, papercut, rer b, chartres.
+Au 26 dec: cyberattaque ANTAI confirmee (amendes.gouv.fr coupe, 2,7M d'amendes); ORSEC 2 leve au Mont-Dore (NC).
+Nouvelle-Caledonie: feux maitrises (>200 ha brules), surveillance ce week-end.
+Littoral: grandes marees coeff 102, surveillance cotes apres 17 blesses a Anglet (24/12).
+Eure: accident ferroviaire Bernay-Lisieux (2 blesses graves), trafic en reprise.
+actualite crise, alerte, catastrophe, urgence, france, outre-mer, cyberattaque, antai, amendes, nouvelle-caledonie, orsec, incendie, feu foret, grandes marees, littoral, anglet, eure, train, sncf, papercut.
