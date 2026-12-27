@@ -1,6 +1,6 @@
 # Crise Europe
-Au 26 dec: Italie, avis d'intemperies Protection civile au centre-sud (vents forts, submersions, crues).
-Cyber UE/France: amendes.gouv.fr (ANTAI) coupe; alerte CERT-FR PaperCut active (patch 29 dec).
-Secours UE: equipes ECHO et partenaires mobilises pendant les fetes.
-Outils/mesh: Resgrid Core maj securite; Meshtastic Android 2.8.6 stable (carte 3D).
-actualite crise, alerte, catastrophe, urgence, europe, union europeenne, italie, intemperies, vent, submersion, crue, cyberattaque, antai, cert-fr, papercut, echo, protection civile, resgrid, mesh, meshtastic.
+Au 27 dec: pas de nouvelle crise majeure en Europe dans la veille; vague de cyberattaques des fetes en France.
+Cyber: alerte CERT-FR PaperCut active, correctif attendu le 29 dec.
+Italie: avis intemperies Protection civile du 25/12 au centre-sud (vent, submersion, crues).
+Drones: recrudescence des survols en Europe, priorite Vigipirate (SGDSN).
+actualite crise, alerte, catastrophe, urgence, europe, union europeenne, cyberattaque, cert-fr, papercut, italie, intemperies, vent, submersion, crue, drones, vigipirate, protection civile.
