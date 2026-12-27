@@ -1,0 +1,9 @@
+[Unit]
+Description=MeshIA : fiches du jour
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=meshia
+ExecStart=/bin/bash /opt/meshia/tools/sync-fiches.sh

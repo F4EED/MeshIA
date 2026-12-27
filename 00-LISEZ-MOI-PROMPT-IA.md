@@ -25,6 +25,7 @@ Ce dossier contient tout ce qu'il faut pour recréer le socle MeshIA (étapes 5 
 - **Projet** : MeshIA, un service qui répond à des questions envoyées en message privé sur un réseau mesh **MeshCore**. Les réponses viennent de fiches Markdown indexées dans SQLite (FTS5). La radio sert la fiche brute (`MESHIA_LLM=0`). Ollama ne reformule que si `MESHIA_LLM=1`. Portail web LAN (Apache → Flask) : rôles, recherche multi-MATCH, import URL.
 - **Réseau** : mesh français, radio EU_868 (869.618 MHz, BW 62.5, SF8, CR8). Exercice terrain prévu plus tard avec le réseau Gaulix.
 - **Machine** : ThinkCentre (Celeron G1840T, 16 Go DDR3), Debian **13**, accès SSH. Portail web LAN Apache + Flask. Pas de secrets dans git.
+- **Raspberry Pi** : image Lite 64 bits pour Pi 3 et Pi 4, notice [`raspberry/CONFIGURATION.md`](raspberry/CONFIGURATION.md). Wi-Fi en point d'accès `MeshIAWifi` ; à la connexion, http://meshia.local/meshia s'ouvre. Pas d'Ollama. Compagnon sur `/dev/ttyACM0`.
 - **Utilisateur** : `meshia` (droits sudo, groupe `dialout`).
 - **Dossier de travail** : `/opt/meshia` (propriétaire `meshia`), avec :
   - `.venv/` : environnement virtuel Python (`meshcore`, `pyserial`, `flask`, `waitress`).
@@ -58,3 +59,5 @@ Ce dossier contient tout ce qu'il faut pour recréer le socle MeshIA (étapes 5 
 | `02-meshia.py.md` | spec `meshia.py` (listing historique ; code vivant = `meshia.py`) |
 | `03-fiches.md` | format des fiches et exemples à valider |
 | `04-TESTS.md` | procédure de tests de l'étape 6, critères et dépannage |
+| `raspberry/CONFIGURATION.md` | notice de l'image Raspberry Pi |
+| `raspberry/README.md` | construction de l'image et point d'accès `MeshIAWifi` |

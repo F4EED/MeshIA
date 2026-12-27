@@ -14,6 +14,7 @@ Lit tous les fichiers `*.md` d'un dossier (par défaut `fiches/`) et construit u
 - Variable d'environnement : `MESHIA_DB` (chemin de la base, défaut `/opt/meshia/meshia.db`).
 - Le champ `fichier` est le chemin relatif (`fr-alert/alerte.md`), pas seulement le nom.
 - Sortie attendue : `N fiches indexées` (git : 106). Le portail relance `ingest.py` après Créer.
+- Dans `vigi*.md` et `crise-*.md`, une dernière ligne faite d’au moins huit mots-clés séparés par des virgules va dans `mots`.
 - Lecture en `utf-8-sig` (UTF-8, avec ou sans BOM).
 - Une fiche illisible (mauvais encodage, erreur disque) est ignorée et signalée sur la sortie d'erreur ; son nom apparaît dans le bilan : `N fiches indexées ; ignorées : x.md`.
 - Toutes les fiches sont lues **avant** d'ouvrir la base. Si aucune n'est lisible (dossier vide, faux chemin), le script s'arrête en erreur et l'index ne change pas.
@@ -55,6 +56,14 @@ for f in sorted(set(fichiers), key=lambda x: x.as_posix()):
         lignes = lignes[1:]
     corps = []
     mots = []
+    # Fiches quotidiennes : la derniere ligne est une liste de mots-cles sans "Mots:".
+    if f.name.startswith(("vigi", "crise-")):
+        while lignes and not lignes[-1].strip():
+            lignes.pop()
+        if lignes and lignes[-1].count(",") >= 7 and all(
+            len(x.split()) <= 3 for x in lignes[-1].split(",")
+        ):
+            mots.append(lignes.pop().strip().rstrip("."))
     for brut in lignes:
         ligne = brut.strip()
         if not ligne:

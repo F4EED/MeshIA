@@ -15,30 +15,33 @@ exec > >(tee -a "$LOG") 2>&1
 
 echo "=== debut $(date -Is) ==="
 
-if [ ! -f "$WORK/password.txt" ]; then
-  python3 -c "import secrets,string; a=string.ascii_letters+string.digits; print(''.join(secrets.choice(a) for _ in range(16)))" > "$WORK/password.txt"
-fi
-PASS="$(cat "$WORK/password.txt")"
+# Mot de passe neuf a chaque construction, jamais conserve sur le PC.
+rm -f "$WORK/password.txt"
+PASS="$(python3 -c "import secrets,string; a=string.ascii_letters+string.digits; print(''.join(secrets.choice(a) for _ in range(16)))")"
 HASH="$(openssl passwd -6 "$PASS")"
 
-umount "$ROOT" 2>/dev/null || true
-umount "$BOOT" 2>/dev/null || true
-if losetup -a | grep -q "$IMG"; then
-  losetup -d "$(losetup -j "$IMG" | cut -d: -f1)" || true
-fi
+LOOP=""
+nettoyer() {
+  for m in "$ROOT/dev/pts" "$ROOT/dev" "$ROOT/proc" "$ROOT/sys" "$BOOT" "$ROOT"; do
+    if mountpoint -q "$m"; then umount "$m" || umount -l "$m" || true; fi
+  done
+  if [ -n "$LOOP" ]; then losetup -d "$LOOP" 2>/dev/null || true; fi
+}
+trap nettoyer EXIT
+nettoyer
 
-if [ ! -f "$WORK/grown" ]; then
-  echo "=== agrandissement de l'image ==="
-  truncate -s +2G "$IMG"
-  LOOP="$(losetup -fP --show "$IMG")"
-  parted -s "$LOOP" resizepart 2 100%
-  losetup -d "$LOOP"
-  LOOP="$(losetup -fP --show "$IMG")"
-  e2fsck -f -y "${LOOP}p2"
-  resize2fs "${LOOP}p2"
-  touch "$WORK/grown"
-  losetup -d "$LOOP"
-fi
+# On travaille sur une copie : base.img n'est jamais modifiee.
+IMG="$WORK/meshia.img"
+cp -f "$WORK/base.img" "$IMG"
+echo "=== agrandissement de l'image ==="
+truncate -s +2G "$IMG"
+LOOP="$(losetup -fP --show "$IMG")"
+parted -s "$LOOP" resizepart 2 100%
+losetup -d "$LOOP"
+LOOP="$(losetup -fP --show "$IMG")"
+e2fsck -f -y "${LOOP}p2"
+resize2fs "${LOOP}p2"
+losetup -d "$LOOP"
 
 LOOP="$(losetup -fP --show "$IMG")"
 mkdir -p "$ROOT" "$BOOT"
@@ -100,10 +103,9 @@ EOF
 
 cp "$SRC/web/meshia-web.service" "$ROOT/etc/systemd/system/meshia-web.service"
 
-if [ -L "$ROOT/etc/resolv.conf" ] || [ ! -s "$ROOT/etc/resolv.conf" ]; then
-  rm -f "$ROOT/etc/resolv.conf"
-  cp /etc/resolv.conf "$ROOT/etc/resolv.conf"
-fi
+# DNS du PC le temps de la construction, l'original est remis a la fin.
+mv "$ROOT/etc/resolv.conf" "$ROOT/etc/resolv.conf.origine" 2>/dev/null || true
+cp /etc/resolv.conf "$ROOT/etc/resolv.conf"
 
 mount --bind /dev "$ROOT/dev"
 mount --bind /dev/pts "$ROOT/dev/pts"
@@ -113,7 +115,7 @@ mount --bind /sys "$ROOT/sys"
 echo "=== paquets dans l'image ==="
 chroot "$ROOT" env DEBIAN_FRONTEND=noninteractive apt-get update
 chroot "$ROOT" env DEBIAN_FRONTEND=noninteractive apt-get install -y \
-  apache2 poppler-utils python3-venv python3-pip sqlite3
+  apache2 git poppler-utils python3-venv python3-pip sqlite3
 chroot "$ROOT" env DEBIAN_FRONTEND=noninteractive apt-get install -y catdoc || echo "catdoc absent, import .doc ignore"
 
 echo "=== utilisateur, langue, nom ==="
@@ -173,129 +175,42 @@ Path("/mnt/meshia-boot/user-data").write_text(text.replace("__HASH__", hash_), e
 PY
 
 echo "=== venv et index ==="
-chroot "$ROOT" bash -lc 'python3 -m venv /opt/meshia/.venv && /opt/meshia/.venv/bin/pip install --upgrade pip && /opt/meshia/.venv/bin/pip install -r /opt/meshia/web/requirements.txt meshcore pyserial'
+chroot "$ROOT" bash -lc 'python3 -m venv /opt/meshia/.venv && /opt/meshia/.venv/bin/pip install --upgrade pip && /opt/meshia/.venv/bin/pip install -r /opt/meshia/web/requirements.txt meshcore==2.3.17 pyserial'
+# Aucun secret ni journal herite d'une construction precedente.
+rm -f "$ROOT/opt/meshia/web/users.json" "$ROOT/opt/meshia/web/secret.key" "$ROOT"/opt/meshia/*.db*
 chroot "$ROOT" chown -R meshia:meshia /opt/meshia
 chroot "$ROOT" bash -lc 'sudo -u meshia /opt/meshia/.venv/bin/python /opt/meshia/ingest.py fiches'
 echo "$PASS" | chroot "$ROOT" bash -lc 'sudo -u meshia /opt/meshia/.venv/bin/python /opt/meshia/web/init_users.py meshia'
 
 echo "=== services ==="
+cp "$SRC/tools/meshia-sync.service" "$SRC/tools/meshia-sync.timer" "$ROOT/etc/systemd/system/"
+sed -i 's/\r$//' "$ROOT/opt/meshia/tools/sync-fiches.sh"
 cp "$SRC/web/apache-meshia.conf" "$ROOT/etc/apache2/conf-available/meshia.conf"
 chroot "$ROOT" bash -lc 'a2enmod proxy proxy_http headers && a2enconf meshia'
+bash "$SRC/raspberry/setup-ap.sh" "$ROOT"
 systemctl --root="$ROOT" disable userconfig.service || true
 rm -f "$ROOT/etc/systemd/system/multi-user.target.wants/userconfig.service"
-systemctl --root="$ROOT" enable ssh.service apache2.service meshia.service meshia-web.service
+systemctl --root="$ROOT" enable ssh.service apache2.service meshia.service meshia-web.service meshia-sync.timer meshia-ap.service
 
+# La notice vient du depot, sans secret. Le mot de passe n'est ecrit que sur la carte.
 DOC="$ROOT/opt/meshia/CONFIGURATION.md"
-cat > "$DOC" << EOF
-# MeshIA sur Raspberry Pi
-
-Image prete a graver : Raspberry Pi OS Lite 64 bits (Debian 13, 11 decembre 2026), compatible Raspberry Pi 3 et Raspberry Pi 4. MeshIA est installe et demarre avec le systeme. Il n'y a pas d'Ollama : la radio renvoie la fiche telle qu'elle est indexee.
-
-## Graver
-
-Utiliser Raspberry Pi Imager ou balenaEtcher avec le fichier \`meshia-raspios-lite-arm64.img.xz\`.
-
-Dans Raspberry Pi Imager, choisir « Utiliser une image personnalisee ». Ne pas redefinir l'utilisateur, le mot de passe, le nom de machine ni le Wi-Fi dans l'assistant : ils sont deja dans l'image. Une carte de 16 Go suffit. 32 Go laisse de la marge.
-
-## Branchements
-
-- Alimentation officielle du Pi 3 ou du Pi 4.
-- Cable Ethernet pour le premier demarrage.
-- Noeud compagnon MeshCore en USB (firmware Companion Radio USB, pas BLE et pas Repeater). Il apparait en \`/dev/ttyACM0\`.
-
-## Premier demarrage
-
-Attendre une a deux minutes. Le systeme agrandit la partition a la taille de la carte et cree les cles SSH.
-
-Connexion :
-
-\`\`\`bash
-ssh meshia@meshia.local
-\`\`\`
-
-Mot de passe initial : \`$PASS\`
-
-Le changer tout de suite :
-
-\`\`\`bash
-passwd
-\`\`\`
-
-Si \`meshia.local\` ne repond pas, prendre l'adresse indiquee par la box, puis \`ssh meshia@cette-adresse\`.
-
-## Portail
-
-Adresse : http://meshia.local/meshia
-
-Compte : \`meshia\`
-Mot de passe initial : le meme que SSH, profil administrateur.
-
-Le changer dans la page Utilisateurs une fois connecte.
-
-## Radio
-
-Le service \`meshia\` est actif. \`MESHIA_LLM=0\`. Le port serie par defaut est \`/dev/ttyACM0\`.
-
-Journal :
-
-\`\`\`bash
-journalctl -u meshia -f
-\`\`\`
-
-Si le compagnon est sur un autre port, modifier \`MESHIA_SERIAL\` dans \`/etc/systemd/system/meshia.service\`, puis :
-
-\`\`\`bash
-sudo systemctl daemon-reload
-sudo systemctl restart meshia
-\`\`\`
-
-Un message doit etre un message prive au contact \`FR-42-Meshia\`. Le noeud qui interroge doit etre autorise dans la page Noeuds du portail. Tant qu'il est inconnu, MeshIA repond « Inscription en attente. »
-
-Hors de portee directe du noeud, effacer le chemin du contact dans l'application (menu Chemin, Flood / reset) pour que l'envoi passe par les repeteurs. L'accuse qui compte est celui de \`FR-42-Meshia\`. « Entendu par des repeteurs » decrit seulement le depart du message.
-
-## Wi-Fi
-
-\`\`\`bash
-sudo nmtui
-\`\`\`
-
-Choisir « Activer une connexion », puis le reseau. Le clavier de la console est en AZERTY.
-
-## Fiches
-
-Les fiches livrees avec le depot sont deja indexees. Pour en ajouter : deposer un fichier \`.md\` dans \`/opt/meshia/fiches\`, puis :
-
-\`\`\`bash
-cd /opt/meshia && sudo -u meshia .venv/bin/python ingest.py fiches
-sudo systemctl restart meshia
-\`\`\`
-
-## Services
-
-- \`meshia\` : reponses radio
-- \`meshia-web\` : portail sur 127.0.0.1:8765
-- \`apache2\` : publie http://<adresse>/meshia sur le reseau local
-
-Pas d'acces Internet a ouvrir. Le portail reste sur le LAN.
-EOF
-cp "$DOC" "$OUT/CONFIGURATION.md"
-cp "$DOC" "$BOOT/LISEZMOI-MESHIA.txt"
+cp "$SRC/raspberry/CONFIGURATION.md" "$DOC"
+cp "$SRC/raspberry/CONFIGURATION.md" "$BOOT/LISEZMOI-MESHIA.txt"
+printf '\nMot de passe initial (SSH et portail) : %s\n' "$PASS" >> "$BOOT/LISEZMOI-MESHIA.txt"
 chroot "$ROOT" chown meshia:meshia /opt/meshia/CONFIGURATION.md
-chmod 644 "$DOC" "$BOOT/LISEZMOI-MESHIA.txt" "$OUT/CONFIGURATION.md"
+chmod 644 "$DOC"
+rm -f "$ROOT/etc/resolv.conf"
+mv "$ROOT/etc/resolv.conf.origine" "$ROOT/etc/resolv.conf" 2>/dev/null || true
 
 echo "=== nettoyage des montages ==="
-umount "$ROOT/dev/pts" || true
-umount "$ROOT/dev" || true
-umount "$ROOT/proc" || true
-umount "$ROOT/sys" || true
-umount "$BOOT"
-umount "$ROOT"
+umount "$ROOT/dev/pts" "$ROOT/dev" "$ROOT/proc" "$ROOT/sys" "$BOOT" "$ROOT"
 e2fsck -f -y "${LOOP}p2"
 losetup -d "$LOOP"
+LOOP=""
 
 echo "=== compression ==="
 xz -T0 -6 -f -k "$IMG"
 cp -f "$IMG.xz" "$OUT/meshia-raspios-lite-arm64.img.xz"
 sha256sum "$OUT/meshia-raspios-lite-arm64.img.xz" | tee "$OUT/meshia-raspios-lite-arm64.img.xz.sha256"
-ls -lh "$OUT/meshia-raspios-lite-arm64.img.xz" "$OUT/CONFIGURATION.md"
+ls -lh "$OUT/meshia-raspios-lite-arm64.img.xz"
 echo "=== fini $(date -Is) ==="

@@ -19,6 +19,8 @@ AVIS_DEFAUT = (
 )
 AVIS_RADIO = os.environ.get("MESHIA_AVIS", AVIS_DEFAUT).strip()
 PAUSE = float(os.environ.get("MESHIA_PAUSE", "4"))
+AVIS_INTERVALLE = float(os.environ.get("MESHIA_AVIS_INTERVALLE", "86400"))
+ATTENTE_INTERVALLE = float(os.environ.get("MESHIA_ATTENTE_INTERVALLE", "600"))
 MATCH_RADIO_MAX = max(1, int(os.environ.get("MESHIA_MATCH_MAX", "3")))
 ADVERT_LOCAL_S = float(os.environ.get("MESHIA_ADVERT_LOCAL", "3600"))
 ADVERT_FLOOD_S = float(os.environ.get("MESHIA_ADVERT_FLOOD", "7200"))
@@ -545,6 +547,13 @@ def construire_reponse(question):
     return " ".join(parts_pour_question(question))
 
 
+def delai_ecoule(memoire, cle, intervalle, maintenant=None):
+    """Vrai si rien n'a ete note pour ce noeud depuis `intervalle` secondes."""
+    t = time.monotonic() if maintenant is None else maintenant
+    dernier = memoire.get(cle)
+    return dernier is None or t - dernier >= intervalle
+
+
 def _ack_code(payload):
     if not isinstance(payload, dict):
         return ""
@@ -644,6 +653,8 @@ async def main():
     await mc.ensure_contacts()
     perdu = asyncio.Event()
     radio = asyncio.Lock()
+    avis_envoyes = {}
+    attentes_envoyees = {}
 
     async def on_msg(event):
         p = event.payload
@@ -687,6 +698,10 @@ async def main():
             if contact is None:
                 log.warning("ACL %s sans contact, pas de MP (%s)", action, ident)
                 return
+            if action == "attente":
+                if not delai_ecoule(attentes_envoyees, ident, ATTENTE_INTERVALLE):
+                    return
+                attentes_envoyees[ident] = time.monotonic()
             async with radio:
                 ok = await envoyer_texte(mc, contact, texte_acl)
             log.info("ACL %s %s à %s : %s", action, "ok" if ok else "échec", nom, texte_acl)
@@ -697,9 +712,14 @@ async def main():
         if contact is None:
             log.warning("Contact introuvable (%s), pas de réponse", prefix)
             return
+        avis = message_avis()
+        if avis and parts and parts[0] == avis and not delai_ecoule(avis_envoyes, ident, AVIS_INTERVALLE):
+            parts = parts[1:]
         for i, part in enumerate(parts):
             async with radio:
                 ok = await envoyer_texte(mc, contact, part)
+            if ok and part == avis:
+                avis_envoyes[ident] = time.monotonic()
             log.info("Partie %d/%d %s : %s", i + 1, len(parts), "ok" if ok else "échec", part)
 
     async def advert_local():

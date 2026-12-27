@@ -33,18 +33,10 @@ UA = "Mozilla/5.0 (compatible; MeshIA-fralert/1.0; +local)"
 
 def fetch(url: str, timeout: int = 60) -> str:
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-    # Repli TLS non vérifié : nécessaire sur certains runners / boîtes
-    # sans chaîne Sectigo complète (CERTIFICATE_VERIFY_FAILED sur *.gouv.fr).
-    contexts = [ssl.create_default_context(), ssl._create_unverified_context()]
-    last_err: Exception | None = None
-    for ctx in contexts:
-        try:
-            with urllib.request.urlopen(req, timeout=timeout, context=ctx) as r:
-                return r.read().decode("utf-8", errors="replace")
-        except Exception as e:  # SSLCertVerificationError souvent encapsulé en URLError
-            last_err = e
-            continue
-    raise RuntimeError(f"fetch failed for {url}: {last_err}")
+    # Certificat toujours verifie : ce texte sera diffuse comme une alerte.
+    ctx = ssl.create_default_context()
+    with urllib.request.urlopen(req, timeout=timeout, context=ctx) as r:
+        return r.read().decode("utf-8", errors="replace")
 
 
 MONTHS_FR = {
@@ -278,7 +270,7 @@ def fiche_markdown(alert: dict, detail: dict) -> str:
     when = alert["when"]
     when_s = when.strftime("%d/%m/%Y %Hh%M") if when else "?"
     zone = alert.get("zone") or "zone non precisee"
-    title_kw = "FR-Alert"
+    title_kw = f"FR-Alert {when:%d/%m %Hh%M}" if when else "FR-Alert recente"
     risque = alert.get("title") or "Alerte"
     # essentiel ~120 premiers caractères
     consignes = detail.get("message") or "Suivre les consignes du message FR-Alert. Rester a l'ecoute des autorites."
@@ -289,7 +281,7 @@ def fiche_markdown(alert: dict, detail: dict) -> str:
         f"{when_s} Europe/Paris. {risque}. Zone: {zone}.",
         consignes[:200],
         "Lire le message entier, appliquer les consignes, ne pas telephoner inutilement.",
-        "fr-alert, alerte, notification, telephone, consigne, urgence, population.",
+        "Mots: fr-alert, alerte, notification, telephone, consigne, urgence, population.",
     ]
     return "\n".join(body_lines) + "\n"
 
@@ -330,6 +322,11 @@ def main() -> int:
     html = fetch(LIST_URL)
     alerts = parse_list(html)
     print(f"{len(alerts)} alertes listées sur la page", file=sys.stderr)
+
+    # La page est un historique : zero alerte veut dire que sa structure a change.
+    if not alerts:
+        print("ERREUR : aucune alerte lue, fiches inchangees", file=sys.stderr)
+        return 1
 
     recent = [a for a in alerts if a.get("when") and a["when"] >= since]
     recent.sort(key=lambda a: a["when"] or datetime.min.replace(tzinfo=PARIS), reverse=True)

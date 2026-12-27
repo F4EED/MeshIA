@@ -1,6 +1,6 @@
 # MeshIA
 
-**Version du document :** 1.35 — 27 décembre 2026 (Europe/Paris)
+**Version du document :** 1.38 — 27 décembre 2026 (Europe/Paris)
 
 À chaque future mise à jour de ce README, incrémenter ce numéro.
 
@@ -14,7 +14,7 @@ Les fiches livrées d’origine (secourisme, préparation, radio, etc.) sont là
 
 ## FR-Alert (mise a jour automatique)
 
-Le workflow [`.github/workflows/fr-alert.yml`](.github/workflows/fr-alert.yml) lance `tools/fralert_48h.py` chaque jour vers **6 h Europe/Paris** (cron UTC 4 h et 5 h + garde horaire). Il lit https://fr-alert.gouv.fr/les-alertes (HTML, pas d API), ecrit une fiche par alerte des 48 dernieres heures dans `fiches/fr-alert/`, et pousse sur `main` seulement s il y a un changement. Declenchement manuel : Actions > FR-Alert 48h > Run workflow. Sources detaillees : [SOURCES.md](SOURCES.md).
+Le workflow [`.github/workflows/fr-alert.yml`](.github/workflows/fr-alert.yml) lance `tools/fralert_48h.py` chaque jour (cron 04:17 UTC, soit 5 h ou 6 h à Paris, parfois plus tard selon GitHub). Il lit https://fr-alert.gouv.fr/les-alertes (HTML, pas d’API), avec vérification TLS, écrit une fiche par alerte des 48 dernières heures dans `fiches/fr-alert/`, et pousse sur `main` seulement s’il y a un changement. Il échoue si la page ne contient aucune alerte lisible. Declenchement manuel : Actions > FR-Alert 48h > Run workflow. Sources detaillees : [SOURCES.md](SOURCES.md).
 
 ## Licence
 
@@ -52,7 +52,7 @@ Copie de travail Windows : `C:\Apps\meshia`. Sur le ThinkCentre, le service tour
 - **Nœud** : Seeed XIAO nRF52840, firmware Companion Radio USB, nom annoncé `FR-42-Meshia`. Il transporte uniquement les messages privés.
 - **ThinkCentre** : `ingest.py` reconstruit FTS5 ; `meshia.py` (un seul `/dev/ttyACM1`) répond en MP, envoie les adverts, sans boucle DTR. `/dev/ttyACM0` est un autre adaptateur Espressif : l’unité l’autorise aussi, elle ne l’ouvre pas.
 - **Portail web** : Flask + Waitress `127.0.0.1:8765`, Apache `ProxyPass /meshia`. Rôles utilisateur / rédacteur / administrateur. Recherche : **toutes** les fiches MATCH. Import URL : aperçu puis Créer. Jeton CSRF sur les POST. Le brouillon d’URL n’est pas mis dans le cookie de session.
-- **Radio** : nœud **autorisé** seulement. Avant la réponse, un MP de limites (`MESHIA_AVIS`) : « Limites : fiches d'exemple, Meshia ne peut pas être tenue responsable. -> Urgence : 15/18/112. Se former (association agréée). » La fiche part dès l’ACK de ce MP, ou au plus tard après `MESHIA_PAUSE` (4 s) si l’ACK tarde. Le journal dit `MP en cours` puis `ACK` ou `Suite sans ACK`. Un refus du compagnon est réessayé. Il ne compte pas dans `MESHIA_MAXPARTS`. Un MATCH → la fiche (130 o). Plusieurs → liste de titres puis 2e MP = le titre. `aide` / `zzzz` inchangés, toujours précédés de ce MP. Inconnu → « Inscription en attente. ». Refusé → « Accès refusé. » une fois, puis silence. Ces deux messages d’accès, et les adverts, ne portent pas l’avis.
+- **Radio** : nœud **autorisé** seulement. Avant la première réponse de la journée, un MP de limites (`MESHIA_AVIS`) : « Limites : fiches d'exemple, Meshia ne peut pas être tenue responsable. -> Urgence : 15/18/112. Se former (association agréée). » La fiche part dès l’ACK de ce MP, ou au plus tard après `MESHIA_PAUSE` (4 s) si l’ACK tarde. Le journal dit `MP en cours` puis `ACK` ou `Suite sans ACK`. Un refus du compagnon est réessayé. Il ne compte pas dans `MESHIA_MAXPARTS`. Un MATCH → la fiche (130 o). Plusieurs → liste de titres puis 2e MP = le titre. `aide` / `zzzz` inchangés, toujours précédés de ce MP. Inconnu → « Inscription en attente. ». Refusé → « Accès refusé. » une fois, puis silence. Ces deux messages d’accès, et les adverts, ne portent pas l’avis.
 - **Fiches** : **106** dans git ; **106** sur le ThinkCentre (tests portail, etc.). Titre = mot-clé ; l’essentiel dans ~120 caractères.
 
 ## Matériel et machine
@@ -145,6 +145,8 @@ Saisie portail : `Blackout énergie`, `Blackout télécom`. Un mot-clé commun (
 | `MESHIA_MATCH_MAX` | `3` | titres proposés si plusieurs fiches MATCH |
 | `MESHIA_PAUSE` | `4` | délai max entre l’avis et la fiche, et entre les parties. Moins si l’ACK arrive avant |
 | `MESHIA_AVIS` | texte des limites | MP envoyé avant chaque réponse autorisée. Chaîne vide = aucun avis |
+| `MESHIA_AVIS_INTERVALLE` | `86400` | secondes avant de renvoyer l’avis au même nœud (`0` : à chaque réponse) |
+| `MESHIA_ATTENTE_INTERVALLE` | `600` | secondes entre deux « Inscription en attente » au même nœud |
 | `MESHIA_ADVERT_LOCAL` | `3600` | intervalle (s) d’un advert local (`send_advert`, sans flood) |
 | `MESHIA_ADVERT_FLOOD` | `7200` | intervalle (s) d’un advert flood, seulement si région `fr-42` |
 | `MESHIA_FLOOD_REGION` | `fr-42` | tag de région exigé pour le flood |
@@ -170,10 +172,6 @@ sqlite3 meshia.db "SELECT titre FROM fiches"
 ```
 
 Sortie attendue : `106 fiches indexées` (+ alertes sous `fiches/fr-alert/` si présentes). Une fiche illisible est ignorée et nommée dans le bilan. Si aucune fiche n'est lisible, l'index existant reste en place. Vérifier FTS5 : `MATCH 'brulure*'` ou `MATCH 'blackout*'`.
-
-## Image Raspberry Pi
-
-Une image Raspberry Pi OS Lite 64 bits, pour Pi 3 et Pi 4, est préparée par [`raspberry/build-image.sh`](raspberry/build-image.sh). Elle installe MeshIA sans Ollama. La notice est [`raspberry/CONFIGURATION.md`](raspberry/CONFIGURATION.md). Le fichier `.img.xz` reste local : il est trop lourd pour git, et le mot de passe initial n'est écrit que sur la carte, dans `LISEZMOI-MESHIA.txt`.
 
 Le service 24/7 est **systemd**. Un seul process sur le port de `MESHIA_SERIAL` (`/dev/ttyACM1` dans l’unité) : ne pas lancer `python meshia.py` à la main tant que l’unité tourne.
 
@@ -261,6 +259,22 @@ sudo journalctl -u meshia-web -n 50 --no-pager
 
 Apache : copier `web/apache-meshia.conf` vers `/etc/apache2/conf-available/meshia.conf`, puis `a2enmod proxy proxy_http headers && a2enconf meshia && systemctl reload apache2`.
 
+## Image Raspberry Pi
+
+Une image Raspberry Pi OS Lite 64 bits, pour Pi 3 et Pi 4, est préparée par [`raspberry/build-image.sh`](raspberry/build-image.sh). Elle installe MeshIA sans Ollama. La notice d'utilisation est [`raspberry/CONFIGURATION.md`](raspberry/CONFIGURATION.md). La construction et le point d'accès sont décrits dans [`raspberry/README.md`](raspberry/README.md). Le fichier `.img.xz` reste local : il est trop lourd pour git, et le mot de passe initial n'est écrit que sur la carte, dans `LISEZMOI-MESHIA.txt`.
+
+Le Wi-Fi du Pi est le point d'accès `MeshIAWifi`, mot de passe `MeshIAWifi`, adresse `192.168.4.1`. En rejoignant ce réseau, la page http://meshia.local/meshia s'ouvre toute seule. L'adresse de secours est http://192.168.4.1/meshia. Le Wi-Fi du Pi ne se connecte pas à la box. Le câble Ethernet reste possible.
+
+## Synchroniser les fiches du jour
+
+`tools/sync-fiches.sh` récupère depuis GitHub les fiches de crise, de vigilance et FR-Alert, puis réindexe. Unités : `tools/meshia-sync.service` et `.timer` (toutes les heures).
+
+```bash
+sudo apt install git
+sudo cp tools/meshia-sync.* /etc/systemd/system/
+sudo systemctl daemon-reload && sudo systemctl enable --now meshia-sync.timer
+```
+
 ## Pièges connus
 
 1. **Port série** : ouvertures répétées → nœud muet, `create_serial` renvoie `None` (« No response from meshcore node »). Le compagnon en service est sur `/dev/ttyACM1`. Remède : débrancher 5 s, rebrancher 5 s, un seul script, `fuser -v /dev/ttyACM1` avant.
@@ -280,3 +294,4 @@ Specs à lire plutôt que recopier :
 - [Fiches Markdown](03-fiches.md)
 - [Tests étape 6](04-TESTS.md)
 - [Image Raspberry Pi](raspberry/CONFIGURATION.md)
+- [Construction de l'image Raspberry Pi](raspberry/README.md)

@@ -22,6 +22,14 @@ for f in sorted(set(fichiers), key=lambda x: x.as_posix()):
         lignes = lignes[1:]
     corps = []
     mots = []
+    # Fiches quotidiennes : la derniere ligne est une liste de mots-cles sans "Mots:".
+    if f.name.startswith(("vigi", "crise-")):
+        while lignes and not lignes[-1].strip():
+            lignes.pop()
+        if lignes and lignes[-1].count(",") >= 7 and all(
+            len(x.split()) <= 3 for x in lignes[-1].split(",")
+        ):
+            mots.append(lignes.pop().strip().rstrip("."))
     for brut in lignes:
         ligne = brut.strip()
         if not ligne:

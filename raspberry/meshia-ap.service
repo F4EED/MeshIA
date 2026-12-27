@@ -1,0 +1,12 @@
+[Unit]
+Description=Point d'acces Wi-Fi MeshIAWifi
+After=NetworkManager.service
+Wants=NetworkManager.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/meshia-ap-start.sh
+
+[Install]
+WantedBy=multi-user.target
