@@ -1,6 +1,6 @@
 # Crise Monde
-Au 26 dec: El Nino en Amerique du Sud, 73 morts au Perou (Puno) et >=17 morts en Equateur (Esmeraldas).
-Paraguay (>25 morts): mission humanitaire bresilienne; Bolivie (La Paz): crues eclair, 9 morts.
-Australie (NSW): >1700 appels SES, 52 sauvetages, 20000 foyers sans courant a Sydney.
-USA: etat d'urgence inondations en Georgie. Indonesie: sinistres dans 5 provinces.
-actualite crise, alerte, catastrophe, urgence, international, el nino, perou, puno, glissement terrain, equateur, paraguay, bresil, bolivie, inondation, crue, australie, sydney, etats-unis, georgie, indonesie.
+Au 27 dec: RDC, pluies diluviennes a Kinshasa: 115 morts, 12 disparus; N-Zelande, feu de West Melton: 16 maisons detruites.
+N-Zelande: 2900 ha brules, 600 evacues, feu maitrise a 70%.
+El Nino: Equateur 106 morts (bilan national); Perou, San Gaban: 74 morts selon le maire.
+USA: etat d'urgence leve au New Jersey apres la tempete de Noel.
+actualite crise, alerte, catastrophe, urgence, international, rdc, congo, kinshasa, pluie, inondation, nouvelle-zelande, feu foret, incendie, evacuation, el nino, equateur, perou, glissement terrain, etats-unis, tempete.
