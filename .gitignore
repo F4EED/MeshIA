@@ -16,3 +16,9 @@ web/ingest.lock
 serial.lock
 *.swp
 *~
+raspberry/*.img
+raspberry/*.img.xz
+raspberry/*.xz
+raspberry/*.sha256
+raspberry/oslist.json
+raspberry/build.log

@@ -1,6 +1,6 @@
 # MeshIA
 
-**Version du document :** 1.34 — 1 décembre 2026 (Europe/Paris)
+**Version du document :** 1.35 — 27 décembre 2026 (Europe/Paris)
 
 À chaque future mise à jour de ce README, incrémenter ce numéro.
 
@@ -169,7 +169,11 @@ python ingest.py fiches
 sqlite3 meshia.db "SELECT titre FROM fiches"
 ```
 
-Sortie attendue : `106 fiches indexées` (+ alertes sous `fiches/fr-alert/` si présentes). Vérifier FTS5 : `MATCH 'brulure*'` ou `MATCH 'blackout*'`.
+Sortie attendue : `106 fiches indexées` (+ alertes sous `fiches/fr-alert/` si présentes). Une fiche illisible est ignorée et nommée dans le bilan. Si aucune fiche n'est lisible, l'index existant reste en place. Vérifier FTS5 : `MATCH 'brulure*'` ou `MATCH 'blackout*'`.
+
+## Image Raspberry Pi
+
+Une image Raspberry Pi OS Lite 64 bits, pour Pi 3 et Pi 4, est préparée par [`raspberry/build-image.sh`](raspberry/build-image.sh). Elle installe MeshIA sans Ollama. La notice est [`raspberry/CONFIGURATION.md`](raspberry/CONFIGURATION.md). Le fichier `.img.xz` reste local : il est trop lourd pour git, et le mot de passe initial n'est écrit que sur la carte, dans `LISEZMOI-MESHIA.txt`.
 
 Le service 24/7 est **systemd**. Un seul process sur le port de `MESHIA_SERIAL` (`/dev/ttyACM1` dans l’unité) : ne pas lancer `python meshia.py` à la main tant que l’unité tourne.
 
@@ -275,3 +279,4 @@ Specs à lire plutôt que recopier :
 - [meshia.py](02-meshia.py.md)
 - [Fiches Markdown](03-fiches.md)
 - [Tests étape 6](04-TESTS.md)
+- [Image Raspberry Pi](raspberry/CONFIGURATION.md)
