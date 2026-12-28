@@ -1,6 +1,8 @@
 # Crise Monde
-Au 27 dec: RDC, pluies diluviennes a Kinshasa: 115 morts, 12 disparus; N-Zelande, feu de West Melton: 16 maisons detruites.
-N-Zelande: 2900 ha brules, 600 evacues, feu maitrise a 70%.
-El Nino: Equateur 106 morts (bilan national); Perou, San Gaban: 74 morts selon le maire.
-USA: etat d'urgence leve au New Jersey apres la tempete de Noel.
-actualite crise, alerte, catastrophe, urgence, international, rdc, congo, kinshasa, pluie, inondation, nouvelle-zelande, feu foret, incendie, evacuation, el nino, equateur, perou, glissement terrain, etats-unis, tempete.
+Au 28 dec: USA, nor'easter: etat d'urgence dans tout le New Jersey, inondations cotieres a New York ce lundi.
+Paraguay: crues El Nino, 28 morts, 50000 evacues, fleuve record a Asuncion.
+Equateur: 108 morts depuis fin aout.
+RDC: a Kinshasa une decharge a enseveli des sinistres.
+Japon: feu a Hokkaido, 4 morts.
+N-Zelande: feu de West Melton contenu a 70%.
+actualite crise, alerte, catastrophe, urgence, international, etats-unis, tempete, new york, new jersey, inondation, paraguay, el nino, equateur, rdc, congo, kinshasa, glissement, japon, incendie, nouvelle-zelande, feu foret.
