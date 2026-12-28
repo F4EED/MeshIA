@@ -22,12 +22,18 @@ fi
 
 if [ "$ROOT" = "/" ]; then
   a2enmod rewrite
-  a2enconf meshia-captive
+  a2disconf meshia-captive >/dev/null 2>&1 || true
   systemctl enable meshia-ap.service
 else
   chroot "$ROOT" a2enmod rewrite
-  chroot "$ROOT" a2enconf meshia-captive
+  chroot "$ROOT" a2disconf meshia-captive >/dev/null 2>&1 || true
   systemctl --root="$ROOT" enable meshia-ap.service
+fi
+
+# RewriteEngine n'est pris en compte que dans le VirtualHost.
+VHOST="$ROOT/etc/apache2/sites-available/000-default.conf"
+if [ -f "$VHOST" ] && ! grep -q 'meshia-captive.conf' "$VHOST"; then
+  sed -i 's#</VirtualHost>#\tInclude /etc/apache2/conf-available/meshia-captive.conf\n</VirtualHost>#' "$VHOST"
 fi
 
 install -d -m 755 "$ROOT/etc/modprobe.d"

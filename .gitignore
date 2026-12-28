@@ -22,3 +22,5 @@ raspberry/*.xz
 raspberry/*.sha256
 raspberry/oslist.json
 raspberry/build.log
+raspberry/password.md
+password.md

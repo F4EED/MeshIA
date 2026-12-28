@@ -32,9 +32,10 @@ sed -i -e 's/[[:space:]]*$//' -e 's/$/ cfg80211.ieee80211_regdom=FR/' "$BOOT/cmd
 
 install -m 644 "$SRC/CONFIGURATION.md" "$ROOT/opt/meshia/CONFIGURATION.md"
 install -m 644 "$SRC/CONFIGURATION.md" "$BOOT/LISEZMOI-MESHIA.txt"
-PASS="$(tr -d '\r\n' < /root/meshia-image/password.txt)"
-printf '\nMot de passe initial (SSH et portail) : %s\n' "$PASS" >> "$BOOT/LISEZMOI-MESHIA.txt"
-chroot "$ROOT" chown meshia:meshia /opt/meshia/CONFIGURATION.md
+install -m 600 "$SRC/password.md" "$ROOT/opt/meshia/password.md"
+install -m 600 "$SRC/password.md" "$ROOT/home/meshia/password.md"
+install -m 644 "$SRC/password.md" "$BOOT/password.md"
+chroot "$ROOT" chown meshia:meshia /opt/meshia/CONFIGURATION.md /opt/meshia/password.md /home/meshia/password.md
 rm -f "$ROOT/usr/bin/qemu-aarch64-static"
 
 echo "=== verification ==="
@@ -45,21 +46,19 @@ grep -q 'address1=192.168.4.1/24' "$ROOT/etc/NetworkManager/system-connections/M
 grep -q 'mode=ap' "$ROOT/etc/NetworkManager/system-connections/MeshIAWifi.nmconnection"
 test -f "$ROOT/etc/NetworkManager/dnsmasq-shared.d/meshia-captive.conf"
 grep -q 'address=/#/192.168.4.1' "$ROOT/etc/NetworkManager/dnsmasq-shared.d/meshia-captive.conf"
-grep -q 'dhcp-option=114,http://meshia.local/meshia' "$ROOT/etc/NetworkManager/dnsmasq-shared.d/meshia-captive.conf"
-test -L "$ROOT/etc/apache2/conf-enabled/meshia-captive.conf"
+grep -q 'dhcp-option=114,http://192.168.4.1/meshia' "$ROOT/etc/NetworkManager/dnsmasq-shared.d/meshia-captive.conf"
+test -f "$ROOT/etc/apache2/conf-available/meshia-captive.conf"
+grep -q 'meshia-captive.conf' "$ROOT/etc/apache2/sites-available/000-default.conf"
 test -L "$ROOT/etc/apache2/mods-enabled/rewrite.load"
-grep -q 'http://meshia.local/meshia' "$ROOT/etc/apache2/conf-available/meshia-captive.conf"
+grep -q 'RewriteRule ^ /meshia' "$ROOT/etc/apache2/conf-available/meshia-captive.conf"
 test -x "$ROOT/usr/local/sbin/meshia-ap-start.sh"
 test -L "$ROOT/etc/systemd/system/multi-user.target.wants/meshia-ap.service"
 grep -q '192.168.4.1 meshia.local meshia' "$ROOT/etc/hosts"
 grep -q 'ieee80211_regdom=FR' "$ROOT/etc/modprobe.d/meshia-wifi-regdom.conf"
 grep -q 'cfg80211.ieee80211_regdom=FR' "$BOOT/cmdline.txt"
 grep -q 'MeshIAWifi' "$BOOT/LISEZMOI-MESHIA.txt"
-grep -q 'Mot de passe initial (SSH et portail)' "$BOOT/LISEZMOI-MESHIA.txt"
-if grep -q 'Mot de passe initial (SSH et portail)' "$ROOT/opt/meshia/CONFIGURATION.md"; then
-  echo "CONFIGURATION contient encore le mot de passe SSH" >&2
-  exit 1
-fi
+grep -q 'MeshIAWifi' "$BOOT/password.md"
+test -s "$BOOT/password.md"
 stat -c '%a %n' "$ROOT/etc/NetworkManager/system-connections/MeshIAWifi.nmconnection"
 echo VERIFY_OK
 

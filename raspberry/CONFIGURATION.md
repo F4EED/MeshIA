@@ -1,8 +1,8 @@
 # MeshIA sur Raspberry Pi
 
-Notice du 27 décembre 2026. Image prête à graver : Raspberry Pi OS Lite 64 bits (Debian 13, 11 décembre 2026), compatible Raspberry Pi 3 et Raspberry Pi 4. MeshIA est installé et démarre avec le système. Il n'y a pas d'Ollama : la radio renvoie la fiche telle qu'elle est indexée.
+Notice du 28 décembre 2026. Image prête à graver : Raspberry Pi OS Lite 64 bits (Debian 13, 11 décembre 2026), compatible Raspberry Pi 3 et Raspberry Pi 4. MeshIA est installé et démarre avec le système. Il n'y a pas d'Ollama : la radio renvoie la fiche telle qu'elle est indexée.
 
-Cette notice est aussi copiée sur la carte, sous le nom `LISEZMOI-MESHIA.txt`. Le mot de passe initial n'est écrit que sur la carte, à la fin de ce fichier. Il n'est pas dans le dépôt git.
+Cette notice est aussi copiée sur la carte, sous le nom `LISEZMOI-MESHIA.txt`. Les mots de passe sont dans `password.md`, sur la carte et sur le Pi. Ils ne sont pas dans le dépôt git.
 
 ## Graver
 
@@ -38,12 +38,12 @@ Connexion SSH, une fois relié au Pi :
 ssh meshia@meshia.local
 ```
 
-Mot de passe initial : celui écrit à la fin de `LISEZMOI-MESHIA.txt`, à la racine de la carte.
+Compte système : `meshia`. Mot de passe : celui de `password.md`. L'utilisateur a sudo et l'accès USB/COM.
 
-Le changer tout de suite :
+Sur le réseau local, l'adresse Ethernet actuelle est `192.168.1.61` :
 
 ```bash
-passwd
+ssh meshia@192.168.1.61
 ```
 
 Sur le point d'accès Wi-Fi, l'adresse de secours est `192.168.4.1` :
@@ -56,30 +56,30 @@ Si le Pi est aussi branché en Ethernet et que `meshia.local` ne répond pas, pr
 
 ## Wi-Fi
 
-Le Wi-Fi du Raspberry est un point d'accès. Il ne rejoint pas le réseau de la box.
+Le Wi-Fi du Raspberry est un point d'accès. Il ne rejoint pas le réseau de la box. Le SSID et le mot de passe Wi-Fi sont dans `password.md`.
 
 | | |
 |---|---|
 | Nom du réseau | `MeshIAWifi` |
-| Mot de passe | `MeshIAWifi` |
 | Adresse du Pi | `192.168.4.1` |
 | Bande | 2,4 GHz, canal 6 |
 | Sécurité | WPA2 |
 
-Sur le téléphone ou le PC, rejoindre **MeshIAWifi**. La page **http://meshia.local/meshia** s'ouvre toute seule. Le téléphone peut d'abord afficher « Se connecter au réseau » ou une fenêtre de portail captif : c'est cette page.
+Sur le téléphone ou le PC, rejoindre **MeshIAWifi**. Le portail est **http://192.168.4.1/meshia**. Le téléphone peut d'abord afficher « Se connecter au réseau » ou une fenêtre de portail captif.
 
-Si la page ne s'ouvre pas, la saisir dans le navigateur. L'adresse de secours est **http://192.168.4.1/meshia**. Certains téléphones ne résolvent pas `meshia.local` : utiliser alors l'adresse IP.
+Si la page ne s'ouvre pas, la saisir dans le navigateur. `http://meshia.local/meshia` fonctionne seulement si le nom est résolu. L'adresse Ethernet est **http://192.168.1.61/meshia**.
 
-Le Pi n'offre pas Internet sur ce réseau. Rester connecté à **MeshIAWifi** pour utiliser le portail. Pour retrouver Internet, se reconnecter au réseau habituel.
+Le Pi n'offre pas Internet sur le Wi-Fi **MeshIAWifi**. Rester connecté à ce réseau pour utiliser le portail. Pour retrouver Internet, se reconnecter au réseau habituel.
 
 Le clavier de la console est en AZERTY.
 
 ## Portail
 
-Adresse : http://meshia.local/meshia
+Adresse Wi-Fi : http://192.168.4.1/meshia  
+Adresse Ethernet : http://192.168.1.61/meshia
 
 Compte : `meshia`  
-Mot de passe initial : le même que SSH, profil administrateur.
+Mot de passe : celui du portail dans `password.md`, profil administrateur.
 
 Le changer dans la page Utilisateurs une fois connecté.
 
@@ -118,7 +118,7 @@ Le minuteur `meshia-sync.timer` récupère chaque heure les fiches de crise, de 
 
 - `meshia` : réponses radio
 - `meshia-web` : portail sur 127.0.0.1:8765
-- `apache2` : publie http://meshia.local/meshia
+- `apache2` : publie http://192.168.4.1/meshia
 - `meshia-ap` : point d'accès Wi-Fi `MeshIAWifi`
 - `meshia-sync.timer` : mise à jour des fiches du jour
 
@@ -134,7 +134,7 @@ Pas d'accès Internet à ouvrir pour le portail. Il reste sur le réseau local d
 ## Si ça ne marche pas
 
 - **MeshIAWifi n'apparaît pas** : attendre encore une minute après le démarrage. Vérifier l'alimentation. Sur le Pi : `nmcli radio wifi`, puis `sudo systemctl restart meshia-ap`.
-- **Le téléphone refuse le mot de passe** : le mot de passe Wi-Fi est `MeshIAWifi`, avec les mêmes majuscules.
+- **Le téléphone refuse le mot de passe Wi-Fi** : voir `password.md`.
 - **La page ne s'ouvre pas toute seule** : ouvrir le navigateur et saisir http://192.168.4.1/meshia.
-- **`meshia.local` ne répond pas** : utiliser `192.168.4.1`.
-- **SSH refusé** : le mot de passe est celui de `LISEZMOI-MESHIA.txt`, pas `MeshIAWifi`.
+- **`meshia.local` ne répond pas** : utiliser `192.168.4.1` en Wi-Fi, ou `192.168.1.61` en Ethernet.
+- **Connexion refusée** : le compte portail et le compte système sont tous les deux `meshia`, avec les mots de passe de `password.md`.

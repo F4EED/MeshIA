@@ -15,10 +15,15 @@ exec > >(tee -a "$LOG") 2>&1
 
 echo "=== debut $(date -Is) ==="
 
-# Mot de passe neuf a chaque construction, jamais conserve sur le PC.
-rm -f "$WORK/password.txt"
-PASS="$(python3 -c "import secrets,string; a=string.ascii_letters+string.digits; print(''.join(secrets.choice(a) for _ in range(16)))")"
+# Les secrets restent hors git, dans raspberry/password.md.
+PASS="$(awk -F'`' '/^\| Mot de passe \|/ {print $2; exit}' "$SRC/raspberry/password.md")"
+PORTAL_PASS="$(awk -F'`' '/^\| Mot de passe \|/ {n++; if (n==2) {print $2; exit}}' "$SRC/raspberry/password.md")"
+if [ -z "$PASS" ] || [ -z "$PORTAL_PASS" ]; then
+  echo "password.md incomplet" >&2
+  exit 1
+fi
 HASH="$(openssl passwd -6 "$PASS")"
+rm -f "$WORK/password.txt"
 
 LOOP=""
 nettoyer() {
@@ -180,7 +185,7 @@ chroot "$ROOT" bash -lc 'python3 -m venv /opt/meshia/.venv && /opt/meshia/.venv/
 rm -f "$ROOT/opt/meshia/web/users.json" "$ROOT/opt/meshia/web/secret.key" "$ROOT"/opt/meshia/*.db*
 chroot "$ROOT" chown -R meshia:meshia /opt/meshia
 chroot "$ROOT" bash -lc 'sudo -u meshia /opt/meshia/.venv/bin/python /opt/meshia/ingest.py fiches'
-echo "$PASS" | chroot "$ROOT" bash -lc 'sudo -u meshia /opt/meshia/.venv/bin/python /opt/meshia/web/init_users.py meshia'
+echo "$PORTAL_PASS" | chroot "$ROOT" bash -lc 'sudo -u meshia /opt/meshia/.venv/bin/python /opt/meshia/web/init_users.py meshia'
 
 echo "=== services ==="
 cp "$SRC/tools/meshia-sync.service" "$SRC/tools/meshia-sync.timer" "$ROOT/etc/systemd/system/"
@@ -192,12 +197,14 @@ systemctl --root="$ROOT" disable userconfig.service || true
 rm -f "$ROOT/etc/systemd/system/multi-user.target.wants/userconfig.service"
 systemctl --root="$ROOT" enable ssh.service apache2.service meshia.service meshia-web.service meshia-sync.timer meshia-ap.service
 
-# La notice vient du depot, sans secret. Le mot de passe n'est ecrit que sur la carte.
+# La notice vient du depot. Les mots de passe sont seulement sur la carte.
 DOC="$ROOT/opt/meshia/CONFIGURATION.md"
 cp "$SRC/raspberry/CONFIGURATION.md" "$DOC"
 cp "$SRC/raspberry/CONFIGURATION.md" "$BOOT/LISEZMOI-MESHIA.txt"
-printf '\nMot de passe initial (SSH et portail) : %s\n' "$PASS" >> "$BOOT/LISEZMOI-MESHIA.txt"
-chroot "$ROOT" chown meshia:meshia /opt/meshia/CONFIGURATION.md
+install -m 600 "$SRC/raspberry/password.md" "$ROOT/opt/meshia/password.md"
+install -m 600 "$SRC/raspberry/password.md" "$ROOT/home/meshia/password.md"
+install -m 644 "$SRC/raspberry/password.md" "$BOOT/password.md"
+chroot "$ROOT" chown meshia:meshia /opt/meshia/CONFIGURATION.md /opt/meshia/password.md /home/meshia/password.md
 chmod 644 "$DOC"
 rm -f "$ROOT/etc/resolv.conf"
 mv "$ROOT/etc/resolv.conf.origine" "$ROOT/etc/resolv.conf" 2>/dev/null || true

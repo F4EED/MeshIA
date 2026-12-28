@@ -1,6 +1,6 @@
 # MeshIA
 
-**Version du document :** 1.38 — 27 décembre 2026 (Europe/Paris)
+**Version du document :** 1.39 — 28 décembre 2026 (Europe/Paris)
 
 À chaque future mise à jour de ce README, incrémenter ce numéro.
 
@@ -261,9 +261,9 @@ Apache : copier `web/apache-meshia.conf` vers `/etc/apache2/conf-available/meshi
 
 ## Image Raspberry Pi
 
-Une image Raspberry Pi OS Lite 64 bits, pour Pi 3 et Pi 4, est préparée par [`raspberry/build-image.sh`](raspberry/build-image.sh). Elle installe MeshIA sans Ollama. La notice d'utilisation est [`raspberry/CONFIGURATION.md`](raspberry/CONFIGURATION.md). La construction et le point d'accès sont décrits dans [`raspberry/README.md`](raspberry/README.md). Le fichier `.img.xz` reste local : il est trop lourd pour git, et le mot de passe initial n'est écrit que sur la carte, dans `LISEZMOI-MESHIA.txt`.
+Une image Raspberry Pi OS Lite 64 bits, pour Pi 3 et Pi 4, est préparée par [`raspberry/build-image.sh`](raspberry/build-image.sh). Elle installe MeshIA sans Ollama. La notice d'utilisation est [`raspberry/CONFIGURATION.md`](raspberry/CONFIGURATION.md). La construction et le point d'accès sont décrits dans [`raspberry/README.md`](raspberry/README.md). Le fichier `.img.xz` reste local : il est trop lourd pour git. Les mots de passe sont seulement sur le Pi, dans `password.md`.
 
-Le Wi-Fi du Pi est le point d'accès `MeshIAWifi`, mot de passe `MeshIAWifi`, adresse `192.168.4.1`. En rejoignant ce réseau, la page http://meshia.local/meshia s'ouvre toute seule. L'adresse de secours est http://192.168.4.1/meshia. Le Wi-Fi du Pi ne se connecte pas à la box. Le câble Ethernet reste possible.
+Le Wi-Fi du Pi est le point d'accès `MeshIAWifi`, adresse `192.168.4.1`. En rejoignant ce réseau, la page http://192.168.4.1/meshia s'ouvre. L'adresse Ethernet actuelle du Pi est http://192.168.1.61/meshia. Le Wi-Fi du Pi ne se connecte pas à la box. Le câble Ethernet reste possible.
 
 ## Synchroniser les fiches du jour
 
