@@ -1,7 +1,7 @@
 # Crise France
-Au 28 dec: record de cyberattaques en decembre (plus de 312 selon FrenchBreaches); Sephora touche via un prestataire.
-Sephora: noms, coordonnees exposes; ni mots de passe ni banque.
-Darrois: enquete ouverte, 991 Go revendiques par les pirates.
-Rouen: feu de casse auto a St-Aubin-les-Elbeuf, Cleon a demande de fermer les fenetres.
-Meteo: vent jaune 11, 13, 66, 84.
-actualite crise, alerte, catastrophe, urgence, france, cyberattaque, piratage, fuite de donnees, sephora, avocats, darrois, incendie, casse, rouen, elbeuf, fumees, vent, mistral, tramontane.
+Au 29 dec: cyberattaque DGFiP, vol de donnees sur le portail du cadastre, coupe depuis le 24 dec.
+Vague de Noel: plus de 12 organisations touchees, dont Antai (2,7 M amendes) et Suez.
+Correctif PaperCut attendu ce 29 dec (alerte CERT-FR).
+Tempete possible le 1er janv. au nord-ouest (prevision, pas de vigilance).
+N-Caledonie: 3 feux, alerte rouge a Dumbea, Noumea, Paita.
+actualite crise, alerte, catastrophe, urgence, france, cyberattaque, piratage, fuite de donnees, cadastre, impots, dgfip, antai, amendes, suez, papercut, tempete, vent, nouvelle-caledonie, incendie, feu foret.

@@ -1,6 +1,6 @@
 # Vigilance meteo
-Au 28 dec: ni orange ni rouge, max jaune vent dans 4 depts: 11, 13, 66, 84.
-Aude, Bouches-du-Rhone, Pyrenees-Orientales, Vaucluse: mistral et tramontane.
+Au 29 dec: aucune vigilance ce mardi, tous les departements en vert (ni jaune, ni orange, ni rouge).
 Bulletin Meteo-France de 6h.
-Demain 29 dec: jaune vent dans 13 et 84 seulement.
-vigilance, alerte, meteo, jaune, vent, mistral, tramontane, orage, pluie, neige, avalanche, provence, languedoc, roussillon, canicule, crue.
+Demain 30 dec: jaune vent dans 38 et 69, jaune orages dans 29 et 50.
+Isere, Rhone: vent. Finistere, Manche: orages.
+vigilance, alerte, meteo, vert, jaune, vent, orage, pluie, neige, tempete, isere, rhone, lyon, finistere, bretagne, manche, normandie, canicule, crue.
