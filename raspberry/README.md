@@ -1,6 +1,6 @@
 # Image Raspberry Pi MeshIA
 
-Ce dossier prépare l'image Raspberry Pi OS Lite 64 bits de MeshIA, pour Pi 3 et Pi 4. La notice d'utilisation est [CONFIGURATION.md](CONFIGURATION.md). Elle est copiée sur la carte sous le nom `LISEZMOI-MESHIA.txt`.
+Ce dossier prépare l'image Raspberry Pi OS Lite 64 bits de MeshIA, pour Pi 3 et Pi 4. Notice du 29 décembre 2026 : [CONFIGURATION.md](CONFIGURATION.md). Elle est copiée sur la carte sous le nom `LISEZMOI-MESHIA.txt`.
 
 Le fichier `.img.xz` reste local : il est trop lourd pour git. Les mots de passe sont seulement sur le Pi, dans `password.md`. Ce fichier n'est pas dans git.
 
@@ -8,7 +8,7 @@ Le fichier `.img.xz` reste local : il est trop lourd pour git. Les mots de passe
 
 - Raspberry Pi OS Lite arm64, nom de machine `meshia`, utilisateur `meshia`.
 - MeshIA dans `/opt/meshia`, sans Ollama. La radio sert la fiche indexée (`MESHIA_LLM=0`).
-- Port série du compagnon : `/dev/ttyACM0`.
+- Au démarrage, recherche du modem MeshCore sur les ports USB série (`MESHIA_SERIAL=auto`).
 - Portail Apache + Flask sur http://meshia.local/meshia.
 - Wi-Fi en point d'accès `MeshIAWifi`.
 
@@ -32,6 +32,14 @@ Le Wi-Fi du Pi ne rejoint pas la box. NetworkManager crée le réseau partagé s
 4. Apache redirige toute adresse hors `/meshia` vers `/meshia` sur le même hôte. Cette règle est incluse dans le VirtualHost : hors de ce contexte, Apache l'ignore.
 
 L'adresse de secours est http://192.168.4.1/meshia. En Ethernet, l'adresse actuelle est http://192.168.1.61/meshia.
+
+![Connexion au portail](../docs/captures/portail-connexion.png)
+
+![Recherche etouffement](../docs/captures/portail-recherche-etouffement.png)
+
+![Nœuds](../docs/captures/portail-noeuds.png)
+
+![Administration](../docs/captures/portail-administration.png)
 
 ## Fichiers
 

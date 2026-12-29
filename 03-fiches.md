@@ -1,6 +1,12 @@
 # 03 — Les fiches Markdown
 
-Corpus git : **106** fichiers, les mêmes que sur le ThinkCentre. Des alertes peuvent s’ajouter dans `fiches/fr-alert/`. Radio : si plusieurs titres MATCH, MeshIA envoie la liste et attend le titre. Portail : affiche toutes les MATCH.
+Corpus git : **106** fichiers, les mêmes que sur le Raspberry Pi. Des alertes peuvent s’ajouter dans `fiches/fr-alert/`. Radio : si plusieurs titres MATCH, MeshIA envoie la liste et attend le titre. Portail : affiche toutes les MATCH.
+
+![Portail, recherche etouffement](docs/captures/portail-recherche-etouffement.png)
+
+![Portail, recherche blackout](docs/captures/portail-recherche-blackout.png)
+
+![Saisir une fiche](docs/captures/portail-saisir.png)
 
 ## Format
 
@@ -64,7 +70,7 @@ Laisser refroidir à couvert. Stocker dans un récipient propre fermé.
 
 ```
 # Radio MeshCore
-Envoyer un message privé à FR-42-Meshia. Taper aide pour voir les sujets.
+Envoyer un message privé à FR42-Meshia. Taper aide pour voir les sujets.
 Une réponse arrive en 1 à 3 messages courts. Patienter quelques secondes entre chaque.
 Mots: meshia, message prive, fr42, fr-42, parler a la radio
 ```

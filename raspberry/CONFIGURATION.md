@@ -1,8 +1,12 @@
 # MeshIA sur Raspberry Pi
 
-Notice du 28 décembre 2026. Image prête à graver : Raspberry Pi OS Lite 64 bits (Debian 13, 11 décembre 2026), compatible Raspberry Pi 3 et Raspberry Pi 4. MeshIA est installé et démarre avec le système. Il n'y a pas d'Ollama : la radio renvoie la fiche telle qu'elle est indexée.
+Notice du 29 décembre 2026. Image prête à graver : Raspberry Pi OS Lite 64 bits (Debian 13, 11 décembre 2026), compatible Raspberry Pi 3 et Raspberry Pi 4. MeshIA est installé et démarre avec le système. Il n'y a pas d'Ollama : la radio renvoie la fiche telle qu'elle est indexée.
 
 Cette notice est aussi copiée sur la carte, sous le nom `LISEZMOI-MESHIA.txt`. Les mots de passe sont dans `password.md`, sur la carte et sur le Pi. Ils ne sont pas dans le dépôt git.
+
+## Installation
+
+Graver l’image `meshia-raspios-lite-arm64.img.xz` sur une carte microSD, brancher le Raspberry Pi, le compagnon MeshCore USB et éventuellement l’Ethernet, puis attendre le premier démarrage. MeshIA, le portail, Apache et le point d’accès `MeshIAWifi` sont déjà installés. Il reste à autoriser les nœuds personnels dans le portail et à leur faire poser des questions en message privé à `FR42-Meshia`.
 
 ## Graver
 
@@ -25,7 +29,7 @@ Get-FileHash .\meshia-raspios-lite-arm64.img.xz -Algorithm SHA256
 ## Branchements
 
 - Alimentation officielle du Pi 3 ou du Pi 4.
-- Nœud compagnon MeshCore en USB (firmware Companion Radio USB, pas BLE et pas Repeater). Il apparaît en `/dev/ttyACM0`.
+- Nœud compagnon MeshCore en USB (firmware Companion Radio USB, pas BLE et pas Repeater). Au démarrage, MeshIA cherche ce modem sur les ports USB série.
 - Le câble Ethernet reste possible. Le Wi-Fi du Pi est un point d'accès : il ne se connecte pas à la box.
 
 ## Premier démarrage
@@ -81,11 +85,41 @@ Adresse Ethernet : http://192.168.1.61/meshia
 Compte : `meshia`  
 Mot de passe : celui du portail dans `password.md`, profil administrateur.
 
-Le changer dans la page Utilisateurs une fois connecté.
+Le changer dans la page Utilisateurs une fois connecté. Les pages Utilisateurs et Administration ne s’affichent que pour un administrateur.
+
+![Connexion au portail](../docs/captures/portail-connexion.png)
+
+![Recherche](../docs/captures/portail-recherche.png)
+
+![Recherche etouffement](../docs/captures/portail-recherche-etouffement.png)
+
+![Recherche blackout](../docs/captures/portail-recherche-blackout.png)
+
+![Saisir une fiche](../docs/captures/portail-saisir.png)
+
+![Importer un document](../docs/captures/portail-importer.png)
+
+![Fiche depuis une URL](../docs/captures/portail-url.png)
+
+![Nœuds](../docs/captures/portail-noeuds.png)
+
+![Statistiques](../docs/captures/portail-statistiques.png)
+
+![Utilisateurs](../docs/captures/portail-utilisateurs.png)
+
+![Administration](../docs/captures/portail-administration.png)
+
+## Nœud branché sur le Pi
+
+Le compagnon USB du Pi s’annonce **`FR42-Meshia`**. Au 29 décembre 2026, le Pi le voit en Espressif `303a:1001` sur `/dev/ttyACM0`. Matériel Xiao S3 WIO, firmware Companion `v1.17.1-d929643`, radio 869.618 MHz / BW 62.5 / SF8 / CR8, 22 dBm, flood scope `fr-42`. MeshIA n’ouvre ce port qu’une fois, via `meshia.service`.
+
+## Nœuds personnels
+
+Un M9, un T-Lora Pager, un T-Deck ou un téléphone MeshCore doit utiliser le même preset EU/UK Narrow (869.618 MHz, BW 62.5, SF8, CR8) et le flood scope `fr-42`. Ajouter le contact `FR42-Meshia`, puis envoyer la question en message privé. La première demande reçoit « Inscription en attente. ». Un administrateur autorise ensuite le nœud dans la page Nœuds.
 
 ## Radio
 
-Le service `meshia` est actif. `MESHIA_LLM=0`. Le port série par défaut est `/dev/ttyACM0`.
+Le service `meshia` est actif. `MESHIA_LLM=0`. Au démarrage, `MESHIA_SERIAL=auto` : MeshIA attend le modem USB, le cherche sur `/dev/ttyACM*` et `/dev/ttyUSB*`, puis s'y connecte.
 
 Journal :
 
@@ -93,16 +127,18 @@ Journal :
 journalctl -u meshia -f
 ```
 
-Si le compagnon est sur un autre port, modifier `MESHIA_SERIAL` dans `/etc/systemd/system/meshia.service`, puis :
+Le journal doit indiquer `Modem MeshCore connecté sur` puis le port trouvé. Pour forcer un port, mettre ce chemin dans `MESHIA_SERIAL` de `/etc/systemd/system/meshia.service`, puis :
 
 ```bash
 sudo systemctl daemon-reload
 sudo systemctl restart meshia
 ```
 
-Un message doit être un message privé au contact `FR-42-Meshia`. Le nœud qui interroge doit être autorisé dans la page Nœuds du portail. Tant qu'il est inconnu, MeshIA répond « Inscription en attente. »
+Un message doit être un message privé au contact `FR42-Meshia`. Le nœud qui interroge doit être autorisé dans la page Nœuds du portail. Tant qu'il est inconnu, MeshIA répond « Inscription en attente. » Après autorisation, MeshIA envoie « Vous êtes autorisé à poser vos questions. »
 
-Hors de portée directe du nœud, effacer le chemin du contact dans l'application (menu Chemin, Flood / reset) pour que l'envoi passe par les répéteurs. L'accusé qui compte est celui de `FR-42-Meshia`. « Entendu par des répéteurs » décrit seulement le départ du message.
+La page **Administration** (profil Administrateur seulement) permet d’envoyer un advert local ou un advert flood, et de régler la date et l’heure du Raspberry Pi sur celles du PC, du smartphone ou de la tablette utilisée.
+
+Hors de portée directe du nœud, effacer le chemin du contact dans l'application (menu Chemin, Flood / reset) pour que l'envoi passe par les répéteurs. L'accusé qui compte est celui de `FR42-Meshia`. « Entendu par des répéteurs » décrit seulement le départ du message.
 
 ## Fiches
 
@@ -138,3 +174,4 @@ Pas d'accès Internet à ouvrir pour le portail. Il reste sur le réseau local d
 - **La page ne s'ouvre pas toute seule** : ouvrir le navigateur et saisir http://192.168.4.1/meshia.
 - **`meshia.local` ne répond pas** : utiliser `192.168.4.1` en Wi-Fi, ou `192.168.1.61` en Ethernet.
 - **Connexion refusée** : le compte portail et le compte système sont tous les deux `meshia`, avec les mots de passe de `password.md`.
+- **Pas de réponse radio** : vérifier le contact `FR42-Meshia`, le flood scope `fr-42`, et l’autorisation du nœud dans le portail.

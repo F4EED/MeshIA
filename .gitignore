@@ -9,6 +9,9 @@ noeuds.db-shm
 demandes.db
 demandes.db-wal
 demandes.db-shm
+commandes.db
+commandes.db-wal
+commandes.db-shm
 web/users.json
 web/secret.key
 web/uploads/

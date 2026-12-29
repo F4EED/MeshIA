@@ -4,7 +4,7 @@
 {% block body %}
 <div class="card">
   <h2>Nœuds MeshCore</h2>
-  <p class="aide">Un MP d’un nœud inconnu n’est pas traité : MeshIA répond « Inscription en attente. » et l’inscrit ici. Autoriser pour le flux habituel (aide, fiches, choix de titres). Refuser : un MP « Accès refusé. » une fois, puis silence. Fichier <code>noeuds.db</code> hors git, chmod 600. Page admin seulement.</p>
+  <p class="aide">Un MP d’un nœud inconnu n’est pas traité : MeshIA répond « Inscription en attente. » et l’inscrit ici. Autoriser envoie « Vous êtes autorisé à poser vos questions. » puis le flux habituel (aide, fiches, choix de titres). Refuser : un MP « Accès refusé. » une fois, puis silence. Fichier <code>noeuds.db</code> hors git, chmod 600. Page admin seulement.</p>
 </div>
 
 {% for cle, titre in [('attente', 'En attente'), ('autorise', 'Autorisés'), ('refuse', 'Refusés')] %}

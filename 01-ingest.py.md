@@ -2,7 +2,11 @@
 
 ## Rôle
 
-Lit tous les fichiers `*.md` d'un dossier (par défaut `fiches/`) et construit une table SQLite **FTS5** dans `/opt/meshia/meshia.db`. À relancer à chaque modification des fiches : la table est recréée entièrement, dans une seule transaction.
+Lit tous les fichiers `*.md` d'un dossier (par défaut `fiches/`) et construit une table SQLite **FTS5** dans `/opt/meshia/meshia.db`. À relancer à chaque modification des fiches : la table est recréée entièrement, dans une seule transaction. Sur le Raspberry Pi, l'index compte **106** fiches. Le portail s'en sert pour la recherche.
+
+![Recherche etouffement après indexation](docs/captures/portail-recherche-etouffement.png)
+
+Capture du portail du 29 décembre 2026.
 
 ## Règles de conception
 

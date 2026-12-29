@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% set actif = "administration" %}
+{% block title %}Administration — MeshIA{% endblock %}
+{% block body %}
+<div class="card">
+  <h2>Administration</h2>
+  <p class="aide">Réservé au profil Administrateur. Les adverts partent du même processus radio que MeshIA, sans ouvrir un second accès série.</p>
+  <div class="actions">
+    <form method="post">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <input type="hidden" name="action" value="advert_local">
+      <button class="primaire" type="submit">Advert local</button>
+    </form>
+    <form method="post">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <input type="hidden" name="action" value="advert_flood">
+      <button class="secondaire" type="submit">Advert flood</button>
+    </form>
+  </div>
+  <p class="aide">L’advert local reste dans le voisinage. L’advert flood n’est envoyé que si la région du nœud contient <code>fr-42</code>.</p>
+</div>
+
+<div class="card" style="margin-top:1rem">
+  <h2>Horloge</h2>
+  <p>Heure actuelle du Raspberry Pi : <strong>{{ heure_pi }}</strong></p>
+  <p class="aide">Le bouton reprend la date et l’heure de l’appareil utilisé pour ouvrir cette page (PC, smartphone, tablette).</p>
+  <form method="post" id="form-horloge">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input type="hidden" name="action" value="regler_horloge">
+    <input type="hidden" name="epoch_ms" id="epoch_ms" value="">
+    <button class="primaire" type="submit">Mettre à l’heure de cet appareil</button>
+  </form>
+</div>
+
+<div class="card" style="margin-top:1rem">
+  <h2>Dernières commandes</h2>
+  {% if not commandes %}
+  <p class="aide">Aucune commande pour l’instant.</p>
+  {% else %}
+  <table>
+    <thead>
+      <tr><th>Quand</th><th>Type</th><th>Statut</th><th>Détail</th></tr>
+    </thead>
+    <tbody>
+      {% for c in commandes %}
+      <tr>
+        <td><span class="aide">{{ c.cree }}</span></td>
+        <td>{{ c.type }}</td>
+        <td>{{ c.statut }}</td>
+        <td>{{ c.detail or "—" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+</div>
+<script>
+document.getElementById("form-horloge").addEventListener("submit", function () {
+  document.getElementById("epoch_ms").value = String(Date.now());
+});
+</script>
+{% endblock %}

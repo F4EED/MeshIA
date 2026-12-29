@@ -1,4 +1,7 @@
-import asyncio, json, logging, os, re, sqlite3, sys, time, unicodedata, urllib.error, urllib.request
+import asyncio, glob, json, logging, os, re, sqlite3, sys, time, unicodedata, urllib.error, urllib.request
+from commandes import prendre as prendre_commande
+from commandes import reprendre_en_cours
+from commandes import terminer as terminer_commande
 from demandes import enregistrer
 from noeuds import decision_mp, marquer_refuse_notifie
 
@@ -28,6 +31,7 @@ ADVERT_PREMIER_S = float(os.environ.get("MESHIA_ADVERT_PREMIER", "15"))
 REGION_FLOOD = (os.environ.get("MESHIA_FLOOD_REGION", "fr-42") or "fr-42").strip().lower()
 SERIAL_PAUSE = float(os.environ.get("MESHIA_SERIAL_PAUSE", "20"))
 SERIAL_ESSAIS = max(1, int(os.environ.get("MESHIA_SERIAL_ESSAIS", "2")))
+SERIAL_ATTENTE = max(1.0, float(os.environ.get("MESHIA_SERIAL_ATTENTE", "45")))
 SERIAL_LOCK = os.environ.get("MESHIA_SERIAL_LOCK", "/opt/meshia/serial.lock")
 _SERIAL_LOCK_FD = None
 
@@ -194,18 +198,36 @@ def lister_titres():
         con.close()
 
 
+def _coupe_radio(texte, limite):
+    """Préfixe d'au plus `limite` octets, coupé en fin de phrase puis au mot."""
+    if len(texte.encode()) <= limite:
+        return texte
+    coupe = texte.encode()[:limite].decode("utf-8", "ignore")
+    meilleur = -1
+    for sep in (". ", "? ", "! ", "; "):
+        i = coupe.rfind(sep)
+        if i >= max(12, limite // 4):
+            meilleur = max(meilleur, i + 1)
+    if meilleur > 0:
+        return coupe[:meilleur]
+    i = coupe.rfind(" ")
+    if i > limite // 3:
+        return coupe[:i]
+    return coupe
+
+
 def decouper(texte, limite, max_parts):
     limite -= 4  # marge pour le " …"
+    texte = " ".join((texte or "").split())
     parts = []
     while texte and len(parts) < max_parts:
         if len(texte.encode()) <= limite:
             parts.append(texte)
             texte = ""
             break
-        coupe = texte.encode()[:limite].decode("utf-8", "ignore")
-        i = coupe.rfind(" ")
-        if i > limite // 2:
-            coupe = coupe[:i]
+        coupe = _coupe_radio(texte, limite)
+        if not coupe:
+            coupe = texte[:1]
         parts.append(coupe.rstrip())
         texte = texte[len(coupe):].lstrip()
     if texte and parts:
@@ -416,21 +438,77 @@ def _prendre_verrou_serie():
     _SERIAL_LOCK_FD = fd
 
 
-async def ouvrir_noeud():
-    """create_serial au plus SERIAL_ESSAIS fois, pause longue entre, pas de boucle DTR."""
+def _ports_serie():
+    """Ports USB série présents : ttyACM* et ttyUSB*."""
+    vus = []
+    for motif in ("/dev/ttyACM*", "/dev/ttyUSB*"):
+        vus.extend(glob.glob(motif))
+    return sorted(set(p for p in vus if os.path.exists(p)))
+
+
+def _mode_auto():
+    return (PORT or "").strip().lower() in ("", "auto")
+
+
+async def _attendre_ports():
+    """Au démarrage, l'USB peut apparaître après le service."""
+    voulu = (PORT or "").strip()
+    t0 = time.monotonic()
+    while True:
+        ports = _ports_serie()
+        if voulu and voulu.lower() != "auto":
+            if voulu in ports:
+                await asyncio.sleep(1.5)
+                return _ports_serie()
+        elif ports:
+            await asyncio.sleep(1.5)
+            return _ports_serie()
+        if time.monotonic() - t0 >= SERIAL_ATTENTE:
+            return _ports_serie()
+        await asyncio.sleep(1)
+
+
+def _candidats(ports):
+    voulu = (PORT or "").strip()
+    if voulu and voulu.lower() != "auto" and voulu in ports:
+        return [voulu]
+    if voulu and voulu.lower() != "auto":
+        log.warning("Port configuré %s absent, recherche USB parmi %s", voulu, ports or "aucun")
+    return list(ports)
+
+
+async def _ouvrir_port(port):
     from meshcore import MeshCore
+
+    log.info("Ouverture %s (un process, pas de boucle DTR)", port)
+    try:
+        return await MeshCore.create_serial(port, auto_reconnect=False)
+    except Exception as e:
+        log.warning("create_serial %s exception : %s", port, e)
+        return None
+
+
+async def ouvrir_noeud():
+    """Cherche le modem MeshCore USB, puis create_serial au plus SERIAL_ESSAIS fois par port."""
+    global PORT
     dernier = None
     for i in range(SERIAL_ESSAIS):
-        log.info("Ouverture %s essai %d/%d (un process, pas de boucle DTR)", PORT, i + 1, SERIAL_ESSAIS)
-        try:
-            mc = await MeshCore.create_serial(PORT, auto_reconnect=False)
-        except Exception as e:
-            log.warning("create_serial exception : %s", e)
-            mc = None
-        if mc is not None:
-            return mc
-        dernier = "None"
-        log.warning("create_serial None (essai %d/%d).", i + 1, SERIAL_ESSAIS)
+        ports = await _attendre_ports()
+        candidats = _candidats(ports)
+        if not candidats:
+            log.warning("Aucun port USB série (essai %d/%d).", i + 1, SERIAL_ESSAIS)
+            dernier = "aucun port"
+        else:
+            if _mode_auto() or len(candidats) > 1 or (PORT or "").strip() not in candidats:
+                log.info("Recherche modem MeshCore sur %s", ", ".join(candidats))
+            for port in candidats:
+                mc = await _ouvrir_port(port)
+                if mc is not None:
+                    PORT = port
+                    log.info("Modem MeshCore connecté sur %s", port)
+                    return mc
+                dernier = port
+                log.warning("Pas de réponse MeshCore sur %s (essai %d/%d).", port, i + 1, SERIAL_ESSAIS)
         if i + 1 < SERIAL_ESSAIS:
             log.info("Pause %.0fs puis un seul retry.", SERIAL_PAUSE)
             await asyncio.sleep(SERIAL_PAUSE)
@@ -634,7 +712,10 @@ async def envoyer_texte(mc, contact, texte):
             try:
                 await asyncio.wait_for(fut, timeout)
             except asyncio.TimeoutError:
-                log.info("Suite sans ACK après %.0f s : %s", timeout, texte)
+                log.info("Pas d'ACK après %.0f s (essai %d/3) : %s", timeout, essai, texte)
+                if essai < 3:
+                    continue
+                log.warning("Suite sans ACK : %s", texte)
                 return True
             log.info("ACK %s", ack_code or "reçu")
             return True
@@ -728,19 +809,21 @@ async def main():
         kind = _type_ev(ev)
         if kind in ("command_error", "error"):
             log.warning("Advert local erreur : %s", ev)
-        else:
-            log.info("Advert local (%s)", kind or ev)
+            return False, "Advert local en erreur."
+        log.info("Advert local (%s)", kind or ev)
+        return True, "Advert local envoyé."
 
     async def advert_flood():
         async with radio:
             if not await flood_si_fr42(mc):
-                return
+                return False, "Advert flood ignoré : région fr-42 absente."
             ev = await mc.commands.send_advert(flood=True)
         kind = _type_ev(ev)
         if kind in ("command_error", "error"):
             log.warning("Advert flood erreur : %s", ev)
-        else:
-            log.info("Advert flood (%s)", kind or ev)
+            return False, "Advert flood en erreur."
+        log.info("Advert flood (%s)", kind or ev)
+        return True, "Advert flood envoyé."
 
     async def boucle_advert(nom, premier, intervalle, fn):
         await asyncio.sleep(max(0.0, premier))
@@ -775,9 +858,72 @@ async def main():
     t_flood = asyncio.create_task(
         boucle_advert("Advert flood", ADVERT_PREMIER_S + 10, ADVERT_FLOOD_S, advert_flood)
     )
+
+    async def traiter_commande(cmd):
+        typ = cmd.get("type")
+        if typ == "advert_local":
+            return await advert_local()
+        if typ == "advert_flood":
+            return await advert_flood()
+        if typ == "mp":
+            pubkey = (cmd.get("pubkey") or "").strip().lower()
+            texte = (cmd.get("texte") or "").strip()
+            if not pubkey or not texte:
+                return False, "Message incomplet."
+            contact = mc.get_contact_by_key_prefix(pubkey)
+            if contact is None:
+                try:
+                    async with radio:
+                        await mc.commands.get_contacts()
+                except Exception as e:
+                    log.warning("Rafraîchissement des contacts : %s", e)
+                contact = mc.get_contact_by_key_prefix(pubkey)
+            if contact is None:
+                return False, "Contact introuvable, message non envoyé."
+            async with radio:
+                ok = await envoyer_texte(mc, contact, texte)
+            nom = ""
+            if isinstance(contact, dict):
+                nom = str(contact.get("adv_name") or contact.get("name") or "")
+            if ok:
+                log.info("MP portail à %s : %s", nom or pubkey[:16], texte)
+                return True, "Message envoyé."
+            return False, "Échec d'envoi du message."
+        return False, "Commande inconnue."
+
+    async def boucle_commandes():
+        try:
+            await asyncio.to_thread(reprendre_en_cours)
+        except Exception as e:
+            log.warning("Reprise des commandes : %s", e)
+        while not perdu.is_set():
+            try:
+                cmd = await asyncio.to_thread(prendre_commande)
+            except Exception as e:
+                log.warning("Lecture des commandes : %s", e)
+                cmd = None
+            if cmd:
+                try:
+                    ok, detail = await traiter_commande(cmd)
+                except Exception as e:
+                    ok, detail = False, str(e)
+                    log.warning("Commande %s échec : %s", cmd.get("id"), e)
+                try:
+                    await asyncio.to_thread(terminer_commande, cmd["id"], ok, detail)
+                except Exception as e:
+                    log.warning("Clôture commande %s : %s", cmd.get("id"), e)
+                continue
+            try:
+                await asyncio.wait_for(perdu.wait(), timeout=1.0)
+                return
+            except asyncio.TimeoutError:
+                continue
+
+    t_cmd = asyncio.create_task(boucle_commandes())
     await perdu.wait()
     t_local.cancel()
     t_flood.cancel()
+    t_cmd.cancel()
     t_chaud.cancel()
     log.error("Nœud déconnecté, arrêt (systemd relancera le service)")
 

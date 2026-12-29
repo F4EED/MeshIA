@@ -92,6 +92,17 @@ assert "mots:" not in typo, typo
 crue = " ".join(parts_pour_question("innondation")).lower()
 assert "inondation" in crue or "crue" in crue or "etage" in crue or "étage" in crue, crue
 
+kit = parts_pour_question("kit72h")
+_ok_parts(kit)
+kit_txt = " ".join(kit)
+assert "10-15 kg" in kit_txt, kit
+assert "Medicaments 7 jours" in kit_txt, kit
+assert "sifflet" in kit_txt, kit
+for p in kit:
+    assert not p.lstrip().startswith("kg"), kit
+    if "10-15" in p:
+        assert "10-15 kg" in p, kit
+
 print("OK", len(aide), "aide,", len(zzzz), "zzzz,", len(blackout), "blackout,", len(telecom), "titre")
 print("blackout:", blackout)
 print("titre:", telecom[0][:80])

@@ -13,6 +13,7 @@ import subprocess
 import sys
 import tempfile
 import unicodedata
+from datetime import datetime
 from functools import wraps
 from pathlib import Path
 
@@ -23,6 +24,7 @@ from flask import (
     redirect,
     render_template,
     request,
+    send_from_directory,
     session,
     url_for,
 )
@@ -41,8 +43,9 @@ from demandes import CANAUX, ISSUES, PERIODES, enregistrer, resume  # noqa: E402
 from extract import ALLOWED_EXT, ExtractError, extraire_texte  # noqa: E402
 from fetch_url import FetchError, fetch_fiche, normaliser_blancs  # noqa: E402
 from meshia import chercher_tous, lister_titres  # noqa: E402
+from commandes import attendre, deposer, recentes  # noqa: E402
 from noeuds import LABELS as NOEUD_LABELS  # noqa: E402
-from noeuds import par_statut, set_statut  # noqa: E402
+from noeuds import MSG_AUTORISE, par_statut, set_statut  # noqa: E402
 
 FICHES = ROOT / "fiches"
 INGEST = ROOT / "ingest.py"
@@ -50,6 +53,9 @@ PYTHON = ROOT / ".venv" / "bin" / "python"
 USERS_FILE = Path(os.environ.get("MESHIA_WEB_USERS", str(WEB / "users.json")))
 SECRET_FILE = Path(os.environ.get("MESHIA_WEB_SECRET", str(WEB / "secret.key")))
 LOCK_FILE = WEB / "ingest.lock"
+HORLOGE_HELPER = os.environ.get("MESHIA_SET_HORLOGE", "/usr/local/sbin/meshia-set-horloge")
+EPOCH_MIN = 1704067200  # 2024-01-01 UTC
+EPOCH_MAX = 4102444800  # 2100-01-01 UTC
 BIND = os.environ.get("MESHIA_WEB_BIND", "127.0.0.1")
 PORT = int(os.environ.get("MESHIA_WEB_PORT", "8765"))
 ROLES = ("utilisateur", "redacteur", "administrateur")
@@ -61,7 +67,7 @@ ROLE_LABELS = {
 }
 USER_RE = re.compile(r"^[A-Za-z0-9._-]{2,32}$")
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder="static", static_url_path="/meshia/static")
 app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
@@ -159,8 +165,11 @@ def niveau_courant() -> int:
 def login_required(view):
     @wraps(view)
     def wrapped(*args, **kwargs):
-        if not session.get("user") or not _compte(session.get("user")):
+        nom = session.get("user")
+        if nom and not _compte(nom):
             session.clear()
+            nom = None
+        if not nom:
             nxt = request.full_path
             if nxt.endswith("?"):
                 nxt = nxt[:-1]
@@ -303,6 +312,11 @@ def rechercher_fiche(question: str) -> dict:
         "contenu": fiches[0]["contenu"],
         "fiches": fiches,
     }
+
+
+@app.route("/meshia/favicon.ico")
+def favicon():
+    return send_from_directory(app.static_folder, "favicon.ico", mimetype="image/vnd.microsoft.icon")
 
 
 @app.route("/meshia/login", methods=["GET", "POST"])
@@ -579,8 +593,22 @@ def noeuds():
         pubkey = (request.form.get("pubkey") or "").strip()
         try:
             if action == "autoriser":
-                set_statut(pubkey, "autorise")
-                flash("Nœud autorisé. Le prochain MP suit le flux habituel.", "ok")
+                pk = set_statut(pubkey, "autorise")
+                cid = deposer("mp", pubkey=pk, texte=MSG_AUTORISE)
+                row = attendre(cid, 30)
+                if row and row["statut"] == "ok":
+                    flash("Nœud autorisé. Message envoyé : « " + MSG_AUTORISE + " »", "ok")
+                elif row and row["statut"] == "erreur":
+                    flash(
+                        "Nœud autorisé, mais le message n'a pas pu partir : "
+                        + (row.get("detail") or "erreur radio"),
+                        "err",
+                    )
+                else:
+                    flash(
+                        "Nœud autorisé. Le message d'autorisation est encore en cours d'envoi.",
+                        "ok",
+                    )
             elif action == "refuser":
                 set_statut(pubkey, "refuse")
                 flash("Nœud refusé. Un MP « Accès refusé. » sera envoyé une fois.", "ok")
@@ -591,6 +619,76 @@ def noeuds():
             flash(str(e), "err")
     groupes = par_statut()
     return render_template("noeuds.html", groupes=groupes, labels=NOEUD_LABELS)
+
+
+def _heure_pi() -> str:
+    return datetime.now().astimezone().strftime("%d/%m/%Y %H:%M:%S")
+
+
+def _epoch_appareil(brut) -> int:
+    texte = str(brut or "").strip()
+    if not texte.isdigit():
+        raise ValueError("Heure de l'appareil illisible. Activez JavaScript puis réessayez.")
+    valeur = int(texte)
+    if valeur > 10**12:
+        valeur = valeur // 1000
+    if valeur < EPOCH_MIN or valeur > EPOCH_MAX:
+        raise ValueError("Heure de l'appareil hors plage.")
+    return valeur
+
+
+def _regler_horloge(epoch: int) -> str:
+    helper = HORLOGE_HELPER
+    if not os.path.isfile(helper):
+        raise RuntimeError("Outil de mise à l'heure absent sur le Raspberry Pi.")
+    try:
+        proc = subprocess.run(
+            ["sudo", "-n", helper, str(epoch)],
+            capture_output=True,
+            text=True,
+            timeout=15,
+            check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired) as e:
+        raise RuntimeError(f"Mise à l'heure impossible : {e}") from e
+    if proc.returncode != 0:
+        detail = (proc.stderr or proc.stdout or "").strip() or f"code {proc.returncode}"
+        raise RuntimeError(f"Mise à l'heure refusée : {detail}")
+    return _heure_pi()
+
+
+@app.route("/meshia/administration", methods=["GET", "POST"])
+@role_min("administrateur")
+def administration():
+    if request.method == "POST":
+        action = (request.form.get("action") or "").strip()
+        try:
+            if action == "regler_horloge":
+                epoch = _epoch_appareil(request.form.get("epoch_ms"))
+                quand = _regler_horloge(epoch)
+                flash("Horloge du Raspberry Pi réglée sur " + quand + ".", "ok")
+                return redirect(url_for("administration"))
+            if action == "advert_local":
+                cid = deposer("advert_local")
+            elif action == "advert_flood":
+                cid = deposer("advert_flood")
+            else:
+                raise ValueError("Action inconnue.")
+            row = attendre(cid, 30)
+            if row and row["statut"] == "ok":
+                flash(row.get("detail") or "Advert envoyé.", "ok")
+            elif row and row["statut"] == "erreur":
+                flash(row.get("detail") or "Échec de l'advert.", "err")
+            else:
+                flash("Advert encore en cours d'envoi.", "ok")
+            return redirect(url_for("administration"))
+        except (ValueError, RuntimeError, OSError, sqlite3.Error) as e:
+            flash(str(e), "err")
+    return render_template(
+        "administration.html",
+        commandes=recentes(8),
+        heure_pi=_heure_pi(),
+    )
 
 
 if __name__ == "__main__":

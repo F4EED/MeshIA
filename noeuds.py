@@ -12,6 +12,7 @@ DB = Path(os.environ.get("MESHIA_NOEUDS", "/opt/meshia/noeuds.db"))
 STATUTS = ("attente", "autorise", "refuse")
 MSG_ATTENTE = "Inscription en attente."
 MSG_REFUS = "Accès refusé."
+MSG_AUTORISE = "Vous êtes autorisé à poser vos questions."
 LABELS = {
     "attente": "En attente",
     "autorise": "Autorisé",

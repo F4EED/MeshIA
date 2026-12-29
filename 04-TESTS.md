@@ -1,6 +1,12 @@
 # 04 — Procédure de tests (étape 6 : mode frugal, sans LLM)
 
-À dérouler **dans l'ordre**, une étape à la fois. Ne passer à la suivante que si le critère de validation est atteint.
+À dérouler **dans l'ordre**, une étape à la fois, sur le Raspberry Pi. Ne passer à la suivante que si le critère de validation est atteint.
+
+Portail Ethernet : http://192.168.1.61/meshia
+
+![Connexion au portail](docs/captures/portail-connexion.png)
+
+![Administration](docs/captures/portail-administration.png)
 
 ## Préparation
 
@@ -34,15 +40,15 @@ sqlite3 meshia.db "SELECT titre, substr(contenu,1,60) FROM fiches WHERE fiches M
 
 Avant de lancer le service, **remettre le nœud dans un état propre** (voir la section « pièges » du fichier 00) :
 
-1. S'assurer qu'aucun script ne tient le port du compagnon : `fuser -v /dev/ttyACM1` ne doit rien afficher.
+1. S'assurer qu'aucun script ne tient le port du compagnon : `fuser -v /dev/ttyACM* /dev/ttyUSB*` ne doit rien afficher.
 2. Débrancher l'USB du nœud, attendre 5 secondes, rebrancher, attendre 5 secondes.
-3. Vérifier que le port est revenu : `ls /dev/ttyACM*`.
+3. Vérifier que le port est revenu : `ls /dev/ttyACM* /dev/ttyUSB*`.
 
 Ne pas lancer de script de test intermédiaire : lancer directement `meshia.py` à l'étape suivante, pour n'ouvrir le port qu'une seule fois.
 
 ## Test 4 — Service lancé
 
-Si `meshia.service` tourne déjà : **ne pas** lancer `python meshia.py` (un seul port, `/dev/ttyACM1` dans l’unité). Utiliser `sudo systemctl status meshia` / `journalctl -u meshia -n 30`.
+Si `meshia.service` tourne déjà : **ne pas** lancer `python meshia.py` (un seul process série, `MESHIA_SERIAL=auto` dans l’unité du Pi). Utiliser `sudo systemctl status meshia` / `journalctl -u meshia -n 30`.
 
 Sinon, port libre, **un** lancement :
 
@@ -50,14 +56,14 @@ Sinon, port libre, **un** lancement :
 MESHIA_LLM=0 python meshia.py
 ```
 
-**Validé si** : `MeshIA prête sur /dev/ttyACM1 (LLM=False)` et pas de boucle « invert dtr » toutes les 10 s.
+**Validé si** : le journal montre `Modem MeshCore connecté sur` puis `MeshIA prête sur` le port trouvé `(LLM=False)`, et pas de boucle « invert dtr » toutes les 10 s.
 **Sinon** :
 - `create_serial` None après 2 essais : stop, USB 5 s, `start` **une** fois.
 - `AttributeError` ou `TypeError` sur une méthode `mc.` : demander à l'IA de vérifier la version de `meshcore` (`pip show meshcore`) et d'adapter l'appel.
 
 ## Test 5 — Question depuis un autre nœud
 
-Depuis le téléphone (appli companion reliée à **un autre nœud** que celui du ThinkCentre), envoyer un message **privé** à `FR-42-Meshia` :
+Depuis un **autre** nœud (téléphone, M9, T-Deck ou T-Lora Pager), envoyer un message **privé** à `FR42-Meshia`. Radio : 869.618 MHz, BW 62.5, SF8, CR8, flood scope `fr-42`.
 
 1. `aide` → d’abord le MP des limites, puis « Sujets : … » avec la liste des fiches.
 2. `brûlure` → limites, puis une réponse commençant par « Brûlure : Refroidir… ».
@@ -67,8 +73,10 @@ Depuis le téléphone (appli companion reliée à **un autre nœud** que celui d
 
 **Validé si** : les réponses arrivent, et le journal affiche `Question de … :`, `MP en cours` puis `ACK` ou `Suite sans ACK`, et `Partie 1/N ok`. Un compte administrateur voit ensuite la demande sur `/meshia/statistiques`.
 
+![Statistiques du portail](docs/captures/portail-statistiques.png)
+
 **Sinon** :
-- Le téléphone ne voit pas `FR-42-Meshia` : envoyer un « advert » depuis chaque côté pour que les nœuds se découvrent, puis réessayer. Le nom porte les tirets.
+- Le terminal ne voit pas `FR42-Meshia` : envoyer un « advert » depuis chaque côté pour que les nœuds se découvrent, puis réessayer. Le nom annoncé n’a pas de tiret entre FR et 42.
 - Rien dans le terminal : le message n'arrive pas. Vérifier que c'est bien un message **privé** (pas sur un canal public), et la portée radio.
 - « Contact inconnu » dans le terminal : le téléphone n'est pas dans la liste de contacts du nœud. Faire un advert depuis le téléphone, puis réessayer.
 
@@ -104,6 +112,9 @@ Cocher dans le TODO :
 - [x] adverts local 1 h / flood 2 h si `fr-42`
 - [x] série sans boucle DTR (`serial.lock`, 2 essais)
 - [x] nœud inconnu → « Inscription en attente. » + page admin `/meshia/noeuds`
+- [x] autoriser un nœud → MP « Vous êtes autorisé à poser vos questions. »
+- [x] page admin `/meshia/administration` → advert local et advert flood
+- [x] page admin `/meshia/administration` → mise à l’heure du Pi depuis l’appareil du navigateur
 
 Étapes 7 (Ollama) et 8 (systemd) : faites. Portail `meshia-web.service` : fait.
 

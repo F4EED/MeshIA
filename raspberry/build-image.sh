@@ -85,7 +85,8 @@ Group=dialout
 SupplementaryGroups=dialout
 WorkingDirectory=/opt/meshia
 ExecStart=/opt/meshia/.venv/bin/python /opt/meshia/meshia.py
-Environment=MESHIA_SERIAL=/dev/ttyACM0
+Environment=MESHIA_SERIAL=auto
+Environment=MESHIA_SERIAL_ATTENTE=45
 Environment=MESHIA_DB=/opt/meshia/meshia.db
 Environment=MESHIA_LLM=0
 Environment=MESHIA_ADVERT_LOCAL=3600
@@ -95,18 +96,28 @@ Environment=MESHIA_SERIAL_PAUSE=20
 Environment=MESHIA_SERIAL_ESSAIS=2
 Environment=MESHIA_NOEUDS=/opt/meshia/noeuds.db
 Environment=MESHIA_DEMANDES=/opt/meshia/demandes.db
+Environment=MESHIA_COMMANDES=/opt/meshia/commandes.db
 Restart=on-failure
 RestartSec=30
 StandardOutput=journal
 StandardError=journal
 DeviceAllow=/dev/ttyACM0 rw
 DeviceAllow=/dev/ttyACM1 rw
+DeviceAllow=/dev/ttyUSB3 rw
+DeviceAllow=/dev/ttyUSB2 rw
+DeviceAllow=/dev/ttyUSB1 rw
+DeviceAllow=/dev/ttyUSB0 rw
+DeviceAllow=/dev/ttyACM3 rw
+DeviceAllow=/dev/ttyACM2 rw
 
 [Install]
 WantedBy=multi-user.target
 EOF
 
 cp "$SRC/web/meshia-web.service" "$ROOT/etc/systemd/system/meshia-web.service"
+install -m 755 "$SRC/web/meshia-set-horloge.sh" "$ROOT/usr/local/sbin/meshia-set-horloge"
+install -m 440 "$SRC/web/meshia-horloge.sudoers" "$ROOT/etc/sudoers.d/meshia-horloge"
+sed -i 's/\r$//' "$ROOT/usr/local/sbin/meshia-set-horloge" "$ROOT/etc/sudoers.d/meshia-horloge"
 
 # DNS du PC le temps de la construction, l'original est remis a la fin.
 mv "$ROOT/etc/resolv.conf" "$ROOT/etc/resolv.conf.origine" 2>/dev/null || true
@@ -184,7 +195,7 @@ chroot "$ROOT" bash -lc 'python3 -m venv /opt/meshia/.venv && /opt/meshia/.venv/
 # Aucun secret ni journal herite d'une construction precedente.
 rm -f "$ROOT/opt/meshia/web/users.json" "$ROOT/opt/meshia/web/secret.key" "$ROOT"/opt/meshia/*.db*
 chroot "$ROOT" chown -R meshia:meshia /opt/meshia
-chroot "$ROOT" bash -lc 'sudo -u meshia /opt/meshia/.venv/bin/python /opt/meshia/ingest.py fiches'
+chroot "$ROOT" bash -lc 'cd /opt/meshia && sudo -u meshia .venv/bin/python ingest.py /opt/meshia/fiches'
 echo "$PORTAL_PASS" | chroot "$ROOT" bash -lc 'sudo -u meshia /opt/meshia/.venv/bin/python /opt/meshia/web/init_users.py meshia'
 
 echo "=== services ==="

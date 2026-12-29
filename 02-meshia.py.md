@@ -4,11 +4,14 @@ Le fichier **vivant** est `meshia.py` à la racine du dépôt. Le listing plus b
 
 ## Rôle
 
-Un seul process sur le port de `MESHIA_SERIAL` (`/dev/ttyACM1` dans `meshia.service`). MP MeshCore, FTS5, adverts, pas de second script série.
+Un seul process sur le modem MeshCore. Sur le Raspberry Pi, `MESHIA_SERIAL=auto` : au démarrage, le service cherche le port USB puis s'y connecte. MP MeshCore, FTS5, adverts, pas de second script série.
 
-## Comportement (1.32)
+## Comportement (1.42)
 
-- ACL nœuds (`noeuds.db`, chmod 600, hors git) **avant** toute question : inconnu → MP « Inscription en attente. » ; autorisé → flux ci-dessous ; refusé → « Accès refusé. » une fois, puis silence. Admin : `/meshia/noeuds`.
+Le nœud branché sur le Pi s’annonce `FR42-Meshia`. Radio 869.618 MHz, BW 62.5, SF8, CR8, flood scope `fr-42`.
+
+- ACL nœuds (`noeuds.db`, chmod 600, hors git) **avant** toute question : inconnu → MP « Inscription en attente. » ; autorisé → flux ci-dessous ; refusé → « Accès refusé. » une fois, puis silence. Admin : `/meshia/noeuds`. Autoriser envoie « Vous êtes autorisé à poser vos questions. ».
+- File `commandes.db` : le portail dépose advert local, advert flood ou MP ; `meshia.py` les exécute. Page admin : `/meshia/administration`.
 - Chaque question (y compris attente, refus, silence) est une ligne de `demandes.db`. Le portail écrit la sienne à chaque recherche. Page admin : `/meshia/statistiques`.
 - Réponse autorisée : d’abord le MP de limites (`MESHIA_AVIS`), qui ne compte pas dans `MESHIA_MAXPARTS`. La suite part dès l’ACK, ou au plus tard après `MESHIA_PAUSE`. Journal : `MP en cours`, puis `ACK` ou `Suite sans ACK`, puis `Partie n/N ok`.
 - `aide` / `?` / `help` / `liste` : liste des sujets. `zzzz` : « Rien trouvé. Sujets : … ».
@@ -16,12 +19,14 @@ Un seul process sur le port de `MESHIA_SERIAL` (`/dev/ttyACM1` dans `meshia.serv
 - Plusieurs MATCH : un MP « Plusieurs : Titre A, Titre B. Lequel transférer ? » ; le MP suivant = le titre exact → cette fiche.
 - Adverts (même process) : local `send_advert()` 1 h ; flood `send_advert(flood=True)` 2 h si `get_default_flood_scope()` contient `fr-42`.
 - Série : verrou `serial.lock` ; `create_serial` None → pause 20 s, **un** retry, puis exit (pas de boucle DTR 10 s). systemd `RestartSec=30`, `StartLimitBurst=3`. USB 5 s = dernier recours.
+- Raspberry Pi : attente des ports USB (`MESHIA_SERIAL_ATTENTE`), parcours de `/dev/ttyACM*` et `/dev/ttyUSB*`, journal `Modem MeshCore connecté sur`.
+- Page Administration : advert local, advert flood, mise à l’heure du Pi. Capture : ![Administration](docs/captures/portail-administration.png)
 
 ## Variables d'environnement
 
 | Variable | Défaut | Rôle |
 |---|---|---|
-| `MESHIA_SERIAL` | `/dev/ttyACM0` | port série (l’unité force `/dev/ttyACM1`) |
+| `MESHIA_SERIAL` | `/dev/ttyACM0` | port série. Sur le Raspberry Pi, l'unité force `auto` |
 | `MESHIA_DB` | `/opt/meshia/meshia.db` | base SQLite |
 | `MESHIA_LLM` | `0` | `1` reformule la fiche (unité systemd force `0`) |
 | `MESHIA_MAXLEN` | `130` | taille max d'un message, en octets |
@@ -30,11 +35,13 @@ Un seul process sur le port de `MESHIA_SERIAL` (`/dev/ttyACM1` dans `meshia.serv
 | `MESHIA_PAUSE` | `4` | délai max avant la suite si l’ACK tarde, et entre les parties |
 | `MESHIA_AVIS` | texte des limites | MP avant chaque réponse autorisée. Vide = aucun avis |
 | `MESHIA_DEMANDES` | `/opt/meshia/demandes.db` | journal des demandes (chmod 600, hors git) |
+| `MESHIA_COMMANDES` | `/opt/meshia/commandes.db` | file advert / MP du portail (chmod 600, hors git) |
 | `MESHIA_ADVERT_LOCAL` | `3600` | advert local, secondes |
 | `MESHIA_ADVERT_FLOOD` | `7200` | advert flood, secondes |
 | `MESHIA_FLOOD_REGION` | `fr-42` | tag requis pour le flood |
 | `MESHIA_SERIAL_PAUSE` | `20` | pause avant le retry série |
 | `MESHIA_SERIAL_ESSAIS` | `2` | ouvertures max par lancement |
+| `MESHIA_SERIAL_ATTENTE` | `45` | attente des ports USB au démarrage |
 
 ## Création du fichier
 

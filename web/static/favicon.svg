@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="MeshIA">
+  <rect width="32" height="32" rx="7" fill="#134e4a"/>
+  <path d="M16 8.2 24.4 22.2H7.6Z" fill="none" stroke="#f3efe6" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="16" cy="8.2" r="2.15" fill="#f3efe6"/>
+  <circle cx="24.4" cy="22.2" r="2.15" fill="#f3efe6"/>
+  <circle cx="7.6" cy="22.2" r="2.15" fill="#f3efe6"/>
+  <circle cx="16" cy="17.4" r="2.45" fill="#99f6e4"/>
+</svg>

@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/meshia/static/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/meshia/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/meshia/static/apple-touch-icon.png">
   <title>{% block title %}MeshIA{% endblock %}</title>
   <style>
     html { color-scheme: light only; }
@@ -191,6 +194,7 @@
     <a href="{{ url_for('noeuds') }}" class="{{ 'actif' if actif == 'noeuds' else '' }}">Nœuds</a>
     <a href="{{ url_for('statistiques') }}" class="{{ 'actif' if actif == 'statistiques' else '' }}">Statistiques</a>
     <a href="{{ url_for('utilisateurs') }}" class="{{ 'actif' if actif == 'utilisateurs' else '' }}">Utilisateurs</a>
+    <a href="{{ url_for('administration') }}" class="{{ 'actif' if actif == 'administration' else '' }}">Administration</a>
     {% endif %}
     <span class="spacer"></span>
     <form method="post" action="{{ url_for('logout') }}">

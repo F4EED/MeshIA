@@ -1,6 +1,9 @@
 # Sources des fiches MeshIA (lot preparation / Loire / FR-Alert)
 
 Consultation : **9 novembre 2026**, fuseau **Europe/Paris**.
+Machine de service : Raspberry Pi MeshIA (`192.168.1.61`, portail `/meshia`). Les captures du portail, prises le 29 décembre 2026, sont dans `docs/captures/`.
+
+![Recherche etouffement sur le portail du Pi](docs/captures/portail-recherche-etouffement.png)
 Statut des fiches de ce lot : **a valider** (regle 03-fiches.md du depot F4EED/MeshIA : relire avec source officielle avant usage reel).
 Lot pousse sur main MeshIA (voir historique git).
 
