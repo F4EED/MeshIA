@@ -1,8 +1,7 @@
 # Crise Monde
-Au 28 dec: USA, nor'easter: etat d'urgence dans tout le New Jersey, inondations cotieres a New York ce lundi.
-Paraguay: crues El Nino, 28 morts, 50000 evacues, fleuve record a Asuncion.
-Equateur: 108 morts depuis fin aout.
-RDC: a Kinshasa une decharge a enseveli des sinistres.
-Japon: feu a Hokkaido, 4 morts.
-N-Zelande: feu de West Melton contenu a 70%.
-actualite crise, alerte, catastrophe, urgence, international, etats-unis, tempete, new york, new jersey, inondation, paraguay, el nino, equateur, rdc, congo, kinshasa, glissement, japon, incendie, nouvelle-zelande, feu foret.
+Au 29 dec: USA, nor'easter: au moins 3 morts, plus de 700000 foyers sans courant, alertes crues pour 60 M de personnes.
+Paraguay: crue du fleuve, plus de 51000 evacues, 260 abris.
+Grece: essaim sismique Crete-Kasos, seisme M5,2.
+Hawaii: feu a North Kona, 99 logements evacues.
+N-Caledonie: 3 feux, alerte rouge feux de foret.
+actualite crise, alerte, catastrophe, urgence, international, etats-unis, tempete, neige, coupure courant, inondation, crue, paraguay, grece, seisme, hawaii, incendie, nouvelle-caledonie, feu foret.
