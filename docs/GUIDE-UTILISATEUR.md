@@ -1,8 +1,9 @@
 # MeshIA, mode d’emploi
 
 Guide tout simple, pour les débutants de 7 à 90 ans.  
-**Version du document :** 1.43 — 29 décembre 2026 (Europe/Paris)  
-Version illustrée, plus agréable à lire : [GUIDE-UTILISATEUR.html](GUIDE-UTILISATEUR.html)
+**Version du document :** 1.44 — 29 décembre 2026 (Europe/Paris)  
+Version illustrée, plus agréable à lire : [GUIDE-UTILISATEUR.html](GUIDE-UTILISATEUR.html)  
+Version à imprimer : [GUIDE-UTILISATEUR.pdf](GUIDE-UTILISATEUR.pdf)
 
 ## C’est quoi, MeshIA ?
 

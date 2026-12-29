@@ -1,6 +1,6 @@
 # MeshIA
 
-**Version du document :** 1.43 — 29 décembre 2026 (Europe/Paris)
+**Version du document :** 1.45 — 29 décembre 2026 (Europe/Paris)
 
 À chaque future mise à jour de ce README, incrémenter ce numéro.
 
@@ -344,7 +344,7 @@ sudo systemctl daemon-reload && sudo systemctl enable --now meshia-sync.timer
 
 ## Documentation
 
-Pour les débutants : [guide utilisateur tout simple](docs/GUIDE-UTILISATEUR.html) ([version texte](docs/GUIDE-UTILISATEUR.md)).
+Pour les débutants : [guide utilisateur tout simple](docs/GUIDE-UTILISATEUR.pdf).
 
 Specs à lire plutôt que recopier :
 
