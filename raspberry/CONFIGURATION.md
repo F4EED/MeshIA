@@ -8,6 +8,8 @@ Cette notice est aussi copiée sur la carte, sous le nom `LISEZMOI-MESHIA.txt`. 
 
 Graver l’image `meshia-raspios-lite-arm64.img.xz` sur une carte microSD, brancher le Raspberry Pi, le compagnon MeshCore USB et éventuellement l’Ethernet, puis attendre le premier démarrage. MeshIA, le portail, Apache et le point d’accès `MeshIAWifi` sont déjà installés. Il reste à autoriser les nœuds personnels dans le portail et à leur faire poser des questions en message privé à `FR42-Meshia`.
 
+Pour une lecture pas à pas, sans jargon : [guide utilisateur](../docs/GUIDE-UTILISATEUR.html).
+
 ## Graver
 
 Utiliser Raspberry Pi Imager ou balenaEtcher avec le fichier `meshia-raspios-lite-arm64.img.xz`.

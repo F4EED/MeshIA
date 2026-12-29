@@ -1,6 +1,6 @@
 # MeshIA
 
-**Version du document :** 1.42 — 29 décembre 2026 (Europe/Paris)
+**Version du document :** 1.43 — 29 décembre 2026 (Europe/Paris)
 
 À chaque future mise à jour de ce README, incrémenter ce numéro.
 
@@ -343,6 +343,8 @@ sudo systemctl daemon-reload && sudo systemctl enable --now meshia-sync.timer
 7. **Nom du contact** : le nœud du Pi s’annonce `FR42-Meshia`. Un contact `FR-42-Meshia` peut désigner un autre appareil.
 
 ## Documentation
+
+Pour les débutants : [guide utilisateur tout simple](docs/GUIDE-UTILISATEUR.html) ([version texte](docs/GUIDE-UTILISATEUR.md)).
 
 Specs à lire plutôt que recopier :
 
