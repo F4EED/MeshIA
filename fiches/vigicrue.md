@@ -1,5 +1,6 @@
 # Vigicrue
-Au 29 dec: tout vert en metropole, aucun troncon en jaune, orange ou rouge.
-Les 348 troncons surveilles sont en vert.
+Au 30 dec: vigilance jaune sur 2 troncons du Pas-de-Calais: la Liane et la Hem.
+Aucun troncon en orange ou rouge.
+Les 346 autres troncons surveilles sont en vert.
 Mise a jour Vigicrues a 10h et 16h.
-vigilance, alerte, crue, inondation, riviere, debordement, vigicrues, vert, niveau, cours d'eau, eau, metropole.
+vigilance, alerte, crue, inondation, riviere, debordement, vigicrues, jaune, liane, hem, boulogne, pas-de-calais, niveau, cours d'eau, eau.
