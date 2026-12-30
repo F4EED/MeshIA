@@ -1,6 +1,6 @@
 # Vigilance meteo
-Au 29 dec: aucune vigilance ce mardi, tous les departements en vert (ni jaune, ni orange, ni rouge).
+Au 30 dec: vigilance jaune max, pas d'orange ni de rouge. Vent 22 29 38 44 50 56 69 85, orages 22 29 44 50 56 85.
+Pluie-inondation 50 62, crues 62.
+Demain 31 dec jaune: vent ouest et sud-ouest, orages Manche-Atlantique, neige 15 38 63 73 74, avalanches Alpes, vagues 40 64.
 Bulletin Meteo-France de 6h.
-Demain 30 dec: jaune vent dans 38 et 69, jaune orages dans 29 et 50.
-Isere, Rhone: vent. Finistere, Manche: orages.
-vigilance, alerte, meteo, vert, jaune, vent, orage, pluie, neige, tempete, isere, rhone, lyon, finistere, bretagne, manche, normandie, canicule, crue.
+vigilance, alerte, meteo, jaune, vent, tempete, orage, pluie, inondation, crue, neige, verglas, avalanche, vagues, submersion, bretagne, finistere, manche, vendee, loire-atlantique, isere, rhone, lyon, pas-de-calais, alpes, savoie, auvergne, landes.
