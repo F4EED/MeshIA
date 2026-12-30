@@ -1,6 +1,5 @@
 # Crise Europe
-Au 29 dec: Grece, essaim sismique entre Crete et Kasos, seisme M5,2 et 55 secousses en 24h; secours en alerte.
-Tempete possible le 1er janv.: depression vers 975 hPa au sud des iles Britanniques (prevision).
-Cyber: correctif PaperCut attendu ce 29 dec (alerte CERT-FR).
-Drones: survols en hausse en Europe, priorite Vigipirate.
-actualite crise, alerte, catastrophe, urgence, europe, grece, crete, seisme, tremblement de terre, tempete, royaume-uni, vent, cyberattaque, papercut, drones, vigipirate, protection civile.
+Au 30 dec: tempete du Nouvel An attendue le 1er janv., trajectoire vers l'Angleterre privilegiee (prevision).
+Grece: 108 secousses en 48h entre Crete et Kasos, max M5,2, aucun degat, secours en alerte.
+Suisse: un an apres l'incendie du bar de Crans-Montana (41 morts), controles des lieux festifs.
+actualite crise, alerte, catastrophe, urgence, europe, tempete, vent, nouvel an, royaume-uni, angleterre, grece, crete, seisme, tremblement de terre, suisse, crans-montana, incendie, bar, securite incendie.
